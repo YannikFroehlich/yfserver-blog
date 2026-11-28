@@ -28,34 +28,41 @@ const { lang, posts, post, alt } = Astro.props as {
 };
 const s = t[lang];
 const Content = post ? (await render(post)).Content : null;
+const minutes = post ? Math.max(1, Math.round((post.body ?? '').split(/\s+/).length / 200)) : 0;
+const years = [...new Set((posts ?? []).map((p) => p.data.date.getFullYear()))];
 ---
 {post && Content ? (
-  <Base lang={lang} title={`${post.data.title} · yfserver.de`} description={post.data.description} alt={alt}>
-    <article>
-      <header class="post-head">
-        <div class="meta yf-label"><time datetime={post.data.date.toISOString()}>{formatDate(lang, post.data.date)}</time></div>
-        <h1 class="title">{post.data.title}</h1>
-        <p class="lead">{post.data.description}</p>
-      </header>
-      <div class="yf-prose"><Content /></div>
-    </article>
-    <a class="yf-link back" href={url(lang)}>{s.back}</a>
+  <Base lang={lang} title={`${post.data.title} · yfserver.de`} description={post.data.description} alt={alt} progress>
+    <header class="yf-head">
+      <p class="yf-meta yf-rise" style="--i:1"><time datetime={post.data.date.toISOString()}>{formatDate(lang, post.data.date)}</time> · {minutes} {s.minutes}</p>
+      <h1 class="yf-rise" style="--i:2">{post.data.title}</h1>
+      <p class="yf-sub yf-rise" style="--i:3">{post.data.description}</p>
+    </header>
+    <article class="yf-prose yf-rise" style="--i:4"><Content /></article>
+    <a class="yf-back" href={url(lang)}>{s.back}</a>
   </Base>
 ) : (
   <Base lang={lang} title="Blog · yfserver.de" description={s.tagline} alt={alt}>
-    <h1 class="title">Blog</h1>
-    <p class="lead">{s.tagline}</p>
-    <div class="yf-section"><h2>{s.posts}</h2><span>{posts!.length}</span></div>
-    {posts!.length ? (
-      <ol class="posts">
-        {posts!.map((p) => (
-          <li>
-            <time datetime={p.data.date.toISOString()}>{formatDate(lang, p.data.date)}</time>
-            <h3><a href={url(lang, p.id.split('/')[1])}>{p.data.title}</a></h3>
-            <p>{p.data.description}</p>
-          </li>
-        ))}
-      </ol>
-    ) : <p class="yf-muted">{s.empty}</p>}
+    <header class="yf-head">
+      <h1 class="yf-rise" style="--i:1">Blog</h1>
+      <p class="yf-sub yf-rise" style="--i:2">{s.tagline}</p>
+    </header>
+    {posts!.length ? years.map((year, y) => (
+      <section>
+        <p class="yf-year yf-rise" style={`--i:${3 + y}`}>{year}</p>
+        <ol class="yf-posts">
+          {posts!.filter((p) => p.data.date.getFullYear() === year).map((p, i) => (
+            <li class="yf-rise" style={`--i:${4 + y + i}`}>
+              <a class="yf-post" href={url(lang, p.id.split('/')[1])}>
+                <span class="yf-post-t">{p.data.title}</span>
+                <span class="yf-post-d">{p.data.description}</span>
+                <time datetime={p.data.date.toISOString()}>{formatDate(lang, p.data.date, true)}</time>
+                <span class="yf-post-arr" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )) : <p class="yf-muted yf-rise" style="--i:3">{s.empty}</p>}
   </Base>
 )}

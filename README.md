@@ -25,7 +25,7 @@ npm run build    # output in dist/
 
 ## Design
 
-`public/yfserver/` is a copy of the yfserver design system (source: `design/` in the private repo `yfserver-infra`). Copy it again after changes there. Post text uses `.yf-prose`.
+`public/yfserver/` is a copy of the yfserver design system (source: `design/` in the private repo `yfserver-infra`). Copy it again after changes there. Pages use `.yf-head`, `.yf-posts`, `.yf-prose`. After a design change bump `?v=` in `src/layouts/Base.astro` (Cloudflare caches the CSS).
 
 ## Hosting
 

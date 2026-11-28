@@ -2,7 +2,9 @@
 import Base from '../layouts/Base.astro';
 ---
 <Base lang="de" title="404 · yfserver.de" alt="/en/">
-  <h1 class="title">404</h1>
-  <p class="lead">Diese Seite gibt es nicht. <span lang="en">This page does not exist.</span></p>
-  <a class="yf-link back" href="/">← Blog</a>
+  <header class="yf-head">
+    <h1 class="yf-rise" style="--i:1">404</h1>
+    <p class="yf-sub yf-rise" style="--i:2">Diese Seite gibt es nicht. <span lang="en">This page does not exist.</span></p>
+  </header>
+  <a class="yf-back" href="/">← Blog</a>
 </Base>

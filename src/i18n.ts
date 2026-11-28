@@ -4,14 +4,12 @@ export type Lang = (typeof langs)[number];
 export const t = {
   de: {
     locale: 'de-DE',
-    tagline: 'Projekte, Homeserver und was beim Basteln so schiefgeht.',
+    tagline: 'Projekte, ein Homeserver und was beim Basteln so schiefgeht.',
     posts: 'Beiträge',
     empty: 'Noch keine Beiträge.',
     back: '← Alle Beiträge',
-    switchTo: 'English',
-    theme: 'Farbmodus',
-    light: 'hell',
-    dark: 'dunkel',
+    minutes: 'Min.',
+    language: 'Sprache',
   },
   en: {
     locale: 'en-GB',
@@ -19,10 +17,8 @@ export const t = {
     posts: 'Posts',
     empty: 'No posts yet.',
     back: '← All posts',
-    switchTo: 'Deutsch',
-    theme: 'Color mode',
-    light: 'light',
-    dark: 'dark',
+    minutes: 'min read',
+    language: 'Language',
   },
 } satisfies Record<Lang, Record<string, string>>;
 
@@ -31,5 +27,6 @@ export const other = (lang: Lang): Lang => (lang === 'de' ? 'en' : 'de');
 // German is the default and has no prefix: /slug/ vs. /en/slug/
 export const url = (lang: Lang, slug = '') => (lang === 'de' ? '/' : '/en/') + (slug ? slug + '/' : '');
 
-export const formatDate = (lang: Lang, date: Date) =>
-  new Intl.DateTimeFormat(t[lang].locale, { dateStyle: 'long', timeZone: 'Europe/Berlin' }).format(date);
+// short: "28. Nov." for the post list, long: "28. November 2026" on the post
+export const formatDate = (lang: Lang, date: Date, short = false) =>
+  new Intl.DateTimeFormat(t[lang].locale, short ? { day: 'numeric', month: 'short', timeZone: 'Europe/Berlin' } : { dateStyle: 'long', timeZone: 'Europe/Berlin' }).format(date);
