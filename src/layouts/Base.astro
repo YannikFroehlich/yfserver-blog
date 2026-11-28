@@ -1,0 +1,67 @@
+---
+import { t, other, url, type Lang } from '../i18n';
+
+interface Props { lang: Lang; title: string; description?: string; alt: string }
+const { lang, title, description, alt } = Astro.props;
+const s = t[lang];
+const o = other(lang);
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  {description && <meta name="description" content={description}>}
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}>
+  <link rel="alternate" hreflang={o} href={new URL(alt, Astro.site)}>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/yfserver/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/yfserver/yfserver.css">
+  <script is:inline src="/yfserver/yfserver.js"></script>
+  <style is:global>
+    .yf-page { display: flex; flex-direction: column; }
+    .yf-wrap.narrow { max-width: 820px; width: 100%; }
+    body > .yf-wrap { flex: 1; }
+    a.yf-wordmark { text-decoration: none; }
+    main { padding: 56px 0 0; }
+    .lead { margin: 10px 0 0; max-width: 52ch; color: var(--yf-muted); font-size: 18px; }
+    .title { margin: 0; font-size: clamp(34px, 6vw, 56px); font-weight: 800; letter-spacing: -.05em; line-height: 1.05; }
+    .posts { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--yf-ink); }
+    .posts li { position: relative; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 24px; padding: 22px 0; border-bottom: 1px solid var(--yf-line); }
+    .posts time { color: var(--yf-muted); font-size: 13.5px; padding-top: 4px; }
+    .posts h3 { margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -.03em; line-height: 1.25; }
+    .posts h3 a { text-decoration: none; }
+    .posts h3 a::after { content: ''; position: absolute; inset: 0; }
+    .posts li:hover h3 a { text-decoration: underline; text-decoration-color: var(--yf-accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    .posts p { grid-column: 2; margin: 0; color: var(--yf-muted); }
+    .meta { margin-bottom: 14px; }
+    .post-head { margin-bottom: 40px; padding-bottom: 28px; border-bottom: 2px solid var(--yf-ink); }
+    .back { display: inline-block; margin-top: 48px; }
+    @media (max-width: 640px) {
+      .yf-wrap { padding: 0 16px; }
+      .posts li { grid-template-columns: 1fr; }
+      .posts p { grid-column: 1; }
+      .yf-prose { font-size: 16px; }
+    }
+  </style>
+</head>
+<body class="yf-page">
+  <div class="yf-wrap narrow">
+    <nav class="yf-bar">
+      <a class="yf-wordmark is-small" href={url(lang)}>yfserver<span class="dot">.</span><span class="tld">de</span></a>
+      <span class="yf-spacer"></span>
+      <a class="yf-link" href={alt} hreflang={o} lang={o}>{s.switchTo}</a>
+    </nav>
+    <main><slot /></main>
+  </div>
+  <footer class="yf-foot">
+    <div class="yf-wrap narrow">
+      <span>© {new Date().getFullYear()} yfserver.de</span>
+      <div class="yf-seg" data-yf-theme role="group" aria-label={s.theme}>
+        <button type="button" data-mode="auto">auto</button><button type="button" data-mode="light">{s.light}</button><button type="button" data-mode="dark">{s.dark}</button>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

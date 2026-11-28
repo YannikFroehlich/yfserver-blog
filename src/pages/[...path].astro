@@ -1,0 +1,61 @@
+---
+// All routes in one file: / and /en/ (post lists), /<slug>/ and /en/<slug>/ (posts).
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { t, langs, other, url, formatDate, type Lang } from '../i18n';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('blog', (p) => import.meta.env.DEV || !p.data.draft))
+    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  const has = (lang: Lang, slug: string) => all.some((p) => p.id === `${lang}/${slug}`);
+  const toPath = (href: string) => href.slice(1, -1) || undefined;
+
+  return langs.flatMap((lang) => {
+    const posts = all.filter((p) => p.id.startsWith(lang + '/'));
+    return [
+      { params: { path: toPath(url(lang)) }, props: { lang, posts, alt: url(other(lang)) } },
+      ...posts.map((post) => {
+        const slug = post.id.split('/')[1];
+        const alt = has(other(lang), slug) ? url(other(lang), slug) : url(other(lang));
+        return { params: { path: toPath(url(lang, slug)) }, props: { lang, post, alt } };
+      }),
+    ];
+  });
+}
+
+const { lang, posts, post, alt } = Astro.props as {
+  lang: Lang; alt: string; posts?: CollectionEntry<'blog'>[]; post?: CollectionEntry<'blog'>;
+};
+const s = t[lang];
+const Content = post ? (await render(post)).Content : null;
+---
+{post && Content ? (
+  <Base lang={lang} title={`${post.data.title} · yfserver.de`} description={post.data.description} alt={alt}>
+    <article>
+      <header class="post-head">
+        <div class="meta yf-label"><time datetime={post.data.date.toISOString()}>{formatDate(lang, post.data.date)}</time></div>
+        <h1 class="title">{post.data.title}</h1>
+        <p class="lead">{post.data.description}</p>
+      </header>
+      <div class="yf-prose"><Content /></div>
+    </article>
+    <a class="yf-link back" href={url(lang)}>{s.back}</a>
+  </Base>
+) : (
+  <Base lang={lang} title="Blog · yfserver.de" description={s.tagline} alt={alt}>
+    <h1 class="title">Blog</h1>
+    <p class="lead">{s.tagline}</p>
+    <div class="yf-section"><h2>{s.posts}</h2><span>{posts!.length}</span></div>
+    {posts!.length ? (
+      <ol class="posts">
+        {posts!.map((p) => (
+          <li>
+            <time datetime={p.data.date.toISOString()}>{formatDate(lang, p.data.date)}</time>
+            <h3><a href={url(lang, p.id.split('/')[1])}>{p.data.title}</a></h3>
+            <p>{p.data.description}</p>
+          </li>
+        ))}
+      </ol>
+    ) : <p class="yf-muted">{s.empty}</p>}
+  </Base>
+)}
