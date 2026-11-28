@@ -29,4 +29,4 @@ npm run build    # output in dist/
 
 ## Hosting
 
-Cloudflare Pages, connected to this repo: build command `npm run build`, output directory `dist`. Custom domain `yfserver.de`; `www.yfserver.de` redirects to it.
+Cloudflare Pages, connected to this repo: build command `npm run build`, output directory `dist`. Custom domain `yfserver.de`; `www.yfserver.de` redirects to it (zone Redirect Rule "Redirect from WWW to root"). Preview: `yfserver-blog.pages.dev`.
