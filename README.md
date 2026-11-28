@@ -1,10 +1,14 @@
 # yfserver-blog
 
-Blog at [yfserver.de](https://yfserver.de), German and English. Static site built with [Astro](https://astro.build), hosted on Cloudflare Pages. A push to `main` is the deploy.
+Portfolio and blog at [yfserver.de](https://yfserver.de), German and English. Static site built with [Astro](https://astro.build), hosted on Cloudflare Pages. A push to `main` is the deploy.
+
+## Projects
+
+Home page `/` shows the portfolio. All project data (name, summary in de/en, tech, links, group, `featured`) lives in `src/data/projects.ts`, together with the tech stack and the career list (empty = section hidden). Featured projects get a page `/projects/<slug>/` with text from `src/content/projects/<de|en>/<slug>.md`; icons are in `public/icons/`. Posts live under `/blog/`.
 
 ## Writing a post
 
-Add `src/content/blog/de/<slug>.md` (German, URL `/<slug>/`) and/or `src/content/blog/en/<slug>.md` (English, URL `/en/<slug>/`). The same file name in both folders links the two versions in the language switch.
+Add `src/content/blog/de/<slug>.md` (German, URL `/blog/<slug>/`) and/or `src/content/blog/en/<slug>.md` (English, URL `/en/blog/<slug>/`). The same file name in both folders links the two versions in the language switch.
 
 ```md
 ---

@@ -1,10 +1,9 @@
 ---
-import { t, other, url, type Lang } from '../i18n';
+import { t, url, site, type Lang } from '../i18n';
 
-interface Props { lang: Lang; title: string; description?: string; alt: string; progress?: boolean }
-const { lang, title, description, alt, progress = false } = Astro.props;
+interface Props { lang: Lang; title: string; description?: string; alt: string; progress?: boolean; wide?: boolean; active?: 'projects' | 'blog' }
+const { lang, title, description, alt, progress = false, wide = false, active } = Astro.props;
 const s = t[lang];
-const o = other(lang);
 ---
 <!doctype html>
 <html lang={lang}>
@@ -13,8 +12,9 @@ const o = other(lang);
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title}</title>
   {description && <meta name="description" content={description}>}
+  <meta name="author" content={site.name}>
   <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}>
-  <link rel="alternate" hreflang={o} href={new URL(alt, Astro.site)}>
+  <link rel="alternate" hreflang={lang === 'de' ? 'en' : 'de'} href={new URL(alt, Astro.site)}>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/yfserver/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/yfserver/yfserver.css?v=3">
@@ -23,14 +23,17 @@ const o = other(lang);
     .astro-code, .astro-code span { color: var(--shiki-light); }
     :root[data-theme="dark"] :is(.astro-code, .astro-code span) { color: var(--shiki-dark); }
     @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.astro-code, .astro-code span) { color: var(--shiki-dark); } }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
   </style>
 </head>
 <body class="yf-page">
   {progress && <div class="yf-progress" aria-hidden="true"></div>}
-  <div class="yf-wrap is-narrow">
+  <div class:list={['yf-wrap', { 'is-narrow': !wide }]}>
     <header class="yf-top yf-rise" style="--i:0">
       <a class="yf-mark" href={url(lang)}>yfserver<span>.</span></a>
       <span class="yf-spacer"></span>
+      <a class:list={['yf-nav yf-hide-sm', { 'is-on': active === 'projects' }]} href={`${url(lang)}#projects`}>{s.nav.projects}</a>
+      <a class:list={['yf-nav', { 'is-on': active === 'blog' }]} href={url(lang, 'blog')}>{s.nav.blog}</a>
       <nav class="yf-seg" aria-label={s.language}>
         <a class:list={[{ 'is-on': lang === 'de' }]} href={lang === 'de' ? url('de') : alt} hreflang="de" lang="de">DE</a>
         <a class:list={[{ 'is-on': lang === 'en' }]} href={lang === 'en' ? url('en') : alt} hreflang="en" lang="en">EN</a>
@@ -39,7 +42,8 @@ const o = other(lang);
     </header>
     <slot />
     <footer class="yf-foot">
-      <span>© {new Date().getFullYear()} yfserver.de</span>
+      <span>© {new Date().getFullYear()} {site.name}</span>
+      <span style="display: flex; gap: 18px"><a href={`mailto:${site.email}`}>{site.email}</a><a href={site.github}>GitHub</a></span>
     </footer>
   </div>
 </body>

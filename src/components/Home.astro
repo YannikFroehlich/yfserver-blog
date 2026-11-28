@@ -1,0 +1,138 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { t, url, site, formatDate, type Lang } from '../i18n';
+import { projects, stack, career, type Group } from '../data/projects';
+
+interface Props { lang: Lang; posts: CollectionEntry<'blog'>[] }
+const { lang, posts } = Astro.props;
+const s = t[lang];
+const featured = projects.filter((p) => p.featured);
+const groups: Group[] = ['windows', 'android', 'web'];
+const rest = (g: Group) => projects.filter((p) => !p.featured && p.group === g);
+let i = 0;  // entrance order
+---
+<section class="hero">
+  <p class="yf-eyebrow yf-rise" style={`--i:${++i}`}>{s.role}</p>
+  <h1 class="yf-rise" style={`--i:${++i}`}>{site.name}</h1>
+  <p class="intro yf-rise" style={`--i:${++i}`}>{s.intro}</p>
+  <div class="actions yf-rise" style={`--i:${++i}`}>
+    <a class="yf-btn is-inline is-primary" href="#projects">{s.seeProjects} <span class="yf-arr">↓</span></a>
+    <a class="yf-btn is-inline" href={`mailto:${site.email}`}>{s.writeMe}</a>
+    <a class="yf-btn is-inline" href={site.github}>GitHub</a>
+  </div>
+</section>
+
+<section class="sec" id="projects">
+  <h2 class="sec-h yf-rise" style={`--i:${++i}`}>{s.featured}</h2>
+  <div class="yf-grid">
+    {featured.map((p) => (
+      <article class="yf-app yf-rise" style={`--i:${++i}; --app: ${p.color}`}>
+        <img src={`/icons/${p.icon}`} alt="" width="44" height="44">
+        <div><a class="yf-app-name" href={url(lang, `projects/${p.slug}`)}>{p.name}</a><span class="yf-app-desc">{p.summary[lang]}</span></div>
+        <span class="yf-app-go" aria-hidden="true">→</span>
+        <div class="yf-app-foot">
+          <span class="tech">{p.tech.slice(0, 3).join(' · ')}</span>
+          <span class="yf-spacer"></span>
+          {p.live && <a class="yf-chip" href={p.live}>Live ↗</a>}
+          {p.repo && <a class="yf-chip" href={p.repo}>{s.code}</a>}
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="sec-h yf-rise" style={`--i:${++i}`}>{s.more}</h2>
+  <div class="cols">
+    {groups.map((g) => (
+      <div class="yf-rise" style={`--i:${i + 1}`}>
+        <p class="col-h">{s.groups[g]}</p>
+        <ul class="mini">
+          {rest(g).map((p) => (
+            <li>
+              <a class="mini-name" href={p.live ?? p.repo ?? undefined}>{p.name}{(p.live || p.repo) && <span aria-hidden="true"> ↗</span>}</a>
+              <span class="mini-desc">{p.summary[lang]}</span>
+              <span class="mini-tech">{p.tech.join(' · ')}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</section>
+
+{career.length > 0 && (
+  <section class="sec">
+    <h2 class="sec-h">{s.career}</h2>
+    <ol class="career">
+      {career.map((c) => (<li><span class="when">{c.when}</span><span><b>{c.what[lang]}</b>{c.where && <span class="yf-muted"> · {c.where}</span>}</span></li>))}
+    </ol>
+  </section>
+)}
+
+<section class="sec">
+  <h2 class="sec-h">{s.stack}</h2>
+  <dl class="stack">
+    {stack[lang].map(([label, items]) => (<div><dt>{label}</dt><dd>{items.map((x) => <span class="yf-chip">{x}</span>)}</dd></div>))}
+  </dl>
+</section>
+
+{posts.length > 0 && (
+  <section class="sec">
+    <div class="sec-row"><h2 class="sec-h">{s.latest}</h2><a class="yf-link yf-small" href={url(lang, 'blog')}>{s.allPosts}</a></div>
+    <ol class="yf-posts">
+      {posts.slice(0, 3).map((p) => (
+        <li>
+          <a class="yf-post" href={url(lang, `blog/${p.id.split('/')[1]}`)}>
+            <span class="yf-post-t">{p.data.title}</span>
+            <span class="yf-post-d">{p.data.description}</span>
+            <time datetime={p.data.date.toISOString()}>{formatDate(lang, p.data.date, true)}</time>
+            <span class="yf-post-arr" aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+)}
+
+<section class="sec contact" id="contact">
+  <h2>{s.contactTitle}</h2>
+  <p class="yf-sub">{s.contactText}</p>
+  <a class="yf-btn is-inline is-primary" href={`mailto:${site.email}`}>{site.email} <span class="yf-arr">→</span></a>
+</section>
+
+<style>
+  .hero { padding: 80px 0 24px; }
+  .hero h1 { margin: 18px 0 18px; font-size: clamp(44px, 8vw, 76px); }
+  .intro { margin: 0; max-width: 56ch; color: var(--yf-muted); font-size: 18px; line-height: 1.6; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+  .sec { margin-top: 96px; }
+  .sec-h { margin: 0 0 18px; font-size: 13px; font-weight: 500; letter-spacing: .02em; color: var(--yf-muted); }
+  .sec-row { display: flex; justify-content: space-between; align-items: baseline; }
+  .tech { color: var(--yf-faint); }
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  .col-h { margin: 0 0 6px; padding-bottom: 10px; border-bottom: 1px solid var(--yf-line); font-size: 13px; font-weight: 600; }
+  .mini { list-style: none; margin: 0; padding: 0; }
+  .mini li { display: grid; gap: 2px; padding: 14px 0; border-bottom: 1px solid var(--yf-line); }
+  .mini-name { font-weight: 500; width: fit-content; transition: color .3s; }
+  a.mini-name[href]:hover { color: var(--yf-muted); }
+  .mini-name span { color: var(--yf-faint); font-size: 13px; }
+  .mini-desc { color: var(--yf-muted); font-size: 14px; line-height: 1.45; }
+  .mini-tech { color: var(--yf-faint); font-size: 12.5px; }
+  .career { list-style: none; margin: 0; padding: 0; }
+  .career li { display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--yf-line); }
+  .when { color: var(--yf-faint); font-size: 14px; }
+  .stack { display: grid; gap: 14px; margin: 0; }
+  .stack div { display: grid; grid-template-columns: 140px 1fr; gap: 16px; align-items: baseline; }
+  .stack dt { color: var(--yf-faint); font-size: 14px; }
+  .stack dd { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+  .stack .yf-chip { font-size: 13px; padding: 3px 10px; }
+  .contact { padding: 48px 0 8px; text-align: center; }
+  .contact h2 { margin: 0 0 10px; font-size: clamp(28px, 4vw, 38px); font-weight: 500; letter-spacing: -.04em; }
+  .contact .yf-sub { max-width: 46ch; margin: 0 auto 26px; }
+  @media (max-width: 760px) {
+    .hero { padding-top: 40px; }
+    .cols { grid-template-columns: 1fr; gap: 28px; }
+    .career li, .stack div { grid-template-columns: 1fr; gap: 6px; }
+  }
+</style>

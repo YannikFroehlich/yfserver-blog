@@ -1,59 +1,103 @@
 ---
-// All routes in one file: / and /en/ (post lists), /<slug>/ and /en/<slug>/ (posts).
+// All routes in one file, German without prefix, English under /en/:
+//   /            portfolio home          /blog/        post list
+//   /blog/<slug>/ post                   /projects/<slug>/ featured project
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { t, langs, other, url, formatDate, type Lang } from '../i18n';
+import Home from '../components/Home.astro';
+import { t, langs, other, url, site, formatDate, type Lang } from '../i18n';
+import { projects, type Project } from '../data/projects';
+
+type Props =
+  | { kind: 'home' | 'blog'; lang: Lang; alt: string; posts: CollectionEntry<'blog'>[] }
+  | { kind: 'post'; lang: Lang; alt: string; post: CollectionEntry<'blog'> }
+  | { kind: 'project'; lang: Lang; alt: string; project: Project; entry?: CollectionEntry<'projects'> };
 
 export async function getStaticPaths() {
   const all = (await getCollection('blog', (p) => import.meta.env.DEV || !p.data.draft))
     .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  const texts = await getCollection('projects');
   const has = (lang: Lang, slug: string) => all.some((p) => p.id === `${lang}/${slug}`);
   const toPath = (href: string) => href.slice(1, -1) || undefined;
 
   return langs.flatMap((lang) => {
+    const o = other(lang);
     const posts = all.filter((p) => p.id.startsWith(lang + '/'));
     return [
-      { params: { path: toPath(url(lang)) }, props: { lang, posts, alt: url(other(lang)) } },
+      { params: { path: toPath(url(lang)) }, props: { kind: 'home', lang, posts, alt: url(o) } },
+      { params: { path: toPath(url(lang, 'blog')) }, props: { kind: 'blog', lang, posts, alt: url(o, 'blog') } },
       ...posts.map((post) => {
         const slug = post.id.split('/')[1];
-        const alt = has(other(lang), slug) ? url(other(lang), slug) : url(other(lang));
-        return { params: { path: toPath(url(lang, slug)) }, props: { lang, post, alt } };
+        return { params: { path: toPath(url(lang, `blog/${slug}`)) }, props: { kind: 'post', lang, post, alt: has(o, slug) ? url(o, `blog/${slug}`) : url(o, 'blog') } };
       }),
+      ...projects.filter((p) => p.featured).map((project) => ({
+        params: { path: toPath(url(lang, `projects/${project.slug}`)) },
+        props: { kind: 'project', lang, project, entry: texts.find((e) => e.id === `${lang}/${project.slug}`), alt: url(o, `projects/${project.slug}`) },
+      })),
     ];
   });
 }
 
-const { lang, posts, post, alt } = Astro.props as {
-  lang: Lang; alt: string; posts?: CollectionEntry<'blog'>[]; post?: CollectionEntry<'blog'>;
-};
+const props = Astro.props as Props;
+const { lang, alt } = props;
 const s = t[lang];
-const Content = post ? (await render(post)).Content : null;
-const minutes = post ? Math.max(1, Math.round((post.body ?? '').split(/\s+/).length / 200)) : 0;
-const years = [...new Set((posts ?? []).map((p) => p.data.date.getFullYear()))];
+const Content = props.kind === 'post' ? (await render(props.post)).Content
+  : props.kind === 'project' && props.entry ? (await render(props.entry)).Content : null;
+const minutes = props.kind === 'post' ? Math.max(1, Math.round((props.post.body ?? '').split(/\s+/).length / 200)) : 0;
+const posts = 'posts' in props ? props.posts : [];
+const years = [...new Set(posts.map((p) => p.data.date.getFullYear()))];
 ---
-{post && Content ? (
-  <Base lang={lang} title={`${post.data.title} · yfserver.de`} description={post.data.description} alt={alt} progress>
+{props.kind === 'home' && (
+  <Base lang={lang} title={`${site.name} · ${s.role.split(' · ')[0]}`} description={s.intro} alt={alt} wide active="projects">
+    <Home lang={lang} posts={posts} />
+  </Base>
+)}
+
+{props.kind === 'project' && (
+  <Base lang={lang} title={`${props.project.name} · ${site.name}`} description={props.project.summary[lang]} alt={alt} active="projects">
+    <header class="yf-head project-head">
+      <a class="yf-back yf-rise" style="--i:1; margin: 0 0 32px" href={`${url(lang)}#projects`}>{s.backHome}</a>
+      <img class="yf-rise" style={`--i:2; --app: ${props.project.color}`} src={`/icons/${props.project.icon}`} alt="" width="56" height="56">
+      <h1 class="yf-rise" style="--i:3">{props.project.name}</h1>
+      <p class="yf-sub yf-rise" style="--i:4">{props.project.summary[lang]}</p>
+      <div class="project-meta yf-rise" style="--i:5">
+        {props.project.tech.map((x) => <span class="yf-chip">{x}</span>)}
+      </div>
+      <div class="project-actions yf-rise" style="--i:6">
+        {props.project.live && <a class="yf-btn is-inline is-primary" href={props.project.live}>{s.live} <span class="yf-arr">↗</span></a>}
+        {props.project.repo ? <a class="yf-btn is-inline" href={props.project.repo}>{s.code} <span class="yf-arr">↗</span></a> : <span class="yf-small yf-faint">{s.privateRepo}</span>}
+      </div>
+    </header>
+    {Content && <article class="yf-prose yf-rise" style="--i:7"><Content /></article>}
+    <a class="yf-back" href={`${url(lang)}#projects`}>{s.backHome}</a>
+  </Base>
+)}
+
+{props.kind === 'post' && Content && (
+  <Base lang={lang} title={`${props.post.data.title} · ${site.name}`} description={props.post.data.description} alt={alt} progress active="blog">
     <header class="yf-head">
-      <p class="yf-meta yf-rise" style="--i:1"><time datetime={post.data.date.toISOString()}>{formatDate(lang, post.data.date)}</time> · {minutes} {s.minutes}</p>
-      <h1 class="yf-rise" style="--i:2">{post.data.title}</h1>
-      <p class="yf-sub yf-rise" style="--i:3">{post.data.description}</p>
+      <p class="yf-meta yf-rise" style="--i:1"><time datetime={props.post.data.date.toISOString()}>{formatDate(lang, props.post.data.date)}</time> · {minutes} {s.minutes}</p>
+      <h1 class="yf-rise" style="--i:2">{props.post.data.title}</h1>
+      <p class="yf-sub yf-rise" style="--i:3">{props.post.data.description}</p>
     </header>
     <article class="yf-prose yf-rise" style="--i:4"><Content /></article>
-    <a class="yf-back" href={url(lang)}>{s.back}</a>
+    <a class="yf-back" href={url(lang, 'blog')}>{s.back}</a>
   </Base>
-) : (
-  <Base lang={lang} title="Blog · yfserver.de" description={s.tagline} alt={alt}>
+)}
+
+{props.kind === 'blog' && (
+  <Base lang={lang} title={`Blog · ${site.name}`} description={s.blogTagline} alt={alt} active="blog">
     <header class="yf-head">
       <h1 class="yf-rise" style="--i:1">Blog</h1>
-      <p class="yf-sub yf-rise" style="--i:2">{s.tagline}</p>
+      <p class="yf-sub yf-rise" style="--i:2">{s.blogTagline}</p>
     </header>
-    {posts!.length ? years.map((year, y) => (
+    {posts.length ? years.map((year, y) => (
       <section>
         <p class="yf-year yf-rise" style={`--i:${3 + y}`}>{year}</p>
         <ol class="yf-posts">
-          {posts!.filter((p) => p.data.date.getFullYear() === year).map((p, i) => (
+          {posts.filter((p) => p.data.date.getFullYear() === year).map((p, i) => (
             <li class="yf-rise" style={`--i:${4 + y + i}`}>
-              <a class="yf-post" href={url(lang, p.id.split('/')[1])}>
+              <a class="yf-post" href={url(lang, `blog/${p.id.split('/')[1]}`)}>
                 <span class="yf-post-t">{p.data.title}</span>
                 <span class="yf-post-d">{p.data.description}</span>
                 <time datetime={p.data.date.toISOString()}>{formatDate(lang, p.data.date, true)}</time>
@@ -66,3 +110,9 @@ const years = [...new Set((posts ?? []).map((p) => p.data.date.getFullYear()))];
     )) : <p class="yf-muted yf-rise" style="--i:3">{s.empty}</p>}
   </Base>
 )}
+
+<style is:global>
+  .project-head img { display: block; width: 56px; height: 56px; border-radius: 15px; margin-bottom: 22px; box-shadow: 0 10px 40px -10px color-mix(in srgb, var(--app) 60%, transparent); }
+  .project-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 22px; }
+  .project-actions { display: flex; align-items: center; gap: 10px; margin-top: 22px; }
+</style>

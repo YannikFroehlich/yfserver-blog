@@ -1,0 +1,124 @@
+// All projects in one place. Featured ones get a card on the home page and a detail page
+// (text in src/content/projects/<lang>/<slug>.md); the rest are listed compactly by group.
+export type Group = 'server' | 'windows' | 'android' | 'web';
+
+export interface Project {
+  slug: string;
+  name: string;
+  year: number;
+  group: Group;
+  featured?: boolean;
+  icon?: string;          // file in public/icons/
+  color?: string;         // card accent
+  tech: string[];
+  live?: string;
+  repo?: string;          // only public repos
+  summary: { de: string; en: string };
+}
+
+const gh = (name: string) => `https://github.com/YannikFroehlich/${name}`;
+
+export const projects: Project[] = [
+  {
+    slug: 'homeserver', name: 'yfsrv1 Homeserver', year: 2026, group: 'server', featured: true, icon: 'server.svg', color: '#8b8b87',
+    tech: ['Linux', 'Docker', 'Keycloak', 'PostgreSQL', 'Nginx', 'Cloudflare'],
+    summary: {
+      de: 'Eigener Linux-Server, auf dem alle meine Web-Apps laufen: ein Login für alles, automatische Deploys, verschlüsselte Backups.',
+      en: 'My own Linux server running all my web apps: one login for everything, automatic deploys, encrypted backups.',
+    },
+  },
+  {
+    slug: 'roundrush', name: 'RoundRush', year: 2026, group: 'server', featured: true, icon: 'roundrush.svg', color: '#ff916b',
+    tech: ['Angular', 'TypeScript', 'Django Channels', 'WebSockets', 'Redis'], live: 'https://roundrush.yfserver.de',
+    summary: {
+      de: 'Multiplayer-Spielshow im Browser mit über zehn Spielen in Echtzeit. Gäste spielen ohne Konto mit.',
+      en: 'Browser-based multiplayer game show with more than ten real-time games. Guests can join without an account.',
+    },
+  },
+  {
+    slug: 'lunora', name: 'Lunora', year: 2026, group: 'server', featured: true, icon: 'lunora.svg', color: '#c2a276',
+    tech: ['Python', 'Django', 'PostgreSQL', 'JavaScript'], live: 'https://lunora.yfserver.de', repo: gh('Lunora'),
+    summary: {
+      de: 'Workspace-Dashboard mit Kalender, Wetter, Gewohnheiten, Whiteboards und Nachrichten zwischen Nutzern.',
+      en: 'Workspace dashboard with calendar, weather, habits, whiteboards and messages between users.',
+    },
+  },
+  {
+    slug: 'nexora', name: 'Nexora', year: 2026, group: 'server', featured: true, icon: 'nexora.svg', color: '#14b8a6',
+    tech: ['Python', 'Django', 'JavaScript', 'OBS'], live: 'https://nexora.yfserver.de', repo: gh('Nexora'),
+    summary: {
+      de: 'Overlays für OBS im Browser gestalten. Ein Link pro Overlay, Änderungen erscheinen sofort im Stream.',
+      en: 'Design OBS overlays in the browser. One link per overlay, changes show up in the stream instantly.',
+    },
+  },
+  {
+    slug: 'mytools', name: 'MyTools', year: 2026, group: 'server', featured: true, icon: 'mytools.png', color: '#3b82f6',
+    tech: ['Python', 'Django', 'Redis', 'Docker'], live: 'https://mytools.yfserver.de', repo: gh('MyTools'),
+    summary: {
+      de: 'Persönliches Dashboard mit Widgets, Notizen, Datei-Share, Chats und Multiplayer-Minispielen.',
+      en: 'Personal dashboard with widgets, notes, file sharing, chats and multiplayer mini games.',
+    },
+  },
+  {
+    slug: 'yfremote', name: 'YFRemote', year: 2026, group: 'windows', featured: true, icon: 'yfremote.png', color: '#6366f1',
+    tech: ['C#', '.NET', 'TypeScript', 'WebSocket'], repo: gh('YFRemote.Server'),
+    summary: {
+      de: 'Macht Handy oder Tablet zur Tastatur und Maus für den Windows-PC, im Browser und ohne App-Installation.',
+      en: 'Turns a phone or tablet into a keyboard and mouse for a Windows PC, in the browser and without installing an app.',
+    },
+  },
+
+  // ---- further projects ----
+  {
+    slug: 'yftimetracker', name: 'YFTimeTracker', year: 2026, group: 'windows', tech: ['C#', 'WinUI', 'PostgreSQL'], repo: gh('YFTimeTracker'),
+    summary: { de: 'Erfasst Spielzeit automatisch und erkennt alle gängigen Spiele-Launcher, komplett lokal.', en: 'Tracks play time automatically and detects all common game launchers, fully local.' },
+  },
+  {
+    slug: 'yfappcenter', name: 'YF AppCenter', year: 2026, group: 'windows', tech: ['C#', 'WPF'], repo: gh('YFAppCenter'),
+    summary: { de: 'Launcher, der Spiele aller Launcher und eigene Programme an einem Ort sammelt.', en: 'Launcher that collects games from every launcher and your own programs in one place.' },
+  },
+  {
+    slug: 'yftoolbox', name: 'YF Toolbox', year: 2026, group: 'windows', tech: ['C#', '.NET 10', 'WPF'], live: 'https://yannikfroehlich.github.io/YFToolbox',
+    summary: { de: 'Werkzeugkasten für Bilder und Dateien: Konvertieren, Umbenennen, Hashes, ohne Telemetrie.', en: 'Toolbox for images and files: conversion, renaming, hashes, without telemetry.' },
+  },
+  {
+    slug: 'screenstream', name: 'ScreenStream', year: 2026, group: 'windows', tech: ['C#', 'C', 'FFmpeg', 'NVENC', 'OBS-Plugin'],
+    summary: { de: 'Überträgt den Bildschirm mit sehr geringer Verzögerung über LAN direkt als Quelle in OBS.', en: 'Streams the screen over LAN with very low latency straight into OBS as a source.' },
+  },
+  {
+    slug: 'yfpaint', name: 'YF Paint', year: 2026, group: 'android', tech: ['Kotlin', 'Android'],
+    summary: { de: 'Mal-App für Tablets mit S Pen: druckempfindliche Pinsel, Ebenen, niedrige Latenz.', en: 'Drawing app for tablets with S Pen: pressure-sensitive brushes, layers, low latency.' },
+  },
+  {
+    slug: 'songquiz', name: 'Song-Quiz', year: 2026, group: 'android', tech: ['Kotlin', 'Android', 'REST-APIs'],
+    summary: { de: 'Partyspiel für ein Handy: Künstler, Titel und Jahr raten, auch im Hitster-Modus.', en: 'Party game for one phone: guess artist, title and year, also in a Hitster mode.' },
+  },
+  {
+    slug: 'yftimetracker-web', name: 'YFTimeTracker Web', year: 2026, group: 'web', tech: ['TypeScript', 'Supabase'], live: 'https://tracker.yfserver.de',
+    summary: { de: 'Website zum Tracker: Spieler suchen, Spielzeiten, Bestenlisten und Profile.', en: 'Website for the tracker: find players, play times, leaderboards and profiles.' },
+  },
+  {
+    slug: 'media-hub', name: 'Media Hub', year: 2026, group: 'web', tech: ['TypeScript', 'Angular', 'SCSS'], live: 'https://media-hub-gules.vercel.app', repo: gh('media-hub'),
+    summary: { de: 'TV-taugliches Dashboard für Medien und Websites mit mehreren Profilen und Stilen.', en: 'TV-friendly dashboard for media and websites with several profiles and styles.' },
+  },
+  {
+    slug: 'yfstart', name: 'YFStart', year: 2026, group: 'web', tech: ['JavaScript', 'Chrome-Erweiterung'], repo: gh('YFStart'),
+    summary: { de: 'Eigene Startseite für neue Tabs in Chrome mit Suche, Shortcuts und Wetter.', en: 'Custom new-tab page for Chrome with search, shortcuts and weather.' },
+  },
+];
+
+export const stack = {
+  de: [
+    ['Sprachen', ['Python', 'TypeScript', 'C#', 'Kotlin', 'JavaScript', 'SQL']],
+    ['Frameworks', ['Django', 'Angular', '.NET / WPF', 'Android', 'Astro']],
+    ['Infrastruktur', ['Linux', 'Docker', 'PostgreSQL', 'Redis', 'Nginx', 'Keycloak / OIDC', 'Cloudflare', 'GitHub Actions']],
+  ],
+  en: [
+    ['Languages', ['Python', 'TypeScript', 'C#', 'Kotlin', 'JavaScript', 'SQL']],
+    ['Frameworks', ['Django', 'Angular', '.NET / WPF', 'Android', 'Astro']],
+    ['Infrastructure', ['Linux', 'Docker', 'PostgreSQL', 'Redis', 'Nginx', 'Keycloak / OIDC', 'Cloudflare', 'GitHub Actions']],
+  ],
+} as const;
+
+// Career, newest first. Empty = section hidden.
+export const career: { when: string; what: { de: string; en: string }; where?: string }[] = [];

@@ -2,7 +2,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-// One Markdown file per post and language: src/content/blog/<de|en>/<slug>.md.
+// One Markdown file per entry and language: src/content/<collection>/<de|en>/<slug>.md.
 // The same file name in de/ and en/ means "translation of each other".
 export const collections = {
   blog: defineCollection({
@@ -14,4 +14,6 @@ export const collections = {
       draft: z.boolean().default(false),
     }),
   }),
+  // Detail text of featured projects; name, summary, tech and links live in src/data/projects.ts
+  projects: defineCollection({ loader: glob({ pattern: '*/*.md', base: './src/content/projects' }) }),
 };
