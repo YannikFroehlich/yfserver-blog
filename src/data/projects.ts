@@ -1,4 +1,4 @@
-// All projects in one place. Featured ones get a card on the home page and a detail page
+// All projects in one place. `name` = exact GitHub repo name (homeserver: repo is private yfserver-infra). Featured ones get a card on the home page and a detail page
 // (text in src/content/projects/<lang>/<slug>.md); the rest are listed compactly by group.
 export type Group = 'server' | 'windows' | 'android' | 'web';
 
@@ -60,7 +60,7 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: 'yfremote', name: 'YFRemote', year: 2026, group: 'windows', featured: true, icon: 'yfremote.png', color: '#6366f1',
+    slug: 'yfremote', name: 'YFRemote.Server', year: 2026, group: 'windows', featured: true, icon: 'yfremote.png', color: '#6366f1',
     tech: ['C#', '.NET', 'TypeScript', 'WebSocket'], repo: gh('YFRemote.Server'),
     summary: {
       de: 'Macht Handy oder Tablet zur Tastatur und Maus für den Windows-PC, im Browser und ohne App-Installation.',
@@ -74,11 +74,11 @@ export const projects: Project[] = [
     summary: { de: 'Erfasst Spielzeit automatisch und erkennt alle gängigen Spiele-Launcher, komplett lokal.', en: 'Tracks play time automatically and detects all common game launchers, fully local.' },
   },
   {
-    slug: 'yfappcenter', name: 'YF AppCenter', year: 2026, group: 'windows', tech: ['C#', 'WPF'], repo: gh('YFAppCenter'),
+    slug: 'yfappcenter', name: 'YFAppCenter', year: 2026, group: 'windows', tech: ['C#', 'WPF'], repo: gh('YFAppCenter'),
     summary: { de: 'Launcher, der Spiele aller Launcher und eigene Programme an einem Ort sammelt.', en: 'Launcher that collects games from every launcher and your own programs in one place.' },
   },
   {
-    slug: 'yftoolbox', name: 'YF Toolbox', year: 2026, group: 'windows', tech: ['C#', '.NET 10', 'WPF'], live: 'https://yannikfroehlich.github.io/YFToolbox',
+    slug: 'yftoolbox', name: 'YFToolbox', year: 2026, group: 'windows', tech: ['C#', '.NET 10', 'WPF'], live: 'https://yannikfroehlich.github.io/YFToolbox',
     summary: { de: 'Werkzeugkasten für Bilder und Dateien: Konvertieren, Umbenennen, Hashes, ohne Telemetrie.', en: 'Toolbox for images and files: conversion, renaming, hashes, without telemetry.' },
   },
   {
@@ -86,19 +86,19 @@ export const projects: Project[] = [
     summary: { de: 'Überträgt den Bildschirm mit sehr geringer Verzögerung über LAN direkt als Quelle in OBS.', en: 'Streams the screen over LAN with very low latency straight into OBS as a source.' },
   },
   {
-    slug: 'yfpaint', name: 'YF Paint', year: 2026, group: 'android', tech: ['Kotlin', 'Android'],
+    slug: 'yfpaint', name: 'YFPaint', year: 2026, group: 'android', tech: ['Kotlin', 'Android'],
     summary: { de: 'Mal-App für Tablets mit S Pen: druckempfindliche Pinsel, Ebenen, niedrige Latenz.', en: 'Drawing app for tablets with S Pen: pressure-sensitive brushes, layers, low latency.' },
   },
   {
-    slug: 'songquiz', name: 'Song-Quiz', year: 2026, group: 'android', tech: ['Kotlin', 'Android', 'REST-APIs'],
+    slug: 'songquiz', name: 'SongQuiz', year: 2026, group: 'android', tech: ['Kotlin', 'Android', 'REST-APIs'],
     summary: { de: 'Partyspiel für ein Handy: Künstler, Titel und Jahr raten, auch im Hitster-Modus.', en: 'Party game for one phone: guess artist, title and year, also in a Hitster mode.' },
   },
   {
-    slug: 'yftimetracker-web', name: 'YFTimeTracker Web', year: 2026, group: 'web', tech: ['TypeScript', 'Supabase'], live: 'https://tracker.yfserver.de',
+    slug: 'yftimetracker-web', name: 'YFTimeTracker-Web', year: 2026, group: 'web', tech: ['TypeScript', 'Supabase'], live: 'https://tracker.yfserver.de',
     summary: { de: 'Website zum Tracker: Spieler suchen, Spielzeiten, Bestenlisten und Profile.', en: 'Website for the tracker: find players, play times, leaderboards and profiles.' },
   },
   {
-    slug: 'media-hub', name: 'Media Hub', year: 2026, group: 'web', tech: ['TypeScript', 'Angular', 'SCSS'], live: 'https://media-hub-gules.vercel.app', repo: gh('media-hub'),
+    slug: 'media-hub', name: 'media-hub', year: 2026, group: 'web', tech: ['TypeScript', 'Angular', 'SCSS'], live: 'https://media-hub-gules.vercel.app', repo: gh('media-hub'),
     summary: { de: 'TV-taugliches Dashboard für Medien und Websites mit mehreren Profilen und Stilen.', en: 'TV-friendly dashboard for media and websites with several profiles and styles.' },
   },
   {
