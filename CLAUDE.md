@@ -13,7 +13,7 @@ Portfolio and blog at **yfserver.de** (German `/`, English `/en/`). Astro, stati
 - `src/pages/[...path].astro`: every route in one file; `src/components/Home.astro`: the portfolio home page; `src/layouts/Base.astro`: header, footer, language switch.
 - `src/i18n.ts`: UI strings for both languages, name, contact e-mail, GitHub link.
 - `public/_redirects`: Cloudflare Pages redirects (old URLs).
-- `public/og-de.png` / `og-en.png`: link preview images (Open Graph tags in `Base.astro`). Rebuild with `python scripts/og-image.py` after changing name or role in `i18n.ts`.
+- `public/og-de.png` / `og-en.png`: link preview images (Open Graph tags in `Base.astro`). Name and role are repeated in `scripts/og-image.py`: after changing them in `i18n.ts`, update the script and run `python scripts/og-image.py`.
 - `src/pages/sitemap.xml.ts` builds the sitemap from the same data; `public/robots.txt` points to it.
 
 ## Rules
