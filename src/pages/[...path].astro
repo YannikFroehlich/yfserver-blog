@@ -72,12 +72,13 @@ const years = [...new Set(posts.map((p) => p.data.date.getFullYear()))];
       <div class="shots yf-rise" style="--i:7">
         {props.project.screens.map((c, i) => (
           <figure>
-            <img src={`/screens/${props.project.slug}-${i + 1}.webp`} alt={c[lang]} width="1600" height="900" loading={i ? 'lazy' : 'eager'} decoding="async">
+            <a href={`/screens/${props.project.slug}-${i + 1}.webp`}><img src={`/screens/${props.project.slug}-${i + 1}.webp`} alt={c[lang]} width="1600" height="900" loading={i ? 'lazy' : 'eager'} decoding="async"></a>
             <figcaption>{c[lang]}</figcaption>
           </figure>
         ))}
       </div>
     )}
+    {props.project.screens && <dialog class="lightbox"><img alt=""></dialog>}
     {Content && <article class="yf-prose yf-rise" style="--i:8"><Content /></article>}
     <a class="yf-back" href={`${url(lang)}#projects`}>{s.backHome}</a>
   </Base>
@@ -129,4 +130,24 @@ const years = [...new Set(posts.map((p) => p.data.date.getFullYear()))];
   .shots figure { margin: 0; }
   .shots img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--yf-line); box-shadow: var(--yf-shadow); }
   .shots figcaption { margin-top: 10px; color: var(--yf-faint); font-size: 13px; }
+  .shots a { display: block; cursor: zoom-in; }
+  .lightbox { padding: 0; border: 0; background: none; max-width: 96vw; max-height: 94vh; cursor: zoom-out; opacity: 0; transform: scale(.97); transition: opacity .25s, transform .25s, overlay .25s allow-discrete, display .25s allow-discrete; }
+  .lightbox[open] { opacity: 1; transform: none; }
+  @starting-style { .lightbox[open] { opacity: 0; transform: scale(.97); } }
+  .lightbox::backdrop { background: rgb(0 0 0 / .8); }
+  .lightbox img { display: block; max-width: 96vw; max-height: 94vh; border-radius: 12px; }
 </style>
+
+<script>
+  // Screenshot lightbox: the link opens the image itself without JS, the native <dialog> with it.
+  const box = document.querySelector<HTMLDialogElement>('.lightbox');
+  const big = box?.querySelector('img');
+  document.querySelectorAll<HTMLAnchorElement>('.shots a').forEach((a) => a.addEventListener('click', (e) => {
+    if (!box || !big) return;
+    e.preventDefault();
+    big.src = a.href;
+    big.alt = a.querySelector('img')?.alt ?? '';
+    box.showModal();
+  }));
+  box?.addEventListener('click', () => box.close());
+</script>
