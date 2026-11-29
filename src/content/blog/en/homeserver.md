@@ -14,7 +14,7 @@ In total it is just under 30 Docker containers and a handful of services directl
 - **Keycloak** for the shared login and a **portal** that shows every app with its live status (more on that below).
 - **[Home Assistant](https://www.home-assistant.io)** runs my smart home: lights, air conditioner, TV, Spotify, severe weather warnings from the German weather service and calendars. It is only reachable on my home network.
 - **SHDashboard** is my own dashboard for a wall tablet. It has no build step and no dependencies: HTML, CSS and vanilla JavaScript that talk to Home Assistant directly over its WebSocket API. It has a shopping list, calendar, lights, rain radar and a good-night mode. Every push runs a self-test in headless Chrome against a simulated Home Assistant. After a push, the tablet reloads itself within a minute or two.
-- **[Beszel](https://beszel.dev)** tracks CPU, memory, disk and containers over time. Next to it runs **serverdash**, a small dependency-free Python script of my own. It reads straight from the kernel's cgroups how much CPU and memory each app is using right now.
+- **serverdash** is a small dependency-free Python script of my own. It reads straight from the kernel's cgroups how much CPU and memory each app is using right now, next to load, temperature and network for the whole server.
 
 ## Pushing is the deployment
 
@@ -30,7 +30,7 @@ The test instances also sit behind Cloudflare Access. Anyone who isn't me never 
 
 ## One login for everything
 
-Each app used to have its own accounts. Now they all sign in through [Keycloak](https://www.keycloak.org), a self-hosted identity provider using OpenID Connect. One login, one two-factor prompt, and you are in every app. Nobody can sign up on their own: I create the accounts. Signing in with Google only links existing accounts and never creates new ones.
+Each app used to have its own accounts. Now they all sign in through [Keycloak](https://www.keycloak.org), a self-hosted identity provider using OpenID Connect. One login, one two-factor prompt, and you are in every app. Nobody can sign up on their own: I create the accounts. Signing in with Google only links existing accounts and never creates new ones. It works the other way round too: signing out of the portal signs you out of every app, because Keycloak notifies each app directly (back-channel logout).
 
 So that a Keycloak outage can't lock me out, every app keeps an emergency password account that only admins can use.
 
@@ -59,4 +59,4 @@ Ubuntu updates, Docker and the tunnel service update themselves. If an update ne
 
 ## What's next
 
-Signing out of the portal still leaves you signed in to the apps. That will change: Keycloak can notify every app directly on sign-out. And at some point the laptop will need an SSD, because you feel a 5400 rpm drive on every Docker build.
+At some point the laptop will need an SSD, because you feel a 5400 rpm drive on every Docker build.

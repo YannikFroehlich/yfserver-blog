@@ -14,7 +14,7 @@ Insgesamt sind es knapp 30 Docker-Container und eine Handvoll Dienste direkt auf
 - **Keycloak** für den gemeinsamen Login und ein **Portal**, das alle Apps mit Live-Status zeigt (mehr dazu unten).
 - **[Home Assistant](https://www.home-assistant.io)** steuert mein Smart Home: Lampen, Klimagerät, Fernseher, Spotify, Unwetterwarnungen des Deutschen Wetterdienstes und Kalender. Es ist nur im Heimnetz erreichbar.
 - **SHDashboard** ist mein eigenes Dashboard für ein Wandtablet. Es kommt ohne Build-Schritt und ohne Abhängigkeiten aus: HTML, CSS und Vanilla-JavaScript, die über die WebSocket-API direkt mit Home Assistant sprechen. Es hat Einkaufsliste, Kalender, Licht, Regenradar und einen Gute-Nacht-Modus. Bei jedem Push startet ein Selbsttest in einem Headless-Chrome mit einem simulierten Home Assistant. Nach einem Push lädt sich das Tablet innerhalb von ein bis zwei Minuten von selbst neu.
-- **[Beszel](https://beszel.dev)** überwacht CPU, Arbeitsspeicher, Festplatte und Container über die Zeit. Daneben läuft **serverdash**, ein kleines eigenes Python-Skript ohne Abhängigkeiten. Es liest direkt aus den cgroups des Kernels, wie viel CPU und Speicher jede App gerade braucht.
+- **serverdash** ist ein kleines eigenes Python-Skript ohne Abhängigkeiten. Es liest direkt aus den cgroups des Kernels, wie viel CPU und Speicher jede App gerade braucht, und zeigt dazu Auslastung, Temperatur und Netzwerk des ganzen Servers.
 
 ## Pushen ist das Deployment
 
@@ -30,7 +30,7 @@ Die Testinstanzen liegen zusätzlich hinter Cloudflare Access. Wer nicht ich ist
 
 ## Ein Login für alles
 
-Früher hatte jede App ihre eigenen Konten. Heute melden sich alle über [Keycloak](https://www.keycloak.org) an, einen selbst gehosteten Identity Provider mit OpenID Connect. Ein Login, eine Zwei-Faktor-Abfrage, und man ist in allen Apps drin. Registrieren kann sich niemand selbst: Konten lege ich an. Die Anmeldung mit Google verknüpft nur bestehende Konten und erstellt keine neuen.
+Früher hatte jede App ihre eigenen Konten. Heute melden sich alle über [Keycloak](https://www.keycloak.org) an, einen selbst gehosteten Identity Provider mit OpenID Connect. Ein Login, eine Zwei-Faktor-Abfrage, und man ist in allen Apps drin. Registrieren kann sich niemand selbst: Konten lege ich an. Die Anmeldung mit Google verknüpft nur bestehende Konten und erstellt keine neuen. Umgekehrt gilt das auch: Wer sich im Portal abmeldet, ist in allen Apps abgemeldet, weil Keycloak jede App direkt benachrichtigt (Back-Channel Logout).
 
 Damit ich mich bei einem Keycloak-Ausfall nicht aussperre, hat jede App ein Notfallkonto mit Passwort, das nur für Administratoren offen ist.
 
@@ -59,4 +59,4 @@ Ubuntu-Updates, Docker und der Tunnel-Dienst aktualisieren sich selbst. Braucht 
 
 ## Was als Nächstes kommt
 
-Beim Abmelden im Portal bleibt man in den Apps noch eingeloggt. Das soll sich ändern: Keycloak kann alle Apps beim Abmelden direkt benachrichtigen. Und der Laptop wird irgendwann einer SSD weichen müssen, denn eine 5400er-Festplatte merkt man bei jedem Docker-Build.
+Der Laptop wird irgendwann eine SSD bekommen müssen, denn eine 5400er-Festplatte merkt man bei jedem Docker-Build.
