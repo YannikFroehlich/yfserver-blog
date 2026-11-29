@@ -66,7 +66,7 @@ let i = 0;  // entrance order
   <section class="sec">
     <h2 class="sec-h">{s.career}</h2>
     <ol class="career">
-      {career.map((c) => (<li><span class="when">{c.when}</span><span><b>{c.what[lang]}</b>{c.where && <span class="yf-muted"> · {c.where}</span>}</span></li>))}
+      {career.map((c) => (<li><span class="when">{c.from} – {c.to ?? s.today}</span><span><b>{c.what[lang]}</b>{c.where && <span class="yf-muted"> · {c.where}</span>}</span></li>))}
     </ol>
   </section>
 )}
