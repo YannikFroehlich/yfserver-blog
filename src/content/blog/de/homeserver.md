@@ -1,10 +1,20 @@
 ---
 title: Mein Homeserver auf einem alten Laptop
-description: Wie vier Web-Apps mit einem gemeinsamen Login, ohne offene Ports und mit getesteten Backups auf einem ausgedienten Laptop laufen.
+description: Wie Web-Apps, Smart Home und Monitoring mit einem gemeinsamen Login, ohne offene Ports und mit getesteten Backups auf einem ausgedienten Laptop laufen.
 date: 2026-11-29
 ---
 
-Meine Web-Apps laufen nicht in der Cloud, sondern auf einem alten Laptop in meinem Zimmer: Intel i3 der fünften Generation, knapp 8 GB RAM, eine 1-TB-Festplatte mit 5400 Umdrehungen. Darauf läuft Ubuntu Server, und darauf laufen [Lunora](/projects/lunora/), [MyTools](/projects/mytools/), [RoundRush](/projects/roundrush/) und [Nexora](/projects/nexora/), jeweils mit einer Produktiv- und einer Testinstanz. In diesem Beitrag beschreibe ich, wie das Ganze aufgebaut ist und was ich dabei gelernt habe.
+Meine Web-Apps laufen nicht in der Cloud, sondern auf einem alten Laptop in meinem Zimmer: Intel i3 der fünften Generation, knapp 8 GB RAM, eine 1-TB-Festplatte mit 5400 Umdrehungen. Darauf läuft Ubuntu Server, und darauf laufen [Lunora](/projects/lunora/), [MyTools](/projects/mytools/), [RoundRush](/projects/roundrush/) und [Nexora](/projects/nexora/), jeweils mit einer Produktiv- und einer Testinstanz, dazu mein Smart Home und einiges mehr. In diesem Beitrag beschreibe ich, wie das Ganze aufgebaut ist und was ich dabei gelernt habe.
+
+## Was darauf läuft
+
+Insgesamt sind es knapp 30 Docker-Container und eine Handvoll Dienste direkt auf dem System:
+
+- **Vier Web-Apps** mit je einer Produktiv- und einer Testinstanz: Lunora (Django), MyTools (Django), RoundRush (Angular und Django Channels) und Nexora (Django). Dazu ihre Datenbanken: PostgreSQL und Redis, teils direkt auf dem System, teils als eigene Container pro App.
+- **Keycloak** für den gemeinsamen Login und ein **Portal**, das alle Apps mit Live-Status zeigt (mehr dazu unten).
+- **[Home Assistant](https://www.home-assistant.io)** steuert mein Smart Home: Lampen, Klimagerät, Fernseher, Spotify, Unwetterwarnungen des Deutschen Wetterdienstes und Kalender. Es ist nur im Heimnetz erreichbar.
+- **SHDashboard** ist mein eigenes Dashboard für ein Wandtablet. Es kommt ohne Build-Schritt und ohne Abhängigkeiten aus: HTML, CSS und Vanilla-JavaScript, die über die WebSocket-API direkt mit Home Assistant sprechen. Es hat Einkaufsliste, Kalender, Licht, Regenradar und einen Gute-Nacht-Modus. Bei jedem Push startet ein Selbsttest in einem Headless-Chrome mit einem simulierten Home Assistant. Nach einem Push lädt sich das Tablet innerhalb von ein bis zwei Minuten von selbst neu.
+- **[Beszel](https://beszel.dev)** überwacht CPU, Arbeitsspeicher, Festplatte und Container über die Zeit. Daneben läuft **serverdash**, ein kleines eigenes Python-Skript ohne Abhängigkeiten. Es liest direkt aus den cgroups des Kernels, wie viel CPU und Speicher jede App gerade braucht.
 
 ## Pushen ist das Deployment
 

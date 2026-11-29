@@ -1,10 +1,20 @@
 ---
 title: My home server on an old laptop
-description: How four web apps run on a retired laptop with one shared login, no open ports and backups I have actually tested.
+description: How web apps, a smart home and monitoring run on a retired laptop with one shared login, no open ports and backups I have actually tested.
 date: 2026-11-29
 ---
 
-My web apps don't run in the cloud but on an old laptop in my room: a fifth-generation Intel i3, just under 8 GB of RAM and a 1 TB hard drive spinning at 5400 rpm. It runs Ubuntu Server, which runs [Lunora](/en/projects/lunora/), [MyTools](/en/projects/mytools/), [RoundRush](/en/projects/roundrush/) and [Nexora](/en/projects/nexora/), each with a production and a test instance. This post describes how it is set up and what I learned along the way.
+My web apps don't run in the cloud but on an old laptop in my room: a fifth-generation Intel i3, just under 8 GB of RAM and a 1 TB hard drive spinning at 5400 rpm. It runs Ubuntu Server, which runs [Lunora](/en/projects/lunora/), [MyTools](/en/projects/mytools/), [RoundRush](/en/projects/roundrush/) and [Nexora](/en/projects/nexora/), each with a production and a test instance, plus my smart home and a few other things. This post describes how it is set up and what I learned along the way.
+
+## What runs on it
+
+In total it is just under 30 Docker containers and a handful of services directly on the system:
+
+- **Four web apps**, each with a production and a test instance: Lunora (Django), MyTools (Django), RoundRush (Angular and Django Channels) and Nexora (Django). Plus their databases: PostgreSQL and Redis, partly on the system itself, partly as separate containers per app.
+- **Keycloak** for the shared login and a **portal** that shows every app with its live status (more on that below).
+- **[Home Assistant](https://www.home-assistant.io)** runs my smart home: lights, air conditioner, TV, Spotify, severe weather warnings from the German weather service and calendars. It is only reachable on my home network.
+- **SHDashboard** is my own dashboard for a wall tablet. It has no build step and no dependencies: HTML, CSS and vanilla JavaScript that talk to Home Assistant directly over its WebSocket API. It has a shopping list, calendar, lights, rain radar and a good-night mode. Every push runs a self-test in headless Chrome against a simulated Home Assistant. After a push, the tablet reloads itself within a minute or two.
+- **[Beszel](https://beszel.dev)** tracks CPU, memory, disk and containers over time. Next to it runs **serverdash**, a small dependency-free Python script of my own. It reads straight from the kernel's cgroups how much CPU and memory each app is using right now.
 
 ## Pushing is the deployment
 
