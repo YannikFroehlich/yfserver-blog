@@ -29,7 +29,7 @@ npm run build    # output in dist/
 
 ## Design
 
-`public/yfserver/` is a copy of the yfserver design system (source: `design/` in the private repo `yfserver-infra`). Copy it again after changes there. Pages use `.yf-head`, `.yf-posts`, `.yf-prose`. After a design change bump `?v=` in `src/layouts/Base.astro` (Cloudflare caches the CSS).
+`public/yfserver/` is a copy of the yfserver design system (source: `design/` in the private repo `yfserver-infra`). Copy it again after changes there. Pages use `.yf-head`, `.yf-posts`, `.yf-prose`. Links to files in `public/` go through `asset()` (`src/asset.ts`), which adds a content hash, so changed files never need a hard reload.
 
 ## Hosting
 

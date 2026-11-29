@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { t, url, site, formatDate, type Lang } from '../i18n';
+import { asset } from '../asset';
 import { projects, stack, career, type Group } from '../data/projects';
 
 interface Props { lang: Lang; posts: CollectionEntry<'blog'>[] }
@@ -27,7 +28,7 @@ let i = 0;  // entrance order
   <div class="yf-grid">
     {featured.map((p) => (
       <article class="yf-app yf-rise" style={`--i:${++i}; --app: ${p.color}`}>
-        <img src={`/icons/${p.icon}`} alt="" width="44" height="44">
+        <img src={asset(`/icons/${p.icon}`)} alt="" width="44" height="44">
         <div><a class="yf-app-name" href={url(lang, `projects/${p.slug}`)}>{p.name}</a><span class="yf-app-desc">{p.summary[lang]}</span></div>
         <span class="yf-app-go" aria-hidden="true">→</span>
         <div class="yf-app-foot">

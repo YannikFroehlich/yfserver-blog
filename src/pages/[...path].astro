@@ -7,6 +7,7 @@ import Base from '../layouts/Base.astro';
 import Home from '../components/Home.astro';
 import { t, langs, other, url, site, formatDate, type Lang } from '../i18n';
 import { projects, type Project } from '../data/projects';
+import { asset } from '../asset';
 
 type Props =
   | { kind: 'home' | 'blog'; lang: Lang; alt: string; posts: CollectionEntry<'blog'>[] }
@@ -57,7 +58,7 @@ const years = [...new Set(posts.map((p) => p.data.date.getFullYear()))];
   <Base lang={lang} title={`${props.project.name} · ${site.name}`} description={props.project.summary[lang]} alt={alt} active="projects">
     <header class="yf-head project-head">
       <a class="yf-back yf-rise" style="--i:1; margin: 0 0 32px" href={`${url(lang)}#projects`}>{s.backHome}</a>
-      <img class="yf-rise" style={`--i:2; --app: ${props.project.color}`} src={`/icons/${props.project.icon}`} alt="" width="56" height="56">
+      <img class="yf-rise" style={`--i:2; --app: ${props.project.color}`} src={asset(`/icons/${props.project.icon}`)} alt="" width="56" height="56">
       <h1 class="yf-rise" style="--i:3">{props.project.name}</h1>
       <p class="yf-sub yf-rise" style="--i:4">{props.project.summary[lang]}</p>
       <div class="project-meta yf-rise" style="--i:5">
@@ -72,7 +73,7 @@ const years = [...new Set(posts.map((p) => p.data.date.getFullYear()))];
       <div class="shots yf-rise" style="--i:7">
         {props.project.screens.map((c, i) => (
           <figure>
-            <a href={`/screens/${props.project.slug}-${i + 1}.webp`}><img src={`/screens/${props.project.slug}-${i + 1}.webp`} alt={c[lang]} width="1600" height="900" loading={i ? 'lazy' : 'eager'} decoding="async"></a>
+            <a href={asset(`/screens/${props.project.slug}-${i + 1}.webp`)}><img src={asset(`/screens/${props.project.slug}-${i + 1}.webp`)} alt={c[lang]} width="1600" height="900" loading={i ? 'lazy' : 'eager'} decoding="async"></a>
             <figcaption>{c[lang]}</figcaption>
           </figure>
         ))}

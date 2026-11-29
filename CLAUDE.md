@@ -20,5 +20,5 @@ Portfolio and blog at **yfserver.de** (German `/`, English `/en/`). Astro, stati
 ## Rules
 
 - Every user-facing text exists in German and English.
-- Styling comes from the yfserver design system in `public/yfserver/` (copy of `yfsrv1/design/`, see its README). No new colors outside the `--yf-*` tokens. After updating the copy, bump `?v=` in `src/layouts/Base.astro`.
+- Styling comes from the yfserver design system in `public/yfserver/` (copy of `yfsrv1/design/`, see its README). No new colors outside the `--yf-*` tokens. Files from `public/` are linked through `asset()` (`src/asset.ts`), which appends a content hash (`?v=`), so a changed file gets a new URL by itself; use it for every new link to a file in `public/`.
 - Personal data on the page is limited to what the user approved: name, contact e-mail `kontakt@yfserver.de`, GitHub. No employer, address or phone.
