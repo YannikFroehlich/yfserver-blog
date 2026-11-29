@@ -30,7 +30,7 @@ The test instances also sit behind Cloudflare Access. Anyone who isn't me never 
 
 ## One login for everything
 
-Each app used to have its own accounts. Now they all sign in through [Keycloak](https://www.keycloak.org), a self-hosted identity provider using OpenID Connect. One login, one two-factor prompt, and you are in every app. Nobody can sign up on their own: I create the accounts. Signing in with Google only links existing accounts and never creates new ones. It works the other way round too: signing out of the portal signs you out of every app, because Keycloak notifies each app directly (back-channel logout).
+Each app used to have its own accounts. Now they all sign in through [Keycloak](https://www.keycloak.org), a self-hosted identity provider using OpenID Connect. One login, one two-factor prompt, and you are in every app. The details are in [One login for all my apps](/en/blog/keycloak/). Nobody can sign up on their own: I create the accounts. Signing in with Google only links existing accounts and never creates new ones. It works the other way round too: signing out of the portal signs you out of every app, because Keycloak notifies each app directly (back-channel logout).
 
 So that a Keycloak outage can't lock me out, every app keeps an emergency password account that only admins can use.
 

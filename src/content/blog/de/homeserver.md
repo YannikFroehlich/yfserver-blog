@@ -30,7 +30,7 @@ Die Testinstanzen liegen zusätzlich hinter Cloudflare Access. Wer nicht ich ist
 
 ## Ein Login für alles
 
-Früher hatte jede App ihre eigenen Konten. Heute melden sich alle über [Keycloak](https://www.keycloak.org) an, einen selbst gehosteten Identity Provider mit OpenID Connect. Ein Login, eine Zwei-Faktor-Abfrage, und man ist in allen Apps drin. Registrieren kann sich niemand selbst: Konten lege ich an. Die Anmeldung mit Google verknüpft nur bestehende Konten und erstellt keine neuen. Umgekehrt gilt das auch: Wer sich im Portal abmeldet, ist in allen Apps abgemeldet, weil Keycloak jede App direkt benachrichtigt (Back-Channel Logout).
+Früher hatte jede App ihre eigenen Konten. Heute melden sich alle über [Keycloak](https://www.keycloak.org) an, einen selbst gehosteten Identity Provider mit OpenID Connect. Ein Login, eine Zwei-Faktor-Abfrage, und man ist in allen Apps drin. Wie das im Detail aufgebaut ist, steht in [Ein Login für alle meine Apps](/blog/keycloak/). Registrieren kann sich niemand selbst: Konten lege ich an. Die Anmeldung mit Google verknüpft nur bestehende Konten und erstellt keine neuen. Umgekehrt gilt das auch: Wer sich im Portal abmeldet, ist in allen Apps abgemeldet, weil Keycloak jede App direkt benachrichtigt (Back-Channel Logout).
 
 Damit ich mich bei einem Keycloak-Ausfall nicht aussperre, hat jede App ein Notfallkonto mit Passwort, das nur für Administratoren offen ist.
 
