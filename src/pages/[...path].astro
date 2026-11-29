@@ -68,7 +68,17 @@ const years = [...new Set(posts.map((p) => p.data.date.getFullYear()))];
         {props.project.repo ? <a class="yf-btn is-inline" href={props.project.repo}>{s.code} <span class="yf-arr">↗</span></a> : <span class="yf-small yf-faint">{s.privateRepo}</span>}
       </div>
     </header>
-    {Content && <article class="yf-prose yf-rise" style="--i:7"><Content /></article>}
+    {props.project.screens && (
+      <div class="shots yf-rise" style="--i:7">
+        {props.project.screens.map((c, i) => (
+          <figure>
+            <img src={`/screens/${props.project.slug}-${i + 1}.webp`} alt={c[lang]} width="1600" height="1000" loading={i ? 'lazy' : 'eager'} decoding="async">
+            <figcaption>{c[lang]}</figcaption>
+          </figure>
+        ))}
+      </div>
+    )}
+    {Content && <article class="yf-prose yf-rise" style="--i:8"><Content /></article>}
     <a class="yf-back" href={`${url(lang)}#projects`}>{s.backHome}</a>
   </Base>
 )}
@@ -115,4 +125,8 @@ const years = [...new Set(posts.map((p) => p.data.date.getFullYear()))];
   .project-head img { display: block; width: 56px; height: 56px; border-radius: 15px; margin-bottom: 22px; box-shadow: 0 10px 40px -10px color-mix(in srgb, var(--app) 60%, transparent); }
   .project-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 22px; }
   .project-actions { display: flex; align-items: center; gap: 10px; margin-top: 22px; }
+  .shots { display: grid; gap: 28px; margin: 0 0 48px; }
+  .shots figure { margin: 0; }
+  .shots img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--yf-line); box-shadow: var(--yf-shadow); }
+  .shots figcaption { margin-top: 10px; color: var(--yf-faint); font-size: 13px; }
 </style>

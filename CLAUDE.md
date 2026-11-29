@@ -8,6 +8,7 @@ Portfolio and blog at **yfserver.de** (German `/`, English `/en/`). Astro, stati
   - `name` is always the exact GitHub repo name (exception: the homeserver card, its repo `yfserver-infra` is private).
   - `repo` only for public repos; private ones show "Code privat".
   - Claims in summaries must come from the project's README or code, not guesses.
+- Screenshots: `public/screens/<slug>-<n>.webp` (1600 px wide), captions in the project's `screens` list in `projects.ts`. Taken from local demo instances with fictional data or as a guest, never from real accounts (personal data).
 - `src/content/projects/<de|en>/<slug>.md`: text of the detail page `/projects/<slug>/`, only for `featured` projects. Icons in `public/icons/`.
 - `src/content/blog/<de|en>/<slug>.md`: posts under `/blog/<slug>/`. Same file name in both folders = translations. `draft: true` hides a post in the build.
 - `src/pages/[...path].astro`: every route in one file; `src/components/Home.astro`: the portfolio home page; `src/layouts/Base.astro`: header, footer, language switch.

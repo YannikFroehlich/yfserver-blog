@@ -14,6 +14,7 @@ export interface Project {
   live?: string;
   repo?: string;          // only public repos
   summary: { de: string; en: string };
+  screens?: { de: string; en: string }[];  // captions; images are public/screens/<slug>-<n>.webp, n from 1
 }
 
 const gh = (name: string) => `https://github.com/YannikFroehlich/${name}`;
@@ -26,6 +27,9 @@ export const projects: Project[] = [
       de: 'Eigener Linux-Server, auf dem alle meine Web-Apps laufen: ein Login für alles, automatische Deploys, verschlüsselte Backups.',
       en: 'My own Linux server running all my web apps: one login for everything, automatic deploys, encrypted backups.',
     },
+    screens: [
+      { de: 'Das Portal my.yfserver.de mit Live-Status aller Apps', en: 'The portal my.yfserver.de with the live status of every app' },
+    ],
   },
   {
     slug: 'roundrush', name: 'RoundRush', year: 2026, group: 'server', featured: true, icon: 'roundrush.svg', color: '#ff916b',
@@ -34,6 +38,10 @@ export const projects: Project[] = [
       de: 'Multiplayer-Spielshow im Browser mit über zehn Spielen in Echtzeit. Gäste spielen ohne Konto mit.',
       en: 'Browser-based multiplayer game show with more than ten real-time games. Guests can join without an account.',
     },
+    screens: [
+      { de: 'Startseite mit der Spieleauswahl', en: 'Home page with the game selection' },
+      { de: 'Lobby: Code oder QR-Code teilen, Freunde treten bei', en: 'Lobby: share the code or QR code, friends join' },
+    ],
   },
   {
     slug: 'lunora', name: 'Lunora', year: 2026, group: 'server', featured: true, icon: 'lunora.svg', color: '#c2a276',
@@ -42,6 +50,10 @@ export const projects: Project[] = [
       de: 'Workspace-Dashboard mit Kalender, Wetter, Gewohnheiten, Whiteboards und Nachrichten zwischen Nutzern.',
       en: 'Workspace dashboard with calendar, weather, habits, whiteboards and messages between users.',
     },
+    screens: [
+      { de: 'Dashboard mit Terminen, Aufgaben, Gewohnheiten und Wetter (Demo-Daten)', en: 'Dashboard with appointments, tasks, habits and weather (demo data)' },
+      { de: 'Gewohnheiten-Tracker mit Serien', en: 'Habit tracker with streaks' },
+    ],
   },
   {
     slug: 'nexora', name: 'Nexora', year: 2026, group: 'server', featured: true, icon: 'nexora.svg', color: '#14b8a6',
@@ -50,6 +62,10 @@ export const projects: Project[] = [
       de: 'Overlays für OBS im Browser gestalten. Ein Link pro Overlay, Änderungen erscheinen sofort im Stream.',
       en: 'Design OBS overlays in the browser. One link per overlay, changes show up in the stream instantly.',
     },
+    screens: [
+      { de: 'Overlays, wie sie im Stream erscheinen: Score, Challenge, Spotify, Follower-Ziel', en: 'Overlays as they appear on stream: score, challenge, Spotify, follower goal' },
+      { de: 'Editor mit Live-Vorschau', en: 'Editor with live preview' },
+    ],
   },
   {
     slug: 'mytools', name: 'MyTools', year: 2026, group: 'server', featured: true, icon: 'mytools.png', color: '#3b82f6',
@@ -58,6 +74,10 @@ export const projects: Project[] = [
       de: 'Persönliches Dashboard mit Widgets, Notizen, Datei-Share, Chats und Multiplayer-Minispielen.',
       en: 'Personal dashboard with widgets, notes, file sharing, chats and multiplayer mini games.',
     },
+    screens: [
+      { de: 'Startseite mit Verknüpfungen und Widgets (Demo-Daten)', en: 'Start page with shortcuts and widgets (demo data)' },
+      { de: 'Notizen mit Tags und angepinnten Einträgen', en: 'Notes with tags and pinned entries' },
+    ],
   },
   {
     slug: 'yfremote', name: 'YFRemote.Server', year: 2026, group: 'windows', featured: true, icon: 'yfremote.png', color: '#6366f1',
