@@ -8,6 +8,7 @@ import Home from '../components/Home.astro';
 import { t, langs, other, url, site, formatDate, type Lang } from '../i18n';
 import { projects, type Project } from '../data/projects';
 import { asset } from '../asset';
+import { existsSync } from 'node:fs';
 
 type Props =
   | { kind: 'home' | 'blog'; lang: Lang; alt: string; posts: CollectionEntry<'blog'>[] }
@@ -44,6 +45,9 @@ const { lang, alt } = props;
 const s = t[lang];
 const Content = props.kind === 'post' ? (await render(props.post)).Content
   : props.kind === 'project' && props.entry ? (await render(props.entry)).Content : null;
+// Post preview image from scripts/og-image.py; without one the site image is used.
+const postImage = props.kind === 'post' ? `/og/blog/${props.post.id.replace('/', '-')}.png` : '';
+const image = postImage && existsSync(`public${postImage}`) ? postImage : undefined;
 const minutes = props.kind === 'post' ? Math.max(1, Math.round((props.post.body ?? '').split(/\s+/).length / 200)) : 0;
 const posts = 'posts' in props ? props.posts : [];
 const years = [...new Set(posts.map((p) => p.data.date.getFullYear()))];
@@ -86,7 +90,7 @@ const years = [...new Set(posts.map((p) => p.data.date.getFullYear()))];
 )}
 
 {props.kind === 'post' && Content && (
-  <Base lang={lang} title={`${props.post.data.title} · ${site.name}`} description={props.post.data.description} alt={alt} progress active="blog">
+  <Base lang={lang} title={`${props.post.data.title} · ${site.name}`} description={props.post.data.description} alt={alt} progress active="blog" image={image}>
     <header class="yf-head">
       <p class="yf-meta yf-rise" style="--i:1"><time datetime={props.post.data.date.toISOString()}>{formatDate(lang, props.post.data.date)}</time> · {minutes} {s.minutes}</p>
       <h1 class="yf-rise" style="--i:2">{props.post.data.title}</h1>
