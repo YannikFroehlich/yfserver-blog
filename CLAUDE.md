@@ -21,4 +21,4 @@ Portfolio and blog at **yfserver.de** (German `/`, English `/en/`). Astro, stati
 
 - Every user-facing text exists in German and English.
 - Styling comes from the yfserver design system in `public/yfserver/` (copy of `yfsrv1/design/`, see its README). No new colors outside the `--yf-*` tokens. Files from `public/` are linked through `asset()` (`src/asset.ts`), which appends a content hash (`?v=`), so a changed file gets a new URL by itself; use it for every new link to a file in `public/`.
-- Personal data on the page is limited to what the user approved: name, contact e-mail `kontakt@yfserver.de`, GitHub, and the career list (schools and the apprenticeship at Solarlux GmbH, Melle, as the user provided them). No address, phone or birth date.
+- Personal data on the page is limited to what the user approved: name, contact e-mail `kontakt@yfserver.de`, GitHub, and the career list (secondary schools and the apprenticeship at Solarlux GmbH, Melle, as the user provided them). No address, phone or birth date.

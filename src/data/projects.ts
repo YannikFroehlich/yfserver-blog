@@ -156,5 +156,4 @@ export const career: { from: number; to?: number; what: { de: string; en: string
   { from: 2025, what: { de: 'Ausbildung zum Fachinformatiker für Anwendungsentwicklung', en: 'Apprenticeship as an IT specialist for application development' }, where: 'Solarlux GmbH, Melle' },
   { from: 2021, to: 2024, what: { de: 'Informationstechnischer Assistent / Fachhochschulreife', en: 'Information technology assistant / university entrance qualification (Fachhochschulreife)' }, where: 'August-Griese-Berufskolleg Löhne' },
   { from: 2015, to: 2021, what: { de: 'Realschule', en: 'Secondary school (Realschule)' }, where: 'Realschule Enger' },
-  { from: 2011, to: 2015, what: { de: 'Grundschule', en: 'Primary school' }, where: 'Grundschule Oldinghausen' },
 ];
