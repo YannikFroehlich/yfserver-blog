@@ -129,7 +129,7 @@ export const projects: Project[] = [
     summary: { de: 'Website zum Tracker: Spieler suchen, Spielzeiten, Bestenlisten und Profile.', en: 'Website for the tracker: find players, play times, leaderboards and profiles.' },
   },
   {
-    slug: 'media-hub', name: 'media-hub', year: 2026, group: 'web', tech: ['TypeScript', 'Angular', 'SCSS'], live: 'https://media-hub-gules.vercel.app', repo: gh('media-hub'),
+    slug: 'media-hub', name: 'media-hub', year: 2026, group: 'web', tech: ['TypeScript', 'Angular', 'SCSS'], live: 'https://media.yfserver.de', repo: gh('media-hub'),
     summary: { de: 'TV-taugliches Dashboard für Medien und Websites mit mehreren Profilen und Stilen.', en: 'TV-friendly dashboard for media and websites with several profiles and styles.' },
   },
   {
