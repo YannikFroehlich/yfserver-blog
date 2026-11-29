@@ -72,7 +72,7 @@ const years = [...new Set(posts.map((p) => p.data.date.getFullYear()))];
       <div class="shots yf-rise" style="--i:7">
         {props.project.screens.map((c, i) => (
           <figure>
-            <img src={`/screens/${props.project.slug}-${i + 1}.webp`} alt={c[lang]} width="1600" height="1000" loading={i ? 'lazy' : 'eager'} decoding="async">
+            <img src={`/screens/${props.project.slug}-${i + 1}.webp`} alt={c[lang]} width="1600" height="900" loading={i ? 'lazy' : 'eager'} decoding="async">
             <figcaption>{c[lang]}</figcaption>
           </figure>
         ))}

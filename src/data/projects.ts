@@ -81,11 +81,22 @@ export const projects: Project[] = [
   },
   {
     slug: 'yfremote', name: 'YFRemote.Server', year: 2026, group: 'windows', featured: true, icon: 'yfremote.png', color: '#6366f1',
-    tech: ['C#', '.NET', 'TypeScript', 'WebSocket'], repo: gh('YFRemote.Server'),
+    tech: ['C#', '.NET', 'Angular', 'Kotlin', 'WebSocket'], repo: gh('YFRemote.Server'),
     summary: {
-      de: 'Macht Handy oder Tablet zur Tastatur und Maus für den Windows-PC, im Browser und ohne App-Installation.',
-      en: 'Turns a phone or tablet into a keyboard and mouse for a Windows PC, in the browser and without installing an app.',
+      de: 'Macht Handy oder Tablet zur Fernbedienung für den PC: Touchpad, Tastatur, Bildschirm, Controller, OBS und mehr, im Browser oder per Android-App.',
+      en: 'Turns a phone or tablet into a remote for the PC: touchpad, keyboard, screen, controller, OBS and more, in the browser or via the Android app.',
     },
+    screens: [
+      { de: 'Android-App mit gefundenen PCs, Fernbedienung mit Medienleiste und Touchpad', en: 'Android app with the PCs it found, remote with media bar, and touchpad' },
+      { de: 'Bildschirmansicht des PCs, virtuelle Tastatur und Live-Werte von CPU, GPU, RAM und Netzwerk', en: 'Screen view of the PC, virtual keyboard and live CPU, GPU, RAM and network stats' },
+      { de: 'Lautstärkemixer pro App, OBS-Steuerung (Stream, Aufnahme, Szenen, Quellen) und Präsentationsmodus', en: 'Per-app volume mixer, OBS control (stream, recording, scenes, sources) and presentation mode' },
+      { de: 'Controller-Modus: das Handy wird zum Xbox-Controller für Spiele am PC', en: 'Controller mode: the phone becomes an Xbox controller for PC games' },
+      { de: 'Controller-Editor: jede Taste und jeder Stick lässt sich verschieben, skalieren oder ausblenden', en: 'Controller editor: every button and stick can be moved, resized or hidden' },
+      { de: 'Eigene Tasten frei im Raster anordnen, Symbol wählen, Energie-Aktionen mit Rückfrage', en: 'Arrange your own buttons on a grid, pick an icon, power actions with confirmation' },
+      { de: 'Einstellungen: Maus und Scrollen, Tabs ein- und ausblenden, Layout-Profile mit JSON-Export', en: 'Settings: mouse and scrolling, show and hide tabs, layout profiles with JSON export' },
+      { de: 'Drei Stile für dieselbe Oberfläche: Standard, Futuristisch, Minimalistisch', en: 'Three styles for the same interface: Standard, Futuristic, Minimal' },
+      { de: 'Android-App: das Handy selbst fernsteuern lassen, Bluetooth-Controller, Verbindungsmenü', en: 'Android app: let the phone itself be remote-controlled, Bluetooth controller, connection menu' },
+    ],
   },
 
   // ---- further projects ----
