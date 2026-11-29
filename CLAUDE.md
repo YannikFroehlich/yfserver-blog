@@ -16,6 +16,7 @@ Portfolio and blog at **yfserver.de** (German `/`, English `/en/`). Astro, stati
 - `public/_redirects`: Cloudflare Pages redirects (old URLs).
 - `public/og-de.png` / `og-en.png`: link preview images (Open Graph tags in `Base.astro`). Name and role are repeated in `scripts/og-image.py`: after changing them in `i18n.ts`, update the script and run `python scripts/og-image.py`. The same script renders one preview per blog post with its title (`public/og/blog/<lang>-<slug>.png`, picked up automatically): run it after adding a post or changing a title, before pushing.
 - `src/pages/sitemap.xml.ts` builds the sitemap from the same data; `public/robots.txt` points to it.
+- `src/pages/[...lang]/rss.xml.ts` builds one RSS feed per language (`/rss.xml`, `/en/rss.xml`) from the non-draft posts; `Base.astro` links it in the `<head>`.
 
 ## Rules
 
