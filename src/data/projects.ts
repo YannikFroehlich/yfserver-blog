@@ -51,7 +51,7 @@ export const projects: Project[] = [
       en: 'Workspace dashboard with calendar, weather, habits, whiteboards and messages between users.',
     },
     screens: [
-      { de: 'Dashboard mit Terminen, Aufgaben, Gewohnheiten und Wetter (Demo-Daten)', en: 'Dashboard with appointments, tasks, habits and weather (demo data)' },
+      { de: 'Dashboard im Dunkelmodus mit Terminen, Aufgaben, Gewohnheiten und Wetter (Demo-Daten)', en: 'Dashboard in dark mode with appointments, tasks, habits and weather (demo data)' },
       { de: 'Gewohnheiten-Tracker mit Serien', en: 'Habit tracker with streaks' },
     ],
   },
