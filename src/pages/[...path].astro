@@ -106,7 +106,7 @@ const years = [...new Set(posts.map((p) => p.data.date.getFullYear()))];
 )}
 
 {(props.kind === 'apps' || props.kind === 'changelog') && (
-  <Base lang={lang} title={`${props.kind === 'apps' ? s.apps : s.changelog} · ${site.name}`} description={props.kind === 'apps' ? s.appsTagline : s.changelogTagline} alt={alt} active="apps">
+  <Base lang={lang} title={`${props.kind === 'apps' ? s.apps : s.changelog} · ${site.name}`} description={props.kind === 'apps' ? s.appsTagline : s.changelogTagline} alt={alt} wide={props.kind === 'apps'} active="apps">
     <header class="yf-head">
       <h1 class="yf-rise" style="--i:1">{props.kind === 'apps' ? s.apps : s.changelog}</h1>
       <p class="yf-sub yf-rise" style="--i:2">{props.kind === 'apps' ? s.appsTagline : s.changelogTagline}</p>

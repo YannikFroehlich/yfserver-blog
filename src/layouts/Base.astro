@@ -43,7 +43,9 @@ const s = t[lang];
 </head>
 <body class="yf-page">
   {progress && <div class="yf-progress" aria-hidden="true"></div>}
-  <div class:list={['yf-wrap', { 'is-narrow': !wide }]}>
+  {/* Header and footer always use the full width, like my.yfserver.de and apps.yfserver.de; only the
+      content of text pages is narrower (left-aligned, so it lines up with the logo). */}
+  <div class="yf-wrap">
     <header class="yf-top yf-rise" style="--i:0">
       <a class="yf-mark" href={url(lang)}>yfserver<span>.</span></a>
       <span class="yf-spacer"></span>
@@ -56,13 +58,14 @@ const s = t[lang];
       </nav>
       <button class="yf-icon-btn" type="button" data-yf-theme></button>
     </header>
-    <slot />
+    <div class:list={[{ 'yf-narrow': !wide }]}><slot /></div>
     <footer class="yf-foot">
       <span style="display: flex; gap: 18px; flex-wrap: wrap; align-items: center"><span>© {new Date().getFullYear()} {site.name}</span><span class="foot-status" hidden data-ok={s.statusOk} data-some={s.statusSome(1, 2).replace('1', '{d}').replace('2', '{t}')} data-unknown={s.statusUnknown}><span class="yf-dot"></span><span></span></span></span>
       <span style="display: flex; gap: 18px; flex-wrap: wrap"><a href="https://apps.yfserver.de">apps.yfserver.de</a><a href="https://my.yfserver.de">my.yfserver.de</a><a href={`mailto:${site.email}`}>{site.email}</a><a href={site.github}>GitHub</a></span>
     </footer>
   </div>
   <style is:global>
+    .yf-narrow { max-width: 680px; }
     .foot-status { display: inline-flex; align-items: center; gap: 8px; }
     .foot-status.is-bad .yf-dot { --c: var(--yf-warn); }
     .foot-status.is-unknown .yf-dot { --c: var(--yf-faint); }
