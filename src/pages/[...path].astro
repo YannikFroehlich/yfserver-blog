@@ -205,7 +205,7 @@ const years = [...new Set(posts.map((p) => p.data.date.getFullYear()))];
     const day = (ms: number) => new Intl.DateTimeFormat(root.dataset.locale, { day: 'numeric', month: 'short', year: 'numeric' }).format(ms);
     const mb = (b: number) => `${(b / 1048576).toLocaleString(root.dataset.locale, { maximumFractionDigits: b < 10485760 ? 1 : 0 })} MB`;
     const icon = (a: StoreApp, size: number) => a.icon ? `<img src="${esc(a.icon)}" alt="" width="${size}" height="${size}" loading="lazy">` : '';
-    loadStore().then((apps) => {
+    loadStore(root.dataset.lang as 'de' | 'en').then((apps) => {
       if (root.dataset.store === 'apps') {
         // The store app itself goes last, the apps it delivers come first
         const ordered = [...apps.filter((a) => a.pkg !== 'de.yfserver.apps'), ...apps.filter((a) => a.pkg === 'de.yfserver.apps')];

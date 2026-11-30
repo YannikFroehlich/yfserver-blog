@@ -11,10 +11,12 @@ export interface Change { app: StoreApp; version: StoreVersion }
 // Store metadata is German only; English pages show it as it is.
 const pick = (o: any) => o && (o.de ?? o['de-DE'] ?? o['en-US'] ?? Object.values(o)[0]);
 
-export async function loadStore(): Promise<StoreApp[]> {
+/** lang: which release notes (German changelogs.json, English changelogs-en.json; both rewritten for users
+ *  by the store's scripts/notes.py, raw text where that has not run). */
+export async function loadStore(lang: 'de' | 'en' = 'de'): Promise<StoreApp[]> {
   const [index, notes] = await Promise.all([
     fetch(`${REPO}/index-v2.json`).then((r) => { if (!r.ok) throw new Error(`index ${r.status}`); return r.json(); }),
-    fetch(`${REPO}/changelogs.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),  // optional
+    fetch(`${REPO}/${lang === 'en' ? 'changelogs-en.json' : 'changelogs.json'}`).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),  // optional
   ]);
   return Object.entries<any>(index.packages ?? {}).map(([pkg, { metadata: m, versions }]) => ({
     pkg,
@@ -58,7 +60,7 @@ export const notesText = (text: string) => text.split('\n')
 /** Changelog feed: /changelog.xml (German) and /en/changelog.xml, built by functions/. */
 export async function changelogRss(lang: 'de' | 'en', site: string): Promise<string> {
   const x = (s: string) => esc(s);
-  const items = changes(await loadStore()).slice(0, 40).map(({ app, version }) => `    <item>
+  const items = changes(await loadStore(lang)).slice(0, 40).map(({ app, version }) => `    <item>
       <title>${x(`${app.name} ${version.name}`)}</title>
       <link>${appLink(app.pkg)}</link>
       <guid isPermaLink="false">${x(`${app.pkg}@${version.code}`)}</guid>
