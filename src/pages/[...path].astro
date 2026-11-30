@@ -3,6 +3,7 @@
 //   /            portfolio home          /blog/        post list
 //   /blog/<slug>/ post                   /projects/<slug>/ featured project
 //   /apps/        store apps (live)       /changelog/  app changes (live, RSS: functions/changelog.xml.ts)
+//   /status/      service status (live, functions/api/status.ts)
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Home from '../components/Home.astro';
@@ -13,7 +14,7 @@ import { existsSync } from 'node:fs';
 
 type Props =
   | { kind: 'home' | 'blog'; lang: Lang; alt: string; posts: CollectionEntry<'blog'>[] }
-  | { kind: 'apps' | 'changelog'; lang: Lang; alt: string }
+  | { kind: 'apps' | 'changelog' | 'status'; lang: Lang; alt: string }
   | { kind: 'post'; lang: Lang; alt: string; post: CollectionEntry<'blog'> }
   | { kind: 'project'; lang: Lang; alt: string; project: Project; entry?: CollectionEntry<'projects'> };
 
@@ -32,6 +33,7 @@ export async function getStaticPaths() {
       { params: { path: toPath(url(lang, 'blog')) }, props: { kind: 'blog', lang, posts, alt: url(o, 'blog') } },
       { params: { path: toPath(url(lang, 'apps')) }, props: { kind: 'apps', lang, alt: url(o, 'apps') } },
       { params: { path: toPath(url(lang, 'changelog')) }, props: { kind: 'changelog', lang, alt: url(o, 'changelog') } },
+      { params: { path: toPath(url(lang, 'status')) }, props: { kind: 'status', lang, alt: url(o, 'status') } },
       ...posts.map((post) => {
         const slug = post.id.split('/')[1];
         return { params: { path: toPath(url(lang, `blog/${slug}`)) }, props: { kind: 'post', lang, post, alt: has(o, slug) ? url(o, `blog/${slug}`) : url(o, 'blog') } };
@@ -125,6 +127,21 @@ const years = [...new Set(posts.map((p) => p.data.date.getFullYear()))];
   </Base>
 )}
 
+{props.kind === 'status' && (
+  <Base lang={lang} title={`Status · ${site.name}`} description={s.statusTagline} alt={alt}>
+    <header class="yf-head">
+      <h1 class="yf-rise" style="--i:1">Status</h1>
+      <p class="yf-sub yf-rise" style="--i:2">{s.statusTagline}</p>
+    </header>
+    {/* Filled in the browser from /api/status and refreshed every minute */}
+    <div class="yf-rise" style="--i:3" data-status data-locale={s.locale}
+      data-t={JSON.stringify({ ...s.st, ok: s.statusOk, some: s.statusSome(1, 2).replace('1', '{d}').replace('2', '{t}'), unknown: s.statusUnknown })}>
+      <p class="yf-muted">{s.loading}</p>
+    </div>
+    <p class="status-note yf-faint yf-rise" style="--i:4">{s.st.note}</p>
+  </Base>
+)}
+
 {props.kind === 'blog' && (
   <Base lang={lang} title={`Blog · ${site.name}`} description={s.blogTagline} alt={alt} active="blog">
     <header class="yf-head">
@@ -180,7 +197,74 @@ const years = [...new Set(posts.map((p) => p.data.date.getFullYear()))];
   .lightbox::backdrop { background: rgb(0 0 0 / .8); }
   html:has(.lightbox[open]) { overflow: hidden; scrollbar-gutter: stable; }
   .lightbox img { display: block; max-width: 96vw; max-height: 94vh; border-radius: 12px; }
+  .status-sum { display: flex; align-items: center; gap: 12px; margin: 0 0 6px; font-size: 19px; font-weight: 600; letter-spacing: -.02em; }
+  .status-sum .yf-dot { width: 9px; height: 9px; }
+  .status-sum ~ .yf-notice { margin-top: 14px; }
+  .status-list { margin-top: 28px; }
+  .status-row { padding: 18px 0; border-top: 1px solid var(--yf-line); }
+  .status-head { display: flex; align-items: center; gap: 10px; font-size: 15px; }
+  .status-head b { font-weight: 600; letter-spacing: -.01em; }
+  .status-head .yf-spacer { flex: 1; }
+  .status-head > :last-child { font-size: 13px; white-space: nowrap; }
+  .status-bad { color: var(--yf-down); }
+  .yf-dot.is-unknown { --c: var(--yf-faint); }
+  .status-row .yf-bars { height: 26px; margin-top: 12px; gap: 3px; }
+  .status-row .yf-bars i { flex: 1; width: auto; }
+  .status-axis { display: flex; justify-content: space-between; margin-top: 6px; font-size: 12px; }
+  .status-note { margin-top: 28px; font-size: 13px; line-height: 1.6; }
 </style>
+
+<script>
+  // /status/: live state from functions/api/status.ts (portal's public-status.json), refreshed every minute.
+  import { esc } from '../store';
+  type App = { up: boolean; slow: boolean; ms: number | null; down_since: string | null; days: string[]; uptime: number | null };
+  const root = document.querySelector<HTMLElement>('[data-status]');
+  if (root) {
+    const t = JSON.parse(root.dataset.t!);
+    const loc = root.dataset.locale;
+    // Keys from APPS in status.py (yfserver-infra); an unknown key shows as itself until it is added here.
+    const NAMES: Record<string, [string, string]> = {
+      lunora: ['Lunora', 'lunora.yfserver.de'], mytools: ['MyTools', 'mytools.yfserver.de'],
+      roundrush: ['RoundRush', 'roundrush.yfserver.de'], nexora: ['Nexora', 'nexora.yfserver.de'],
+      yfserver: ['yfserver.de', 'Portfolio · Blog'], mediahub: ['Media Hub', 'media.yfserver.de'],
+      apps: ['YFAppstore', 'apps.yfserver.de'], repo: ['F-Droid', 'repo.yfserver.de'],
+    };
+    const when = (iso: string) => {
+      const d = new Date(iso);
+      const today = d.toDateString() === new Date().toDateString();
+      return d.toLocaleString(loc, today ? { hour: '2-digit', minute: '2-digit' } : { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    };
+    const pct = (n: number | null) => n == null ? '–' : `${n.toLocaleString(loc, { maximumFractionDigits: 2 })} %`;
+    const dayLabel = (i: number, n: number) => new Date(Date.now() - (n - 1 - i) * 864e5).toLocaleDateString(loc, { day: 'numeric', month: 'short' });
+    let last = '';
+    const load = async () => {
+      let d: { unknown?: boolean; checked?: string; apps?: Record<string, App> };
+      try { d = await (await fetch('/api/status')).json(); } catch { d = { unknown: true }; }
+      const json = JSON.stringify(d);
+      if (json === last) return;  // unchanged: keep the bars from growing in again
+      last = json;
+      const apps = Object.entries(d.apps ?? {});
+      const down = apps.filter(([, a]) => !a.up).length;
+      const sum = d.unknown ? t.unknown : down ? t.some.replace('{d}', String(down)).replace('{t}', String(apps.length)) : t.ok;
+      root.innerHTML = `<p class="status-sum"><span class="yf-dot${d.unknown ? ' is-unknown' : down ? ' is-bad' : ''}"></span><span>${esc(sum)}</span></p>
+        ${d.unknown && d.checked ? `<p class="yf-notice is-warn">${esc(t.stale.replace('{at}', when(d.checked)))}</p>`
+          : d.checked ? `<p class="yf-faint yf-small">${esc(t.checked.replace('{at}', when(d.checked)))}</p>` : ''}
+        <div class="status-list">${apps.map(([key, a]) => {
+          const [name, sub] = NAMES[key] ?? [key, ''];
+          const state = d.unknown ? '' : a.up ? `${a.ms} ms${a.slow ? ` · ${t.slow}` : ''}` : t.down.replace('{at}', when(a.down_since!));
+          const dot = d.unknown ? ' is-unknown' : !a.up ? ' is-bad' : a.slow ? ' is-warn' : '';
+          return `<section class="status-row">
+            <div class="status-head"><span class="yf-dot${dot}"></span><b>${esc(name)}</b><span class="yf-faint yf-hide-sm">${esc(sub)}</span><span class="yf-spacer"></span><span class="${a.up || d.unknown ? 'yf-muted' : 'status-bad'}">${esc(state)}</span></div>
+            <div class="yf-bars" role="img" aria-label="${esc(t.uptime)}: ${pct(a.uptime)}">${a.days.map((s, i) =>
+              `<i style="--b:${i}"${s === 'ok' ? '' : ` class="is-${{ down: 'bad', warn: 'warn' }[s] ?? 'none'}"`} title="${dayLabel(i, a.days.length)}: ${esc(t.day[s] ?? s)}"></i>`).join('')}</div>
+            <div class="status-axis yf-faint"><span>${esc(t.ago)}</span><span title="${esc(t.uptime)}">${pct(a.uptime)}</span><span>${esc(t.today)}</span></div>
+          </section>`;
+        }).join('')}</div>`;
+    };
+    load();
+    setInterval(load, 60000);
+  }
+</script>
 
 <script>
   // Screenshot lightbox: the link opens the image itself without JS, the native <dialog> with it.

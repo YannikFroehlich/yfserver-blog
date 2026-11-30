@@ -49,6 +49,18 @@ export const t = {
     statusOk: 'Alle Systeme laufen',
     statusSome: (down: number, total: number) => `${down} von ${total} Diensten gestört`,
     statusUnknown: 'Status gerade nicht abrufbar',
+    statusTagline: 'Ob meine Dienste gerade laufen, jede Minute geprüft, mit den letzten 30 Tagen.',
+    st: {
+      checked: 'Zuletzt geprüft {at}, jede Minute neu.',
+      stale: 'Der Server yfsrv1 meldet sich seit {at} nicht. Darunter steht der letzte bekannte Stand.',
+      down: 'gestört seit {at}',
+      slow: 'langsam',
+      ago: 'vor 30 Tagen',
+      today: 'heute',
+      uptime: 'Verfügbarkeit in 30 Tagen',
+      day: { ok: 'ohne Störung', warn: 'kurz gestört oder langsam', down: 'überwiegend gestört', none: 'keine Daten' },
+      note: 'Geprüft wird von yfsrv1 aus über die öffentliche Adresse. yfserver.de, Media Hub, YFAppstore und das Repo laufen auf Cloudflare und bleiben auch erreichbar, wenn der Server aus ist.',
+    },
   },
   en: {
     locale: 'en-GB',
@@ -91,6 +103,18 @@ export const t = {
     statusOk: 'All systems running',
     statusSome: (down: number, total: number) => `${down} of ${total} services disrupted`,
     statusUnknown: 'Status not available right now',
+    statusTagline: 'Whether my services are up right now, checked every minute, with the last 30 days.',
+    st: {
+      checked: 'Last checked {at}, every minute.',
+      stale: 'The server yfsrv1 has not reported since {at}. Below is the last known state.',
+      down: 'down since {at}',
+      slow: 'slow',
+      ago: '30 days ago',
+      today: 'today',
+      uptime: 'Uptime over 30 days',
+      day: { ok: 'no issues', warn: 'brief outage or slow', down: 'mostly down', none: 'no data' },
+      note: 'Checks run from yfsrv1 against the public address. yfserver.de, Media Hub, YFAppstore and the repo run on Cloudflare and stay up even when the server is off.',
+    },
   },
 };
 
