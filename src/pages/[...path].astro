@@ -2,6 +2,7 @@
 // All routes in one file, German without prefix, English under /en/:
 //   /            portfolio home          /blog/        post list
 //   /blog/<slug>/ post                   /projects/<slug>/ featured project
+//   /apps/        store apps (live)       /changelog/  app changes (live, RSS: functions/changelog.xml.ts)
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Home from '../components/Home.astro';
@@ -12,6 +13,7 @@ import { existsSync } from 'node:fs';
 
 type Props =
   | { kind: 'home' | 'blog'; lang: Lang; alt: string; posts: CollectionEntry<'blog'>[] }
+  | { kind: 'apps' | 'changelog'; lang: Lang; alt: string }
   | { kind: 'post'; lang: Lang; alt: string; post: CollectionEntry<'blog'> }
   | { kind: 'project'; lang: Lang; alt: string; project: Project; entry?: CollectionEntry<'projects'> };
 
@@ -28,6 +30,8 @@ export async function getStaticPaths() {
     return [
       { params: { path: toPath(url(lang)) }, props: { kind: 'home', lang, posts, alt: url(o) } },
       { params: { path: toPath(url(lang, 'blog')) }, props: { kind: 'blog', lang, posts, alt: url(o, 'blog') } },
+      { params: { path: toPath(url(lang, 'apps')) }, props: { kind: 'apps', lang, alt: url(o, 'apps') } },
+      { params: { path: toPath(url(lang, 'changelog')) }, props: { kind: 'changelog', lang, alt: url(o, 'changelog') } },
       ...posts.map((post) => {
         const slug = post.id.split('/')[1];
         return { params: { path: toPath(url(lang, `blog/${slug}`)) }, props: { kind: 'post', lang, post, alt: has(o, slug) ? url(o, `blog/${slug}`) : url(o, 'blog') } };
@@ -101,6 +105,26 @@ const years = [...new Set(posts.map((p) => p.data.date.getFullYear()))];
   </Base>
 )}
 
+{(props.kind === 'apps' || props.kind === 'changelog') && (
+  <Base lang={lang} title={`${props.kind === 'apps' ? s.apps : s.changelog} · ${site.name}`} description={props.kind === 'apps' ? s.appsTagline : s.changelogTagline} alt={alt} active="apps">
+    <header class="yf-head">
+      <h1 class="yf-rise" style="--i:1">{props.kind === 'apps' ? s.apps : s.changelog}</h1>
+      <p class="yf-sub yf-rise" style="--i:2">{props.kind === 'apps' ? s.appsTagline : s.changelogTagline}</p>
+      <div class="store-links yf-rise" style="--i:3">
+        {props.kind === 'apps'
+          ? <><a class="yf-btn is-inline is-primary" href="https://apps.yfserver.de">{s.getStore} <span class="yf-arr">↗</span></a><a class="yf-btn is-inline" href={url(lang, 'changelog')}>{s.changelog}</a></>
+          : <><a class="yf-btn is-inline" href={url(lang, 'apps')}>{s.apps}</a><a class="yf-btn is-inline" href={lang === 'de' ? '/changelog.xml' : '/en/changelog.xml'}>{s.feed}</a></>}
+      </div>
+    </header>
+    {/* Filled in the browser from repo.yfserver.de (src/store.ts), so new versions need no rebuild */}
+    <div class="yf-rise" style="--i:4" data-store={props.kind} data-lang={lang} data-locale={s.locale}
+      data-t={JSON.stringify({ open: s.openStore, down: s.storeDown, none: s.noChanges, all: s.allChanges, changes: url(lang, 'changelog') })}>
+      <p class="yf-muted">{s.loading}</p>
+    </div>
+    <noscript><p class="yf-muted"><a href="https://apps.yfserver.de">apps.yfserver.de</a></p></noscript>
+  </Base>
+)}
+
 {props.kind === 'blog' && (
   <Base lang={lang} title={`Blog · ${site.name}`} description={s.blogTagline} alt={alt} active="blog">
     <header class="yf-head">
@@ -128,6 +152,20 @@ const years = [...new Set(posts.map((p) => p.data.date.getFullYear()))];
 )}
 
 <style is:global>
+  .store-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .store-app .yf-app-desc { -webkit-line-clamp: 3; }
+  .store-shots { grid-column: 1 / -1; display: flex; gap: 8px; margin-top: 14px; overflow: hidden; }
+  .store-shots img { height: 120px; width: auto; border-radius: 8px; border: 1px solid var(--yf-line); }
+  .store-more { margin-top: 28px; }
+  .change { padding: 18px 0; border-top: 1px solid var(--yf-line); }
+  .change-head { display: flex; align-items: center; gap: 12px; }
+  .change-head img { width: 32px; height: 32px; border-radius: 9px; }
+  .change-head b { font-weight: 600; letter-spacing: -.02em; }
+  .change-head time { margin-left: auto; color: var(--yf-faint); font-size: 13px; white-space: nowrap; }
+  .change .yf-prose { margin: 10px 0 0 44px; font-size: 15px; line-height: 1.6; color: var(--yf-muted); }
+  .change .yf-prose :is(p, ul) { margin: 0 0 .6em; }
+  .change .yf-prose h4 { margin: .8em 0 .3em; font-size: 13px; color: var(--yf-text); }
+  @media (max-width: 680px) { .change .yf-prose { margin-left: 0; } .store-shots img { height: 96px; } }
   .project-head img { display: block; width: 56px; height: 56px; border-radius: 15px; margin-bottom: 22px; box-shadow: 0 10px 40px -10px color-mix(in srgb, var(--app) 60%, transparent); }
   .project-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 22px; }
   .project-actions { display: flex; align-items: center; gap: 10px; margin-top: 22px; }
@@ -156,4 +194,39 @@ const years = [...new Set(posts.map((p) => p.data.date.getFullYear()))];
     box.showModal();
   }));
   box?.addEventListener('click', () => box.close());
+</script>
+
+<script>
+  // /apps/ and /changelog/: render the live store data into [data-store].
+  import { loadStore, changes, notesHtml, esc, appLink, type StoreApp } from '../store';
+  const root = document.querySelector<HTMLElement>('[data-store]');
+  if (root) {
+    const t = JSON.parse(root.dataset.t!);
+    const day = (ms: number) => new Intl.DateTimeFormat(root.dataset.locale, { day: 'numeric', month: 'short', year: 'numeric' }).format(ms);
+    const mb = (b: number) => `${(b / 1048576).toLocaleString(root.dataset.locale, { maximumFractionDigits: b < 10485760 ? 1 : 0 })} MB`;
+    const icon = (a: StoreApp, size: number) => a.icon ? `<img src="${esc(a.icon)}" alt="" width="${size}" height="${size}" loading="lazy">` : '';
+    loadStore().then((apps) => {
+      if (root.dataset.store === 'apps') {
+        // The store app itself goes last, the apps it delivers come first
+        const ordered = [...apps.filter((a) => a.pkg !== 'de.yfserver.apps'), ...apps.filter((a) => a.pkg === 'de.yfserver.apps')];
+        root.innerHTML = `<div class="yf-grid">${ordered.map((a) => {
+          const v = a.versions[0];
+          return `<article class="yf-app store-app">
+            ${icon(a, 44)}
+            <div><a class="yf-app-name" href="${appLink(a.pkg)}">${esc(a.name)}</a><span class="yf-app-desc">${esc(a.summary)}</span></div>
+            <span class="yf-app-go" aria-hidden="true">↗</span>
+            ${a.shots.length ? `<div class="store-shots" aria-hidden="true">${a.shots.slice(0, 3).map((src) => `<img src="${esc(src)}" alt="" loading="lazy">`).join('')}</div>` : ''}
+            <div class="yf-app-foot"><span>${esc(v.name)} · ${day(v.added)}</span><span class="yf-spacer"></span><span class="yf-chip">${mb(v.size)}</span></div>
+          </article>`;
+        }).join('')}</div>
+        <p class="store-more"><a class="yf-link" href="${t.changes}">${esc(t.all)}</a></p>`;
+      } else {
+        const list = changes(apps).slice(0, 40);
+        root.innerHTML = list.length ? list.map(({ app, version }) => `<section class="change">
+            <div class="change-head">${icon(app, 32)}<a href="${appLink(app.pkg)}"><b>${esc(app.name)}</b> ${esc(version.name)}</a><time>${day(version.added)}</time></div>
+            <div class="yf-prose">${notesHtml(version.notes)}</div>
+          </section>`).join('') : `<p class="yf-muted">${esc(t.none)}</p>`;
+      }
+    }).catch(() => { root.innerHTML = `<p class="yf-notice">${esc(t.down)} <a href="https://apps.yfserver.de">apps.yfserver.de</a></p>`; });
+  }
 </script>

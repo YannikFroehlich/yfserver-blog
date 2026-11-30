@@ -2,7 +2,7 @@
 import { t, url, site, type Lang } from '../i18n';
 import { asset } from '../asset';
 
-interface Props { lang: Lang; title: string; description?: string; alt: string; progress?: boolean; wide?: boolean; active?: 'projects' | 'blog'; image?: string }
+interface Props { lang: Lang; title: string; description?: string; alt: string; progress?: boolean; wide?: boolean; active?: 'projects' | 'apps' | 'blog'; image?: string }
 const { lang, title, description, alt, progress = false, wide = false, active, image = `/og-${lang}.png` } = Astro.props;
 const s = t[lang];
 ---
@@ -28,6 +28,7 @@ const s = t[lang];
   <meta name="twitter:card" content="summary_large_image">
   <link rel="sitemap" href="/sitemap.xml">
   <link rel="alternate" type="application/rss+xml" title={`Blog · ${site.name}`} href={lang === 'de' ? '/rss.xml' : '/en/rss.xml'}>
+  <link rel="alternate" type="application/rss+xml" title={`${s.changelog} · ${site.name}`} href={lang === 'de' ? '/changelog.xml' : '/en/changelog.xml'}>
   <link rel="alternate" hreflang={lang === 'de' ? 'en' : 'de'} href={new URL(alt, Astro.site)}>
   <link rel="icon" href={asset('/favicon.svg')} type="image/svg+xml">
   <link rel="preload" href="/yfserver/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -47,6 +48,7 @@ const s = t[lang];
       <a class="yf-mark" href={url(lang)}>yfserver<span>.</span></a>
       <span class="yf-spacer"></span>
       <a class:list={['yf-nav yf-hide-sm', { 'is-on': active === 'projects' }]} href={`${url(lang)}#projects`}>{s.nav.projects}</a>
+      <a class:list={['yf-nav', { 'is-on': active === 'apps' }]} href={url(lang, 'apps')}>{s.nav.apps}</a>
       <a class:list={['yf-nav', { 'is-on': active === 'blog' }]} href={url(lang, 'blog')}>{s.nav.blog}</a>
       <nav class="yf-seg" aria-label={s.language}>
         <a class:list={[{ 'is-on': lang === 'de' }]} href={lang === 'de' ? url('de') : alt} hreflang="de" lang="de">DE</a>
@@ -56,9 +58,26 @@ const s = t[lang];
     </header>
     <slot />
     <footer class="yf-foot">
-      <span>© {new Date().getFullYear()} {site.name}</span>
+      <span style="display: flex; gap: 18px; flex-wrap: wrap; align-items: center"><span>© {new Date().getFullYear()} {site.name}</span><span class="foot-status" hidden data-ok={s.statusOk} data-some={s.statusSome(1, 2).replace('1', '{d}').replace('2', '{t}')} data-unknown={s.statusUnknown}><span class="yf-dot"></span><span></span></span></span>
       <span style="display: flex; gap: 18px; flex-wrap: wrap"><a href="https://apps.yfserver.de">apps.yfserver.de</a><a href="https://my.yfserver.de">my.yfserver.de</a><a href={`mailto:${site.email}`}>{site.email}</a><a href={site.github}>GitHub</a></span>
     </footer>
   </div>
+  <style is:global>
+    .foot-status { display: inline-flex; align-items: center; gap: 8px; }
+    .foot-status.is-bad .yf-dot { --c: var(--yf-warn); }
+    .foot-status.is-unknown .yf-dot { --c: var(--yf-faint); }
+  </style>
+  <script>
+    // Footer status line from the portal's public counts (functions/api/status.ts); hidden until it answers.
+    const el = document.querySelector<HTMLElement>('.foot-status');
+    if (el) fetch('/api/status').then((r) => r.json()).then((d: { up?: number; total?: number; unknown?: boolean }) => {
+      const down = (d.total ?? 0) - (d.up ?? 0);
+      el.classList.toggle('is-unknown', !!d.unknown);
+      el.classList.toggle('is-bad', !d.unknown && down > 0);
+      el.lastElementChild!.textContent = d.unknown ? el.dataset.unknown! : down > 0
+        ? el.dataset.some!.replace('{d}', String(down)).replace('{t}', String(d.total)) : el.dataset.ok!;
+      el.hidden = false;
+    }).catch(() => {});
+  </script>
 </body>
 </html>
