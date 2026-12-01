@@ -93,7 +93,9 @@ html:has(.yf-page) { background: var(--yf-bg); color: var(--yf-text); transition
 /* ---------- 3. Kopfzeile ---------- */
 .yf-top { display: flex; align-items: center; gap: 20px; height: 72px; }
 .yf-spacer { flex: 1; }
-.yf-mark { font-weight: 600; font-size: 16px; letter-spacing: -.03em; white-space: nowrap; }
+.yf-mark { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 16px; letter-spacing: -.03em; white-space: nowrap; }
+/* Logo vor dem Schriftzug; logo.svg liegt neben dieser Datei. Die Linie hält die dunkle Kachel auch im Dark Mode sichtbar */
+.yf-mark::before { content: ''; flex: none; width: 24px; height: 24px; border-radius: 6px; background: url('logo.svg') center / contain no-repeat; box-shadow: inset 0 0 0 1px var(--yf-line-2); }
 .yf-mark span { color: var(--yf-faint); transition: color .4s; }
 .yf-mark:hover span { color: var(--yf-text); }
 .yf-nav { color: var(--yf-muted); font-size: 14px; transition: color .3s; }
