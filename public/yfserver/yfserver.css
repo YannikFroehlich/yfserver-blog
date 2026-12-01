@@ -97,7 +97,7 @@ html:has(.yf-page) { background: var(--yf-bg); color: var(--yf-text); transition
 .yf-mark { display: inline-flex; align-items: center; font-weight: 600; font-size: 16px; letter-spacing: -.03em; white-space: nowrap; }
 /* Logo vor dem Schriftzug; logo.svg liegt neben dieser Datei. Die Linie hält die dunkle Kachel auch im Dark Mode sichtbar */
 /* Abstand nur am Logo: ein gap stünde auch zwischen Schriftzug und Punkt */
-.yf-mark::before { content: ''; flex: none; margin-right: 10px; width: 24px; height: 24px; border-radius: 6px; background: url('logo.svg') center / contain no-repeat; box-shadow: inset 0 0 0 1px var(--yf-line-2); }
+.yf-mark::before { content: ''; flex: none; margin-right: 10px; width: 24px; height: 24px; border-radius: 6px; background: url('logo.svg?v=9c8bbc415f') center / contain no-repeat; box-shadow: inset 0 0 0 1px var(--yf-line-2); }
 .yf-mark span { color: var(--yf-faint); transition: color .4s; }
 .yf-mark:hover span { color: var(--yf-brand); }
 .yf-nav { color: var(--yf-muted); font-size: 14px; transition: color .3s; }
