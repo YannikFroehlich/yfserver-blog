@@ -1,0 +1,11 @@
+{
+  "name": "yfserver",
+  "short_name": "yfserver",
+  "description": "Yannik Fröhlich: Projekte, Apps und Blog",
+  "lang": "de",
+  "start_url": "/",
+  "display": "minimal-ui",
+  "background_color": "#0a0a0b",
+  "theme_color": "#0a0a0b",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

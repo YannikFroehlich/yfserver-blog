@@ -24,6 +24,29 @@ def font(size, weight):
     return f
 
 
+def logo(size):
+    """public/yfserver/logo.svg (yf ligature, green dot) drawn with Pillow, 4x supersampled: no SVG renderer needed."""
+    k = size * 4 / 64  # the SVG's 64-unit viewBox -> pixels
+    im = Image.new("RGBA", (size * 4, size * 4), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    # faint edge like the header (.yf-mark::before), so the dark tile stays visible on the dark background
+    d.rounded_rectangle((0, 0, size * 4 - 1, size * 4 - 1), radius=15 * k, fill="#121212", outline=(255, 255, 255, 33), width=round(k))
+    w = 6 * k
+    strokes = [
+        [(15, 18), (28.4, 33)],
+        [(34, 18), (22, 50)],
+        [(41, 48)] + [(41 + 9 * t * t, 16 + 9 * (1 - t) ** 2) for t in (i / 12 for i in range(13))],  # f stem + top curve
+        [(29.5, 30), (49, 30)],
+    ]
+    for pts in strokes:
+        pts = [(x * k, y * k) for x, y in pts]
+        d.line(pts, fill="#f0efea", width=round(w), joint="curve")
+        for x, y in (pts[0], pts[-1]):  # round caps
+            d.ellipse((x - w / 2, y - w / 2, x + w / 2, y + w / 2), fill="#f0efea")
+    d.ellipse((47 * k, 42 * k, 55 * k, 50 * k), fill="#22c55e")
+    return im.resize((size, size), Image.LANCZOS)
+
+
 def canvas():
     img = Image.new("RGB", (W, H), BG)
     # soft light in the app colors, like the top of the site
@@ -35,8 +58,11 @@ def canvas():
     img.paste(glow.filter(ImageFilter.GaussianBlur(110)), (0, 0), glow.filter(ImageFilter.GaussianBlur(110)))
 
     d = ImageDraw.Draw(img)
-    d.text((80, 72), "yfserver", font=font(34, 600), fill=TEXT)
-    d.text((80 + d.textlength("yfserver", font=font(34, 600)), 72), ".", font=font(34, 600), fill=FAINT)
+    mark = logo(44)
+    img.paste(mark, (80, 66), mark)
+    x = 80 + 44 + 14  # wordmark next to the logo, vertically centered on it
+    d.text((x, 88), "yfserver", font=font(34, 600), fill=TEXT, anchor="lm")
+    d.text((x + d.textlength("yfserver", font=font(34, 600)), 88), ".", font=font(34, 600), fill=FAINT, anchor="lm")
     for i, color in enumerate(APPS):  # one dot per app, bottom right
         cx = W - 80 - (len(APPS) - 1 - i) * 30
         d.ellipse((cx - 8, 542, cx + 8, 558), fill=color)

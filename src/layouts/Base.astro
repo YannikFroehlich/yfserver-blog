@@ -31,6 +31,9 @@ const s = t[lang];
   <link rel="alternate" type="application/rss+xml" title={`${s.changelog} · ${site.name}`} href={lang === 'de' ? '/changelog.xml' : '/en/changelog.xml'}>
   <link rel="alternate" hreflang={lang === 'de' ? 'en' : 'de'} href={new URL(alt, Astro.site)}>
   <link rel="icon" href={asset('/favicon.svg')} type="image/svg+xml">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0a0b" media="(prefers-color-scheme: dark)">
   <link rel="preload" href="/yfserver/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href={asset('/yfserver/yfserver.css')}>
   <script is:inline src={asset('/yfserver/yfserver.js')}></script>
