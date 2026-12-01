@@ -3,12 +3,13 @@ import type { CollectionEntry } from 'astro:content';
 import { t, url, site, formatDate, type Lang } from '../i18n';
 import { asset } from '../asset';
 import { projects, stack, career, type Group } from '../data/projects';
+import StoreBadge from './StoreBadge.astro';
 
 interface Props { lang: Lang; posts: CollectionEntry<'blog'>[] }
 const { lang, posts } = Astro.props;
 const s = t[lang];
 const featured = projects.filter((p) => p.featured);
-const groups: Group[] = ['windows', 'android', 'web'];
+const groups: Group[] = ['windows', 'android', 'games', 'web'];
 const rest = (g: Group) => projects.filter((p) => !p.featured && p.group === g);
 let i = 0;  // entrance order
 ---
@@ -34,6 +35,7 @@ let i = 0;  // entrance order
         <div class="yf-app-foot">
           <span class="tech">{p.tech.slice(0, 3).join(' · ')}</span>
           <span class="yf-spacer"></span>
+          <StoreBadge lang={lang} store={p.store} win={p.win} />
           {p.live && <a class="yf-chip" href={p.live}>Live ↗</a>}
           {p.repo && <a class="yf-chip" href={p.repo}>{s.code}</a>}
         </div>
@@ -54,6 +56,7 @@ let i = 0;  // entrance order
               <a class="mini-name" href={p.live ?? p.repo ?? undefined}>{p.name}{(p.live || p.repo) && <span aria-hidden="true"> ↗</span>}</a>
               <span class="mini-desc">{p.summary[lang]}</span>
               <span class="mini-tech">{p.tech.join(' · ')}</span>
+              {(p.store || p.win) && <span class="mini-links"><StoreBadge lang={lang} store={p.store} win={p.win} /></span>}
             </li>
           ))}
         </ul>
@@ -111,7 +114,8 @@ let i = 0;  // entrance order
   .sec-h { margin: 0 0 18px; font-size: 13px; font-weight: 500; letter-spacing: .02em; color: var(--yf-muted); }
   .sec-row { display: flex; justify-content: space-between; align-items: baseline; }
   .tech { color: var(--yf-faint); }
-  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; }
+  .mini-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
   .col-h { margin: 0 0 6px; padding-bottom: 10px; border-bottom: 1px solid var(--yf-line); font-size: 13px; font-weight: 600; }
   .mini { list-style: none; margin: 0; padding: 0; }
   .mini li { display: grid; gap: 2px; padding: 14px 0; border-bottom: 1px solid var(--yf-line); }

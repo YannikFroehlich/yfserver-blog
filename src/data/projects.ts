@@ -1,6 +1,6 @@
 // All projects in one place. `name` = exact GitHub repo name (homeserver: repo is private yfserver-infra). Featured ones get a card on the home page and a detail page
 // (text in src/content/projects/<lang>/<slug>.md); the rest are listed compactly by group.
-export type Group = 'server' | 'windows' | 'android' | 'web';
+export type Group = 'server' | 'windows' | 'android' | 'games' | 'web';
 
 export interface Project {
   slug: string;
@@ -15,6 +15,8 @@ export interface Project {
   repo?: string;          // only public repos
   summary: { de: string; en: string };
   screens?: { de: string; en: string }[];  // captions; images are public/screens/<slug>-<n>.webp, n from 1
+  store?: string;         // Android package in the YFAppstore: link + live version and downloads (StoreBadge)
+  win?: string;           // GitHub repo in the store's windows.json: installer link + live version (StoreBadge)
 }
 
 const gh = (name: string) => `https://github.com/YannikFroehlich/${name}`;
@@ -81,7 +83,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'yfremote', name: 'YFRemote.Server', year: 2026, group: 'windows', featured: true, icon: 'yfremote.png', color: '#6366f1',
-    tech: ['C#', '.NET', 'Angular', 'Kotlin', 'WebSocket'], repo: gh('YFRemote.Server'),
+    tech: ['C#', '.NET', 'Angular', 'Kotlin', 'WebSocket'], repo: gh('YFRemote.Server'), store: 'de.yfserver.yfremote', win: 'YannikFroehlich/YFRemote.Server',
     summary: {
       de: 'Macht Handy oder Tablet zur Fernbedienung für den PC: Touchpad, Tastatur, Bildschirm, Controller, OBS und mehr, im Browser oder per Android-App.',
       en: 'Turns a phone or tablet into a remote for the PC: touchpad, keyboard, screen, controller, OBS and more, in the browser or via the Android app.',
@@ -101,11 +103,11 @@ export const projects: Project[] = [
 
   // ---- further projects ----
   {
-    slug: 'yftimetracker', name: 'YFTimeTracker', year: 2026, group: 'windows', tech: ['C#', 'WinUI', 'PostgreSQL'], repo: gh('YFTimeTracker'),
+    slug: 'yftimetracker', name: 'YFTimeTracker', year: 2026, group: 'windows', tech: ['C#', 'WinUI', 'PostgreSQL'], repo: gh('YFTimeTracker'), win: 'YannikFroehlich/YFTimeTracker',
     summary: { de: 'Erfasst Spielzeit automatisch und erkennt alle gängigen Spiele-Launcher, komplett lokal.', en: 'Tracks play time automatically and detects all common game launchers, fully local.' },
   },
   {
-    slug: 'yfappcenter', name: 'YFAppCenter', year: 2026, group: 'windows', tech: ['C#', 'WPF'], repo: gh('YFAppCenter'),
+    slug: 'yfappcenter', name: 'YFAppCenter', year: 2026, group: 'windows', tech: ['C#', 'WPF'], repo: gh('YFAppCenter'), win: 'YannikFroehlich/YFAppCenter',
     summary: { de: 'Launcher, der Spiele aller Launcher und eigene Programme an einem Ort sammelt.', en: 'Launcher that collects games from every launcher and your own programs in one place.' },
   },
   {
@@ -117,12 +119,29 @@ export const projects: Project[] = [
     summary: { de: 'Überträgt den Bildschirm mit sehr geringer Verzögerung über LAN direkt als Quelle in OBS.', en: 'Streams the screen over LAN with very low latency straight into OBS as a source.' },
   },
   {
-    slug: 'yfpaint', name: 'YFPaint', year: 2026, group: 'android', tech: ['Kotlin', 'Android'],
+    slug: 'yfpaint', name: 'YFPaint', year: 2026, group: 'android', tech: ['Kotlin', 'Android'], store: 'de.yfserver.paint',
     summary: { de: 'Mal-App für Tablets mit S Pen: druckempfindliche Pinsel, Ebenen, niedrige Latenz.', en: 'Drawing app for tablets with S Pen: pressure-sensitive brushes, layers, low latency.' },
   },
   {
-    slug: 'songquiz', name: 'SongQuiz', year: 2026, group: 'android', tech: ['Kotlin', 'Android', 'REST-APIs'],
+    slug: 'songquiz', name: 'SongQuiz', year: 2026, group: 'android', tech: ['Kotlin', 'Android', 'REST-APIs'], store: 'com.yfroe.songquiz',
     summary: { de: 'Partyspiel für ein Handy: Künstler, Titel und Jahr raten, auch im Hitster-Modus.', en: 'Party game for one phone: guess artist, title and year, also in a Hitster mode.' },
+  },
+  // ---- games (Godot 4, Android, in the YFAppstore) ----
+  {
+    slug: 'frontline-forge', name: 'YFFrontlineForge', year: 2026, group: 'games', tech: ['Godot 4', 'GDScript', 'Android'], repo: gh('frontline-forge'), store: 'io.github.yannikfroehlich.frontlineforge',
+    summary: { de: 'Actionspiel für Android mit modularem Waffensystem.', en: 'Action game for Android with a modular weapon system.' },
+  },
+  {
+    slug: 'yftowntycoon', name: 'YFTownTycoon', year: 2026, group: 'games', tech: ['Godot 4', 'GDScript', 'Android'], store: 'de.yfserver.stadttycoon',
+    summary: { de: 'Mittelalterliches Städtebauspiel für Tablets: vom kleinen Weiler zur prächtigen Hauptstadt.', en: 'Medieval city builder for tablets: from a small hamlet to a splendid capital.' },
+  },
+  {
+    slug: 'yfblockpuzz', name: 'YFBlockPuzz', year: 2026, group: 'games', tech: ['Godot 4', 'GDScript', 'Android'], store: 'de.yfserver.blockypuzz',
+    summary: { de: 'Das 9×9-Blockpuzzle: Reihen, Spalten und 3×3-Felder füllen, fünf Modi und 90 Level.', en: 'The 9×9 block puzzle: fill rows, columns and 3×3 squares, five modes and 90 levels.' },
+  },
+  {
+    slug: 'yfstackyup', name: 'YFStackyUp', year: 2026, group: 'games', tech: ['Godot 4', 'GDScript', 'Android'], store: 'de.yfserver.stackyup',
+    summary: { de: 'Im richtigen Moment tippen und Block auf Block stapeln, acht Modi bis zum Duell zu zweit.', en: 'Tap at the right moment and stack block on block, eight modes up to a two-player duel.' },
   },
   {
     slug: 'yftimetracker-web', name: 'YFTimeTracker-Web', year: 2026, group: 'web', tech: ['TypeScript', 'Supabase'], live: 'https://tracker.yfserver.de',

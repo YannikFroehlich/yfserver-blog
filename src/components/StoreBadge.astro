@@ -1,0 +1,39 @@
+---
+// Link to an app in the YFAppstore (Android, `store` = package) or to its Windows installer (`win` = GitHub repo in the
+// store's windows.json). The script fills in the live version (and downloads) from repo.yfserver.de; without it the
+// link still works and just says "YFAppstore" / "Installer".
+import type { Lang } from '../i18n';
+
+interface Props { lang: Lang; store?: string; win?: string; big?: boolean }
+const { lang, store, win, big = false } = Astro.props;
+const cls = big ? 'yf-btn is-inline' : 'yf-chip';
+const words = lang === 'de' ? { dl: 'Downloads', dl1: 'Download' } : { dl: 'downloads', dl1: 'download' };
+---
+{store && <a class={`${cls} store-badge`} href={`https://apps.yfserver.de/#/${store}`} data-store={store} data-big={big ? '1' : undefined} data-dl={words.dl} data-dl1={words.dl1}>YFAppstore</a>}
+{win && <a class={`${cls} store-badge`} href="https://apps.yfserver.de" data-win={win} data-big={big ? '1' : undefined}>Installer</a>}
+
+<script>
+  // One fetch of each file per page, shared by every badge on it. Failures leave the plain links.
+  const REPO = 'https://repo.yfserver.de';
+  const get = (path: string) => fetch(`${REPO}/${path}`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const badges = [...document.querySelectorAll<HTMLAnchorElement>('.store-badge')];
+  if (badges.length) {
+    Promise.all([get('repo/index-v2.json'), get('stats.json'), get('repo/windows.json')]).then(([index, stats, windows]) => {
+      for (const a of badges) {
+        const big = !!a.dataset.big;
+        if (a.dataset.store && index?.packages?.[a.dataset.store]) {
+          const versions = Object.values<any>(index.packages[a.dataset.store].versions);
+          const latest = versions.reduce((x, y) => (y.manifest.versionCode > x.manifest.versionCode ? y : x));
+          const n = Object.values<number>(stats?.[a.dataset.store] ?? {}).reduce((x, y) => x + y, 0);
+          const dl = n ? `${n.toLocaleString(document.documentElement.lang)} ${n === 1 ? a.dataset.dl1 : a.dataset.dl}` : '';
+          a.textContent = `YFAppstore · ${latest.manifest.versionName}${big && dl ? ` · ${dl}` : ''}`;
+          if (dl) a.title = dl;
+        } else if (a.dataset.win && windows?.[a.dataset.win]) {
+          const w = windows[a.dataset.win];
+          a.href = w.url;
+          a.textContent = `Installer · ${w.version}${big ? ` · ${Math.round(w.size / 1048576)} MB` : ''}`;
+        }
+      }
+    });
+  }
+</script>
