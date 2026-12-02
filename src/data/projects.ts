@@ -123,6 +123,10 @@ export const projects: Project[] = [
     summary: { de: 'Mal-App für Tablets mit S Pen: druckempfindliche Pinsel, Ebenen, niedrige Latenz.', en: 'Drawing app for tablets with S Pen: pressure-sensitive brushes, layers, low latency.' },
   },
   {
+    slug: 'yfnotes', name: 'YFNotes', year: 2026, group: 'android', tech: ['Kotlin', 'Android', 'ML Kit'], repo: gh('YFNotes'), store: 'de.yfserver.notes',
+    summary: { de: 'Handschrift-Notizen für Tablets mit S Pen: Vektor-Striche, endlose Leinwand, PDF-Import, Handschrift-Suche und Heimnetz-Sync.', en: 'Handwriting notes for tablets with S Pen: vector strokes, endless canvas, PDF import, on-device handwriting search and LAN sync.' },
+  },
+  {
     slug: 'songquiz', name: 'SongQuiz', year: 2026, group: 'android', tech: ['Kotlin', 'Android', 'REST-APIs'], store: 'com.yfroe.songquiz',
     summary: { de: 'Partyspiel für ein Handy: Künstler, Titel und Jahr raten, auch im Hitster-Modus.', en: 'Party game for one phone: guess artist, title and year, also in a Hitster mode.' },
   },
