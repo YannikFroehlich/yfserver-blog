@@ -111,10 +111,6 @@ export const projects: Project[] = [
     summary: { de: 'Launcher, der Spiele aller Launcher und eigene Programme an einem Ort sammelt.', en: 'Launcher that collects games from every launcher and your own programs in one place.' },
   },
   {
-    slug: 'yftoolbox', name: 'YFToolbox', year: 2026, group: 'windows', tech: ['C#', '.NET 10', 'WPF'], live: 'https://yannikfroehlich.github.io/YFToolbox',
-    summary: { de: 'Werkzeugkasten für Bilder und Dateien: Konvertieren, Umbenennen, Hashes, ohne Telemetrie.', en: 'Toolbox for images and files: conversion, renaming, hashes, without telemetry.' },
-  },
-  {
     slug: 'screenstream', name: 'ScreenStream', year: 2026, group: 'windows', tech: ['C#', 'C', 'FFmpeg', 'NVENC', 'OBS-Plugin'],
     summary: { de: 'Überträgt den Bildschirm mit sehr geringer Verzögerung über LAN direkt als Quelle in OBS.', en: 'Streams the screen over LAN with very low latency straight into OBS as a source.' },
   },
