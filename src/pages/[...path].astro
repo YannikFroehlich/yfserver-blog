@@ -120,12 +120,28 @@ const years = [...new Set(posts.map((p) => p.data.date.getFullYear()))];
           : <><a class="yf-btn is-inline" href={url(lang, 'apps')}>{s.apps}</a><a class="yf-btn is-inline" href={lang === 'de' ? '/changelog.xml' : '/en/changelog.xml'}>{s.feed}</a></>}
       </div>
     </header>
+    {props.kind === 'apps' && <h2 class="store-h yf-rise" style="--i:4">{s.groups.android}</h2>}
     {/* Filled in the browser from repo.yfserver.de (src/store.ts), so new versions need no rebuild */}
     <div class="yf-rise" style="--i:4" data-store={props.kind} data-lang={lang} data-locale={s.locale}
-      data-t={JSON.stringify({ open: s.openStore, down: s.storeDown, none: s.noChanges, all: s.allChanges, changes: url(lang, 'changelog') })}>
+      data-t={JSON.stringify({ open: s.openStore, down: s.storeDown, none: s.noChanges })}>
       <p class="yf-muted">{s.loading}</p>
     </div>
     <noscript><p class="yf-muted"><a href="https://apps.yfserver.de">apps.yfserver.de</a></p></noscript>
+    {/* Windows apps are not in the F-Droid index: every project with `win`, live version from StoreBadge. The slug is the store's id. */}
+    {props.kind === 'apps' && <>
+      <h2 class="store-h yf-rise" style="--i:5">{s.groups.windows}</h2>
+      <div class="yf-grid yf-rise" style="--i:5">
+        {projects.filter((p) => p.win).map((p) => (
+          <article class="yf-app store-app">
+            <img src={`https://apps.yfserver.de/icons/win-${p.slug}.png`} alt="" width="44" height="44" loading="lazy">
+            <div><a class="yf-app-name" href={`https://apps.yfserver.de/#/win/${p.slug}`}>{p.name.replace('.Server', '')}</a><span class="yf-app-desc">{p.summary[lang]}</span></div>
+            <span class="yf-app-go" aria-hidden="true">↗</span>
+            <div class="yf-app-foot"><span class="yf-spacer"></span><StoreBadge lang={lang} win={p.win} /></div>
+          </article>
+        ))}
+      </div>
+      <p class="store-more yf-rise" style="--i:5"><a class="yf-link" href={url(lang, 'changelog')}>{s.allChanges}</a></p>
+    </>}
   </Base>
 )}
 
@@ -172,6 +188,7 @@ const years = [...new Set(posts.map((p) => p.data.date.getFullYear()))];
 
 <style is:global>
   .store-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .store-h { margin: 44px 0 16px; font-size: 22px; letter-spacing: -.02em; }
   .store-app .yf-app-desc { -webkit-line-clamp: 3; }
   .store-shots { grid-column: 1 / -1; display: flex; gap: 8px; margin-top: 14px; overflow: hidden; }
   .store-shots img { height: 120px; width: auto; border-radius: 8px; border: 1px solid var(--yf-line); }
@@ -285,7 +302,7 @@ const years = [...new Set(posts.map((p) => p.data.date.getFullYear()))];
 <script>
   // /apps/ and /changelog/: render the live store data into [data-store].
   import { loadStore, changes, notesHtml, esc, appLink, type StoreApp } from '../store';
-  const root = document.querySelector<HTMLElement>('[data-store]');
+  const root = document.querySelector<HTMLElement>('[data-store][data-t]');
   if (root) {
     const t = JSON.parse(root.dataset.t!);
     const day = (ms: number) => new Intl.DateTimeFormat(root.dataset.locale, { day: 'numeric', month: 'short', year: 'numeric' }).format(ms);
@@ -304,8 +321,7 @@ const years = [...new Set(posts.map((p) => p.data.date.getFullYear()))];
             ${a.shots.length ? `<div class="store-shots" aria-hidden="true">${a.shots.slice(0, 3).map((src) => `<img src="${esc(src)}" alt="" loading="lazy">`).join('')}</div>` : ''}
             <div class="yf-app-foot"><span>${esc(v.name)} · ${day(v.added)}</span><span class="yf-spacer"></span><span class="yf-chip">${mb(v.size)}</span></div>
           </article>`;
-        }).join('')}</div>
-        <p class="store-more"><a class="yf-link" href="${t.changes}">${esc(t.all)}</a></p>`;
+        }).join('')}</div>`;
       } else {
         const list = changes(apps).slice(0, 40);
         root.innerHTML = list.length ? list.map(({ app, version }) => `<section class="change">
