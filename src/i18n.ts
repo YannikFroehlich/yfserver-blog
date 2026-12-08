@@ -25,8 +25,8 @@ export const t = {
     stack: 'Technologien',
     latest: 'Neu im Blog',
     allPosts: 'Alle Beiträge →',
-    contactTitle: 'Lust auf ein Gespräch?',
-    contactText: 'Ich freue mich über Nachrichten zu Jobs, Projekten oder Fragen zu etwas, das du hier gesehen hast.',
+    contactTitle: 'Kontakt',
+    contactText: 'Bei Fragen zu Projekten, Ideen oder für einen kurzen Austausch – am einfachsten per E-Mail oder über GitHub.',
     stats: {
       projects: 'Projekte',
       projectsSub: (f: number, m: number) => `${f} Highlights · ${m} weitere`,
@@ -96,8 +96,8 @@ export const t = {
     stack: 'Technologies',
     latest: 'Latest posts',
     allPosts: 'All posts →',
-    contactTitle: 'Want to talk?',
-    contactText: 'I am happy to hear about jobs, projects or questions about anything you saw here.',
+    contactTitle: 'Contact',
+    contactText: 'For questions about projects, ideas or getting in touch — easiest by email or on GitHub.',
     stats: {
       projects: 'Projects',
       projectsSub: (f: number, m: number) => `${f} highlights · ${m} more`,
