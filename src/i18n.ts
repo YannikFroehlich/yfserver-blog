@@ -84,7 +84,7 @@ export const t = {
       today: 'heute',
       uptime: 'Verfügbarkeit in 30 Tagen',
       day: { ok: 'ohne Störung', warn: 'kurz gestört oder langsam', down: 'überwiegend gestört', none: 'keine Daten' },
-      note: 'Geprüft wird von yfsrv1 aus über die öffentliche Adresse. yfserver.de, Media Hub, YFAppstore und das Repo laufen auf Cloudflare und bleiben auch erreichbar, wenn der Server aus ist.',
+      note: 'Geprüft wird von yfsrv1 aus über die öffentliche Adresse. yfserver.de, Media Hub, YFAppstore, YFTimeTracker und das Repo laufen auf Cloudflare und bleiben auch erreichbar, wenn der Server aus ist.',
     },
   },
   en: {
@@ -163,7 +163,7 @@ export const t = {
       today: 'today',
       uptime: 'Uptime over 30 days',
       day: { ok: 'no issues', warn: 'brief outage or slow', down: 'mostly down', none: 'no data' },
-      note: 'Checks run from yfsrv1 against the public address. yfserver.de, Media Hub, YFAppstore and the repo run on Cloudflare and stay up even when the server is off.',
+      note: 'Checks run from yfsrv1 against the public address. yfserver.de, Media Hub, YFAppstore, YFTimeTracker and the repo run on Cloudflare and stay up even when the server is off.',
     },
   },
 };
