@@ -2,8 +2,8 @@
 import { t, url, site, type Lang } from '../i18n';
 import { asset } from '../asset';
 
-interface Props { lang: Lang; title: string; description?: string; alt: string; progress?: boolean; wide?: boolean; active?: 'projects' | 'apps' | 'blog'; image?: string }
-const { lang, title, description, alt, progress = false, wide = false, active, image = `/og-${lang}.png` } = Astro.props;
+interface Props { lang: Lang; title: string; description?: string; alt: string; progress?: boolean; wide?: boolean; active?: 'projects' | 'apps' | 'blog'; image?: string; glow?: string }
+const { lang, title, description, alt, progress = false, wide = false, active, image = `/og-${lang}.png`, glow } = Astro.props;
 const s = t[lang];
 ---
 <!doctype html>
@@ -43,8 +43,9 @@ const s = t[lang];
     @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.astro-code, .astro-code span) { color: var(--shiki-dark); } }
     html { scroll-behavior: smooth; scroll-padding-top: 24px; }
   </style>
+  {glow && <style is:inline set:html={`:root { --yf-glow: color-mix(in srgb, ${glow} 30%, transparent); }`} />}
 </head>
-<body class="yf-page">
+<body class="yf-page" data-copy={s.copyCode} data-copied={s.copied}>
   {progress && <div class="yf-progress" aria-hidden="true"></div>}
   {/* Header and footer always use the full width, like my.yfserver.de and apps.yfserver.de; only the
       content of text pages is narrower (left-aligned, so it lines up with the logo). */}
@@ -69,21 +70,129 @@ const s = t[lang];
   </div>
   <style is:global>
     .yf-narrow { max-width: 680px; }
-    .foot-status { display: inline-flex; align-items: center; gap: 8px; }
+    .yf-top { gap: 10px; }
+    .yf-top .yf-nav { padding: 6px 12px; border-radius: 999px; transition: background .3s var(--yf-ease), color .3s; }
+    .yf-top .yf-nav:hover { background: var(--yf-soft); color: var(--yf-text); }
+    .yf-top .yf-nav.is-on { background: var(--yf-soft); color: var(--yf-text); box-shadow: inset 0 0 0 1px var(--yf-line); }
+    .yf-top .yf-seg { margin-left: 6px; }
+    .foot-status {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 4px 11px; border-radius: 999px;
+      border: 1px solid var(--yf-line);
+      background: color-mix(in srgb, var(--yf-surface) 60%, transparent);
+      transition: border-color .3s, background .3s, color .3s;
+    }
+    .foot-status:hover { border-color: var(--yf-line-2); background: var(--yf-soft); }
     .foot-status.is-bad .yf-dot { --c: var(--yf-warn); }
     .foot-status.is-unknown .yf-dot { --c: var(--yf-faint); }
+    /* Progressive scroll reveal for below-the-fold sections */
+    .js-reveal [data-reveal] {
+      opacity: 0; transform: translateY(14px);
+      transition: opacity .85s var(--yf-ease), transform .85s var(--yf-ease);
+    }
+    .js-reveal [data-reveal].is-shown { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .js-reveal [data-reveal] { opacity: 1; transform: none; transition: none; }
+    }
+    /* Copy button inside Markdown code blocks */
+    .yf-prose pre { position: relative; background: color-mix(in srgb, var(--yf-surface) 75%, transparent); }
+    .code-copy {
+      position: absolute; top: 10px; right: 10px;
+      padding: 4px 10px; border-radius: 999px;
+      border: 1px solid var(--yf-line-2);
+      background: color-mix(in srgb, var(--yf-surface) 88%, transparent);
+      backdrop-filter: blur(10px);
+      color: var(--yf-muted); font: 500 11.5px var(--yf-font);
+      cursor: pointer; opacity: 0;
+      transition: opacity .25s, color .25s, border-color .25s, background .25s;
+    }
+    .yf-prose pre:hover .code-copy, .code-copy:focus-visible, .code-copy.is-done { opacity: 1; }
+    .code-copy:hover { color: var(--yf-text); border-color: color-mix(in srgb, var(--yf-text) 28%, transparent); }
+    .code-copy.is-done { color: var(--yf-ok); border-color: color-mix(in srgb, var(--yf-ok) 40%, var(--yf-line-2)); }
+    @media (hover: none) { .code-copy { opacity: 1; } }
+    @media (max-width: 680px) {
+      .yf-top { gap: 6px; }
+      .yf-top .yf-nav { padding: 5px 9px; font-size: 13.5px; }
+      .yf-top .yf-seg { margin-left: 2px; }
+    }
   </style>
   <script>
-    // Footer status line from the portal's public counts (functions/api/status.ts); hidden until it answers.
-    const el = document.querySelector<HTMLElement>('.foot-status');
-    if (el) fetch('/api/status').then((r) => r.json()).then((d: { up?: number; total?: number; unknown?: boolean }) => {
-      const down = (d.total ?? 0) - (d.up ?? 0);
-      el.classList.toggle('is-unknown', !!d.unknown);
-      el.classList.toggle('is-bad', !d.unknown && down > 0);
-      el.lastElementChild!.textContent = d.unknown ? el.dataset.unknown! : down > 0
-        ? el.dataset.some!.replace('{d}', String(down)).replace('{t}', String(d.total)) : el.dataset.ok!;
-      el.hidden = false;
-    }).catch(() => {});
+    // Footer status line (and optional hero status tile) from functions/api/status.ts.
+    const footEl = document.querySelector<HTMLElement>('.foot-status');
+    const heroStatus = document.querySelector<HTMLElement>('[data-hero-status]');
+    if (footEl || heroStatus) {
+      fetch('/api/status').then((r) => r.json()).then((d: { up?: number; total?: number; unknown?: boolean }) => {
+        const down = (d.total ?? 0) - (d.up ?? 0);
+        const state = d.unknown ? 'unknown' : down > 0 ? 'bad' : 'ok';
+        if (footEl) {
+          footEl.classList.toggle('is-unknown', state === 'unknown');
+          footEl.classList.toggle('is-bad', state === 'bad');
+          footEl.lastElementChild!.textContent = state === 'unknown' ? footEl.dataset.unknown! : state === 'bad'
+            ? footEl.dataset.some!.replace('{d}', String(down)).replace('{t}', String(d.total)) : footEl.dataset.ok!;
+          footEl.hidden = false;
+        }
+        if (heroStatus) {
+          const dot = heroStatus.querySelector<HTMLElement>('.yf-dot');
+          const val = heroStatus.querySelector<HTMLElement>('[data-status-val]');
+          if (dot) {
+            dot.classList.toggle('is-warn', state === 'bad');
+            dot.classList.toggle('is-unknown', state === 'unknown');
+          }
+          if (val) {
+            val.textContent = state === 'unknown' ? heroStatus.dataset.unknown! : state === 'bad'
+              ? heroStatus.dataset.some!.replace('{d}', String(down)).replace('{t}', String(d.total)) : heroStatus.dataset.ok!;
+          }
+        }
+      }).catch(() => {});
+    }
+
+    // Progressive scroll reveal for [data-reveal] elements.
+    const revealEls = [...document.querySelectorAll<HTMLElement>('[data-reveal]')];
+    if (revealEls.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('js-reveal');
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            e.target.classList.add('is-shown');
+            io.unobserve(e.target);
+          }
+        }
+      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
+      for (const el of revealEls) {
+        const r = el.getBoundingClientRect();
+        if (r.top < innerHeight * 0.96) el.classList.add('is-shown');
+        else io.observe(el);
+      }
+    }
+
+    // Delegated pointer spotlight for dynamically injected .yf-app cards (e.g. /apps/).
+    document.addEventListener('pointermove', (e) => {
+      const card = (e.target as HTMLElement | null)?.closest<HTMLElement>('.yf-app.store-app');
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      card.style.setProperty('--my', `${e.clientY - r.top}px`);
+    });
+
+    // Copy button on Markdown code blocks.
+    const copyLabel = document.body.dataset.copy || 'Copy';
+    const copiedLabel = document.body.dataset.copied || 'Copied';
+    document.querySelectorAll<HTMLElement>('.yf-prose pre').forEach((pre) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'code-copy';
+      btn.textContent = copyLabel;
+      btn.addEventListener('click', async () => {
+        const text = pre.querySelector('code')?.textContent ?? pre.textContent ?? '';
+        try {
+          await navigator.clipboard.writeText(text);
+          btn.textContent = copiedLabel;
+          btn.classList.add('is-done');
+          setTimeout(() => { btn.textContent = copyLabel; btn.classList.remove('is-done'); }, 1800);
+        } catch {}
+      });
+      pre.appendChild(btn);
+    });
   </script>
 </body>
 </html>
