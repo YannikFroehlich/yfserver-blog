@@ -712,30 +712,58 @@ const restYears = [...new Set(restPosts.map((p) => p.data.date.getFullYear()))];
     };
     const pct = (n: number | null) => n == null ? '–' : `${n.toLocaleString(loc, { maximumFractionDigits: 2 })} %`;
     const dayLabel = (i: number, n: number) => new Date(Date.now() - (n - 1 - i) * 864e5).toLocaleDateString(loc, { day: 'numeric', month: 'short' });
-    let last = '';
+    let lastKeys = '';
+    const barClass = (s: string) => s === 'ok' ? '' : `is-${{ down: 'bad', warn: 'warn' }[s] ?? 'none'}`;
     const load = async () => {
       let d: { unknown?: boolean; checked?: string; apps?: Record<string, App> };
       try { d = await (await fetch('/api/status')).json(); } catch { d = { unknown: true }; }
-      const json = JSON.stringify(d);
-      if (json === last) return;  // unchanged: keep the bars from growing in again
-      last = json;
       const apps = Object.entries(d.apps ?? {});
       const down = apps.filter(([, a]) => !a.up).length;
       const sum = d.unknown ? t.unknown : down ? t.some.replace('{d}', String(down)).replace('{t}', String(apps.length)) : t.ok;
-      root.innerHTML = `<div class="status-banner"><p class="status-sum"><span class="yf-dot${d.unknown ? ' is-unknown' : down ? ' is-bad' : ''}"></span><span>${esc(sum)}</span></p>
+      const bannerHtml = `<p class="status-sum"><span class="yf-dot${d.unknown ? ' is-unknown' : down ? ' is-bad' : ''}"></span><span>${esc(sum)}</span></p>
         ${d.unknown && d.checked ? `<p class="yf-notice is-warn">${esc(t.stale.replace('{at}', when(d.checked)))}</p>`
-          : d.checked ? `<p class="yf-faint yf-small" style="margin:0">${esc(t.checked.replace('{at}', when(d.checked)))}</p>` : ''}</div>
-        <div class="status-list">${apps.map(([key, a]) => {
-          const [name, sub] = NAMES[key] ?? [key, ''];
+          : d.checked ? `<p class="yf-faint yf-small" style="margin:0">${esc(t.checked.replace('{at}', when(d.checked)))}</p>` : ''}`;
+      const keys = apps.map(([k]) => k).join(',');
+      if (keys !== lastKeys || !root.querySelector('.status-banner')) {
+        lastKeys = keys;
+        root.innerHTML = `<div class="status-banner">${bannerHtml}</div>
+          <div class="status-list">${apps.map(([key, a]) => {
+            const [name, sub] = NAMES[key] ?? [key, ''];
+            const state = d.unknown ? '' : a.up ? `${a.ms} ms${a.slow ? ` · ${t.slow}` : ''}` : t.down.replace('{at}', when(a.down_since!));
+            const dot = d.unknown ? ' is-unknown' : !a.up ? ' is-bad' : a.slow ? ' is-warn' : '';
+            return `<section class="status-row" data-key="${esc(key)}">
+              <div class="status-head"><span class="yf-dot${dot}"></span><b>${esc(name)}</b><span class="yf-faint yf-hide-sm">${esc(sub)}</span><span class="yf-spacer"></span><span data-state class="${a.up || d.unknown ? 'yf-muted' : 'status-bad'}">${esc(state)}</span></div>
+              <div class="yf-bars" role="img" aria-label="${esc(t.uptime)}: ${pct(a.uptime)}">${a.days.map((s, i) =>
+                `<i style="--b:${i}"${barClass(s) ? ` class="${barClass(s)}"` : ''} title="${dayLabel(i, a.days.length)}: ${esc(t.day[s] ?? s)}"></i>`).join('')}</div>
+              <div class="status-axis yf-faint"><span>${esc(t.ago)}</span><span data-uptime title="${esc(t.uptime)}">${pct(a.uptime)}</span><span>${esc(t.today)}</span></div>
+            </section>`;
+          }).join('')}</div>`;
+      } else {
+        root.querySelector<HTMLElement>('.status-banner')!.innerHTML = bannerHtml;
+        for (const [key, a] of apps) {
+          const row = root.querySelector<HTMLElement>(`.status-row[data-key="${CSS.escape(key)}"]`);
+          if (!row) continue;
           const state = d.unknown ? '' : a.up ? `${a.ms} ms${a.slow ? ` · ${t.slow}` : ''}` : t.down.replace('{at}', when(a.down_since!));
           const dot = d.unknown ? ' is-unknown' : !a.up ? ' is-bad' : a.slow ? ' is-warn' : '';
-          return `<section class="status-row">
-            <div class="status-head"><span class="yf-dot${dot}"></span><b>${esc(name)}</b><span class="yf-faint yf-hide-sm">${esc(sub)}</span><span class="yf-spacer"></span><span class="${a.up || d.unknown ? 'yf-muted' : 'status-bad'}">${esc(state)}</span></div>
-            <div class="yf-bars" role="img" aria-label="${esc(t.uptime)}: ${pct(a.uptime)}">${a.days.map((s, i) =>
-              `<i style="--b:${i}"${s === 'ok' ? '' : ` class="is-${{ down: 'bad', warn: 'warn' }[s] ?? 'none'}"`} title="${dayLabel(i, a.days.length)}: ${esc(t.day[s] ?? s)}"></i>`).join('')}</div>
-            <div class="status-axis yf-faint"><span>${esc(t.ago)}</span><span title="${esc(t.uptime)}">${pct(a.uptime)}</span><span>${esc(t.today)}</span></div>
-          </section>`;
-        }).join('')}</div>`;
+          row.querySelector<HTMLElement>('.yf-dot')!.className = `yf-dot${dot}`;
+          const st = row.querySelector<HTMLElement>('[data-state]')!;
+          st.className = a.up || d.unknown ? 'yf-muted' : 'status-bad';
+          st.textContent = state;
+          const bars = row.querySelector<HTMLElement>('.yf-bars')!;
+          bars.setAttribute('aria-label', `${t.uptime}: ${pct(a.uptime)}`);
+          if (bars.children.length === a.days.length) {
+            a.days.forEach((s, i) => {
+              const bar = bars.children[i] as HTMLElement;
+              bar.className = barClass(s);
+              bar.title = `${dayLabel(i, a.days.length)}: ${t.day[s] ?? s}`;
+            });
+          } else {
+            bars.innerHTML = a.days.map((s, i) =>
+              `<i style="--b:${i}"${barClass(s) ? ` class="${barClass(s)}"` : ''} title="${dayLabel(i, a.days.length)}: ${esc(t.day[s] ?? s)}"></i>`).join('');
+          }
+          row.querySelector<HTMLElement>('[data-uptime]')!.textContent = pct(a.uptime);
+        }
+      }
     };
     load();
     setInterval(load, 60000);
