@@ -165,9 +165,9 @@ const s = t[lang];
       }
     }
 
-    // Delegated pointer spotlight for dynamically injected .yf-app cards (e.g. /apps/).
+    // Delegated pointer spotlight for dynamic app cards and editorial blog cards.
     document.addEventListener('pointermove', (e) => {
-      const card = (e.target as HTMLElement | null)?.closest<HTMLElement>('.yf-app.store-app');
+      const card = (e.target as HTMLElement | null)?.closest<HTMLElement>('.yf-app.store-app, .blog-hero, .blog-card');
       if (!card) return;
       const r = card.getBoundingClientRect();
       card.style.setProperty('--mx', `${e.clientX - r.left}px`);
