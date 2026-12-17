@@ -1,0 +1,67 @@
+---
+// /impressum/ and /datenschutz/ (legal notice and privacy policy). The address comes from src/imprint.ts.
+import Base from '../layouts/Base.astro';
+import { t, site, type Lang } from '../i18n';
+import { imprint } from '../imprint';
+
+interface Props { kind: 'impressum' | 'datenschutz'; lang: Lang; alt: string }
+const { kind, lang, alt } = Astro.props;
+const s = t[lang];
+const de = lang === 'de';
+const title = kind === 'impressum' ? s.imprint : s.privacy;
+const { address, phone } = imprint!;
+---
+<Base lang={lang} title={`${title} · ${site.name}`} alt={alt}>
+  <header class="yf-head">
+    <h1 class="yf-rise" style="--i:1">{title}</h1>
+  </header>
+  <article class="yf-prose yf-rise" style="--i:2">
+    {kind === 'impressum' && <>
+      <h2>{de ? 'Angaben gemäß § 5 DDG' : 'Information under section 5 DDG (German Digital Services Act)'}</h2>
+      <p>{site.name}{address.map((line) => <><br />{line}</>)}</p>
+      <h2>{s.contactTitle}</h2>
+      <p>
+        {de ? 'E-Mail' : 'Email'}: <a href={`mailto:${site.email}`}>{site.email}</a>
+        {phone && <><br />{de ? 'Telefon' : 'Phone'}: <a href={`tel:${phone.replace(/[^+\d]/g, '')}`}>{phone}</a></>}
+      </p>
+      <h2>{de ? 'Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV' : 'Responsible for the content under section 18 (2) MStV (German Interstate Media Treaty)'}</h2>
+      <p>{site.name}, {de ? 'Anschrift wie oben' : 'address as above'}</p>
+    </>}
+
+    {kind === 'datenschutz' && (de ? <>
+      <p>Diese Erklärung gilt für yfserver.de. Die verlinkten Apps auf eigenen Adressen, zum Beispiel Lunora oder MyTools, gehören nicht dazu.</p>
+      <h2>Verantwortlich</h2>
+      <p>{site.name}{address.map((line) => <><br />{line}</>)}<br />E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+      <h2>Aufruf der Website</h2>
+      <p>Die Website liegt bei Cloudflare (Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA). Beim Aufruf verarbeitet Cloudflare technisch notwendige Daten: IP-Adresse, Zeitpunkt, aufgerufene Adresse, Browser und Betriebssystem sowie die zuvor besuchte Seite, falls der Browser sie mitsendet. Schlägt eine Verbindung fehl, kann der Browser einen technischen Fehlerbericht an Cloudflare senden.</p>
+      <p>Das ist nötig, um die Seite auszuliefern und vor Angriffen zu schützen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO, mein berechtigtes Interesse an einer sicheren und stabilen Website. Dabei können Daten in die USA übertragen werden. Cloudflare ist nach dem EU-US Data Privacy Framework zertifiziert. Mehr dazu in der <a href="https://www.cloudflare.com/privacypolicy/">Datenschutzerklärung von Cloudflare</a>.</p>
+      <h2>Nachgeladene Inhalte</h2>
+      <p>App-Daten, Symbole und Screenshots lädt der Browser von repo.yfserver.de und apps.yfserver.de. Beide gehören zu mir und liegen ebenfalls bei Cloudflare, es gilt der Abschnitt oben. Schriften liegen auf dieser Website selbst.</p>
+      <h2>Cookies und Speicher im Browser</h2>
+      <p>Diese Website setzt selbst keine Cookies und nutzt keine Analyse- oder Werbedienste. Wer das helle oder dunkle Design umschaltet, speichert diese Auswahl im eigenen Browser (Local Storage, Eintrag „yf-theme“). Sie wird nicht übertragen und lässt sich über die Browserdaten löschen. Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG.</p>
+      <h2>Kontakt per E-Mail</h2>
+      <p>Wer mir schreibt, übermittelt mir E-Mail-Adresse, Inhalt und Zeitpunkt der Nachricht. Ich nutze diese Daten nur für die Antwort und lösche sie, sobald sie nicht mehr gebraucht werden und keine gesetzliche Pflicht zur Aufbewahrung besteht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO, bei Anfragen zu einem Vertrag Art. 6 Abs. 1 lit. b DSGVO.</p>
+      <h2>Rechte</h2>
+      <p>Betroffene haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit (Art. 15 bis 20 DSGVO).</p>
+      <p><strong>Widerspruch:</strong> Gegen eine Verarbeitung auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO kann jederzeit aus Gründen der besonderen Situation Widerspruch eingelegt werden (Art. 21 DSGVO). Eine E-Mail genügt.</p>
+      <p>Außerdem besteht ein Beschwerderecht bei einer Datenschutz-Aufsichtsbehörde, zum Beispiel am eigenen Wohnort (Art. 77 DSGVO).</p>
+    </> : <>
+      <p>This policy covers yfserver.de. Linked apps on their own addresses, such as Lunora or MyTools, are not part of it. The German version is authoritative.</p>
+      <h2>Controller</h2>
+      <p>{site.name}{address.map((line) => <><br />{line}</>)}<br />Email: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+      <h2>Visiting the website</h2>
+      <p>The website is hosted by Cloudflare (Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA). When you open a page, Cloudflare processes data that is technically necessary: IP address, time, requested address, browser and operating system, and the previously visited page if your browser sends it. If a connection fails, your browser may send a technical error report to Cloudflare.</p>
+      <p>This is needed to deliver the site and protect it against attacks. The legal basis is Art. 6(1)(f) GDPR, my legitimate interest in a secure and stable website. Data may be transferred to the USA. Cloudflare is certified under the EU-US Data Privacy Framework. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a> for more.</p>
+      <h2>Content loaded later</h2>
+      <p>Your browser loads app data, icons and screenshots from repo.yfserver.de and apps.yfserver.de. Both belong to me and are also hosted by Cloudflare, so the section above applies. Fonts are stored on this website itself.</p>
+      <h2>Cookies and browser storage</h2>
+      <p>This website itself sets no cookies and uses no analytics or advertising services. If you switch between light and dark mode, your choice is stored in your own browser (local storage, entry “yf-theme”). It is not transmitted and can be deleted with your browser data. The legal basis is section 25(2) no. 2 TDDDG.</p>
+      <h2>Contact by email</h2>
+      <p>If you write to me, I receive your email address, the content and the time of your message. I use this data only to reply and delete it once it is no longer needed and no legal retention duty applies. The legal basis is Art. 6(1)(f) GDPR, or Art. 6(1)(b) GDPR for enquiries about a contract.</p>
+      <h2>Your rights</h2>
+      <p>You have the right to access, rectification, erasure, restriction of processing and data portability (Art. 15 to 20 GDPR).</p>
+      <p><strong>Objection:</strong> You can object at any time, on grounds relating to your particular situation, to processing based on Art. 6(1)(f) GDPR (Art. 21 GDPR). An email is enough.</p>
+      <p>You also have the right to complain to a data protection authority, for example where you live (Art. 77 GDPR).</p>
+    </>)}
+  </article>
+</Base>
