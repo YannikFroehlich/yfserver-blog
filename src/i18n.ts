@@ -5,6 +5,7 @@ export const site = {
   name: 'Yannik Fröhlich',
   email: 'kontakt@yfserver.de',
   github: 'https://github.com/YannikFroehlich',
+  analytics: 'G-JMYPMJ56SB', // GA4 stream shared by the yfserver.de sites, told apart by host name
 };
 
 export const t = {
@@ -42,6 +43,7 @@ export const t = {
     lightbox: { close: 'Schließen', prev: 'Vorheriges Bild', next: 'Nächstes Bild' },
     imprint: 'Impressum',
     privacy: 'Datenschutz',
+    cookies: 'Cookie-Einstellungen',
     live: 'Live ansehen',
     code: 'Code',
     details: 'Details',
@@ -123,6 +125,7 @@ export const t = {
     lightbox: { close: 'Close', prev: 'Previous image', next: 'Next image' },
     imprint: 'Legal notice',
     privacy: 'Privacy',
+    cookies: 'Cookie settings',
     live: 'Open live',
     code: 'Code',
     details: 'Details',
