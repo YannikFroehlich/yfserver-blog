@@ -1,11 +1,12 @@
 /* Google Analytics 4, erst nach Einwilligung (§ 25 TDDDG): vorher geht keine Anfrage an Google.
    <script src=".../yf-analytics.js" data-id="G-XXXXXXXXXX" data-privacy="/datenschutz/" defer></script>
+   Apps mit persönlichen Adressen oder Titeln: data-path="/seitenname" ersetzt beides, Google sieht nur diesen Namen.
    Widerruf: <button type="button" data-yf-consent>Cookie-Einstellungen</button>, öffnet den Hinweis erneut.
    Die Wahl gilt 180 Tage und auf allen *.yfserver.de-Seiten (Cookie "yf-consent"). Sprache: <html lang>.
    Auf anderen Hosts (Vorschau, localhost, *-dev) läuft nichts, außer mit einer Test-ID "G-TEST…".
    Nicht auf Seiten einbauen, deren localStorage Zugangsdaten enthält: das Google-Skript könnte sie lesen. */
 (() => {
-  const { id, privacy } = document.currentScript.dataset;
+  const { id, privacy, path } = document.currentScript.dataset;
   const live = /(^|\.)yfserver\.de$/.test(location.hostname) && !location.hostname.includes('-dev.');
   if (!id || (!live && !id.startsWith('G-TEST'))) return;
   const DAYS180 = 180 * 86400;
@@ -29,7 +30,8 @@
     window.gtag = function () { window.dataLayer.push(arguments); };
     gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
     gtag('js', new Date());
-    gtag('config', id, { cookie_expires: DAYS180, cookie_update: false, allow_google_signals: false, allow_ad_personalization_signals: false });
+    gtag('config', id, { cookie_expires: DAYS180, cookie_update: false, allow_google_signals: false, allow_ad_personalization_signals: false,
+      ...(path && { page_location: location.origin + path, page_title: path, page_referrer: document.referrer.startsWith(location.origin) ? location.origin : document.referrer }) });
     const s = document.createElement('script');
     s.async = true; s.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
     document.head.append(s);
