@@ -4,6 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
+    "check:og": "node scripts/check-og.mjs",
+    "prebuild": "node scripts/check-og.mjs",
     "build": "astro build",
     "preview": "astro preview"
   },
