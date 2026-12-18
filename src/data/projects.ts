@@ -49,12 +49,14 @@ export const projects: Project[] = [
     slug: 'lunora', name: 'Lunora', year: 2026, group: 'server', featured: true, icon: 'lunora.svg', color: '#c2a276',
     tech: ['Python', 'Django', 'PostgreSQL', 'JavaScript'], live: 'https://lunora.yfserver.de', repo: gh('Lunora'),
     summary: {
-      de: 'Workspace-Dashboard mit Kalender, Wetter, Gewohnheiten, Whiteboards und Nachrichten zwischen Nutzern.',
-      en: 'Workspace dashboard with calendar, weather, habits, whiteboards and messages between users.',
+      de: 'Workspace-Dashboard mit Kalender, Gewohnheiten, Ticketsystem, Retrospektive, Planning Poker, Whiteboards und MCP-Server.',
+      en: 'Workspace dashboard with calendar, habits, ticketing system, retrospectives, planning poker, whiteboards and MCP server.',
     },
     screens: [
       { de: 'Dashboard im Dunkelmodus mit Terminen, Aufgaben, Gewohnheiten und Wetter (Demo-Daten)', en: 'Dashboard in dark mode with appointments, tasks, habits and weather (demo data)' },
       { de: 'Gewohnheiten-Tracker mit Serien', en: 'Habit tracker with streaks' },
+      { de: 'Ticketsystem mit Kanban-Board, Sprints und Backlog (Demo-Daten)', en: 'Ticketing system with Kanban board, sprints and backlog (demo data)' },
+      { de: 'Retrospektive-Board mit Spalten, Voting und Maßnahmen (Demo-Daten)', en: 'Retrospective board with columns, voting and action items (demo data)' },
     ],
   },
   {
@@ -85,8 +87,8 @@ export const projects: Project[] = [
     slug: 'yfremote', name: 'YFRemote.Server', year: 2026, group: 'windows', featured: true, icon: 'yfremote.png', color: '#6366f1',
     tech: ['C#', '.NET', 'Angular', 'Kotlin', 'WebSocket'], repo: gh('YFRemote.Server'), store: 'de.yfserver.yfremote', win: 'YannikFroehlich/YFRemote.Server',
     summary: {
-      de: 'Macht Handy oder Tablet zur Fernbedienung für den PC: Touchpad, Tastatur, Bildschirm, Controller, OBS und mehr, im Browser oder per Android-App.',
-      en: 'Turns a phone or tablet into a remote for the PC: touchpad, keyboard, screen, controller, OBS and more, in the browser or via the Android app.',
+      de: 'Macht Handy oder Tablet zur Fernbedienung für den PC: Touchpad, Tastatur, Bildschirm, Controller, OBS und Android-Homescreen-Widgets.',
+      en: 'Turns a phone or tablet into a remote for the PC: touchpad, keyboard, screen, controller, OBS and Android home screen widgets.',
     },
     screens: [
       { de: 'Android-App mit gefundenen PCs, Fernbedienung mit Medienleiste und Touchpad', en: 'Android app with the PCs it found, remote with media bar, and touchpad' },
@@ -115,8 +117,11 @@ export const projects: Project[] = [
     summary: { de: 'Überträgt den Bildschirm mit sehr geringer Verzögerung über LAN direkt als Quelle in OBS.', en: 'Streams the screen over LAN with very low latency straight into OBS as a source.' },
   },
   {
-    slug: 'yfpaint', name: 'YFPaint', year: 2026, group: 'android', tech: ['Kotlin', 'Android'], store: 'de.yfserver.paint',
-    summary: { de: 'Mal-App für Tablets mit S Pen: druckempfindliche Pinsel, Ebenen, niedrige Latenz.', en: 'Drawing app for tablets with S Pen: pressure-sensitive brushes, layers, low latency.' },
+    slug: 'yfpaint', name: 'YFPaint', year: 2026, group: 'android', tech: ['Kotlin', 'Android', 'AGSL'], repo: gh('YFPaint'), store: 'de.yfserver.paint',
+    summary: {
+      de: 'Zeichen-App für Android-Handys und -Tablets (inkl. S Pen): druckempfindliche Pinsel, Ebenen, GPU-Effekte, Zeitraffer und 120 fps ohne UI-Framework.',
+      en: 'Drawing app for Android phones and tablets (including S Pen): pressure-sensitive brushes, layers, GPU effects, time-lapse and 120 fps without a UI framework.',
+    },
   },
   {
     slug: 'yfnotes', name: 'YFNotes', year: 2026, group: 'android', tech: ['Kotlin', 'Android', 'ML Kit'], repo: gh('YFNotes'), store: 'de.yfserver.notes',
@@ -142,6 +147,13 @@ export const projects: Project[] = [
   {
     slug: 'yfstackyup', name: 'YFStackyUp', year: 2026, group: 'games', tech: ['Godot 4', 'GDScript', 'Android'], store: 'de.yfserver.stackyup',
     summary: { de: 'Im richtigen Moment tippen und Block auf Block stapeln, acht Modi bis zum Duell zu zweit.', en: 'Tap at the right moment and stack block on block, eight modes up to a two-player duel.' },
+  },
+  {
+    slug: 'yfcomponents', name: 'YFComponents', year: 2026, group: 'web', tech: ['CSS', 'JavaScript', 'Playwright'], repo: gh('YFComponents'),
+    summary: {
+      de: 'Framework-unabhängige UI-Komponenten-Bibliothek im yfserver-Design für alle meine Web-Apps: Formulare, Picker, Tabellen, Modals und Toasts.',
+      en: 'Framework-free UI component library in the yfserver design for all my web apps: forms, pickers, tables, modals and toasts.',
+    },
   },
   {
     slug: 'yftimetracker-web', name: 'YFTimeTracker-Web', year: 2026, group: 'web', tech: ['TypeScript', 'Supabase'], live: 'https://tracker.yfserver.de',

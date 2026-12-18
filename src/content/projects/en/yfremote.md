@@ -19,7 +19,7 @@ A small server runs in the PC's notification area. It serves the control interfa
 
 ## Android app
 
-The native Android app (Kotlin) lists paired PCs with their online status and finds new ones with a UDP search on the network. When a PC is off, it wakes it with Wake-on-LAN. The phone can also become the target itself: the app then starts its own server and another device remote-controls the phone. And it registers as a Bluetooth gamepad, with no app needed on the other side.
+The native Android app (Kotlin) lists paired PCs with their online status and finds new ones with a UDP search on the network. When a PC is off, it wakes it with Wake-on-LAN. Four configurable home screen widgets (media controls, quick actions including Wake-on-LAN, PC stats and custom macro buttons) with live preview, themes and adjustable opacity control the PC straight from the home screen. The phone can also become the target itself: the app then starts its own server and another device remote-controls the phone. And it registers as a Bluetooth gamepad, with no app needed on the other side.
 
 ## Security
 

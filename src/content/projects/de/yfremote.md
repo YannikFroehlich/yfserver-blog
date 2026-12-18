@@ -19,7 +19,7 @@ Auf dem PC läuft ein kleiner Server im Infobereich der Taskleiste. Er liefert d
 
 ## Android-App
 
-Die native Android-App (Kotlin) listet gekoppelte PCs mit Online-Status und findet neue per UDP-Suche im Netzwerk. Ist ein PC aus, weckt sie ihn per Wake-on-LAN. Außerdem kann das Handy selbst zum Ziel werden: die App startet dann einen eigenen Server, und ein anderes Gerät steuert das Handy fern. Und sie meldet sich per Bluetooth als Gamepad an, ganz ohne App auf der Gegenseite.
+Die native Android-App (Kotlin) listet gekoppelte PCs mit Online-Status und findet neue per UDP-Suche im Netzwerk. Ist ein PC aus, weckt sie ihn per Wake-on-LAN. Vier konfigurierbare Homescreen-Widgets (Mediensteuerung, Schnellaktionen inkl. Wake-on-LAN, PC-Status und eigene Makro-Buttons) mit Live-Vorschau, Themes und einstellbarer Deckkraft steuern den PC direkt vom Startbildschirm aus. Außerdem kann das Handy selbst zum Ziel werden: die App startet dann einen eigenen Server, und ein anderes Gerät steuert das Handy fern. Und sie meldet sich per Bluetooth als Gamepad an, ganz ohne App auf der Gegenseite.
 
 ## Sicherheit
 
