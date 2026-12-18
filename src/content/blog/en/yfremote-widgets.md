@@ -2,6 +2,8 @@
 title: Homescreen Widgets in YFRemote
 description: How I built four Android homescreen widgets in YFRemote for media control, quick power actions, live PC stats and custom macro buttons – complete with live preview, themes and background networking.
 date: 2026-12-16T19:00:00Z
+tags: [Android, Kotlin]
+project: yfremote
 ---
 
 When you control a PC from your phone regularly – whether it is hooked up to a TV or sitting across the room – opening the full app just to pause playback, lock the screen or wake the machine feels like too many taps. That is why the Android app of [YFRemote](/en/projects/yfremote/) now ships with a set of native **homescreen widgets** that talk directly to your PC.

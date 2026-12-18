@@ -2,6 +2,8 @@
 title: Das Handy als Fernbedienung für den PC
 description: Wie YFRemote aus Handy oder Tablet eine Fernbedienung, ein Touchpad und einen Controller für den PC macht, und welche Stolpersteine Windows dabei in den Weg legt.
 date: 2026-11-29T21:30:00Z
+tags: [Android, Windows, C#]
+project: yfremote
 ---
 
 [YFRemote](/projects/yfremote/) macht ein Handy, Tablet oder einen zweiten Rechner zur Fernbedienung für einen PC, zum Beispiel für einen PC am Fernseher. Es kann Pfeiltasten und Medientasten senden, ist Touchpad und Tastatur, zeigt den Bildschirm live, wird zum Xbox-Controller und steuert OBS. In diesem Beitrag geht es weniger um die Funktionen als darum, wie das Ganze unter der Haube funktioniert und wo es gehakt hat.

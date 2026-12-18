@@ -2,6 +2,8 @@
 title: My home server on an old laptop
 description: How web apps, a smart home and monitoring run on a retired laptop with one shared login, no open ports and backups I have actually tested.
 date: 2026-11-29
+tags: [Linux, Self-Hosting, Docker]
+project: homeserver
 ---
 
 My web apps don't run in the cloud but on an old laptop in my room: a fifth-generation Intel i3, just under 8 GB of RAM and a 1 TB hard drive spinning at 5400 rpm. It runs Ubuntu Server, which runs [Lunora](/en/projects/lunora/), [MyTools](/en/projects/mytools/), [RoundRush](/en/projects/roundrush/) and [Nexora](/en/projects/nexora/), each with a production and a test instance, plus my smart home and a few other things. This post describes how it is set up and what I learned along the way.

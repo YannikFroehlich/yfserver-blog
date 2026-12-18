@@ -21,7 +21,7 @@ type Props =
   | { kind: 'home' | 'blog'; lang: Lang; alt: string; posts: CollectionEntry<'blog'>[] }
   | { kind: 'apps' | 'changelog' | 'status' | 'impressum' | 'datenschutz'; lang: Lang; alt: string }
   | { kind: 'post'; lang: Lang; alt: string; post: CollectionEntry<'blog'>; newer?: CollectionEntry<'blog'>; older?: CollectionEntry<'blog'> }
-  | { kind: 'project'; lang: Lang; alt: string; project: Project; entry?: CollectionEntry<'projects'> };
+  | { kind: 'project'; lang: Lang; alt: string; project: Project; entry?: CollectionEntry<'projects'>; relatedPosts: CollectionEntry<'blog'>[] };
 
 export async function getStaticPaths() {
   const all = (await getCollection('blog', (p) => import.meta.env.DEV || !p.data.draft))
@@ -54,7 +54,12 @@ export async function getStaticPaths() {
       }),
       ...projects.filter((p) => p.featured).map((project) => ({
         params: { path: toPath(url(lang, `projects/${project.slug}`)) },
-        props: { kind: 'project', lang, project, entry: texts.find((e) => e.id === `${lang}/${project.slug}`), alt: url(o, `projects/${project.slug}`) },
+        props: {
+          kind: 'project', lang, project,
+          entry: texts.find((e) => e.id === `${lang}/${project.slug}`),
+          relatedPosts: posts.filter((p) => p.data.project === project.slug),
+          alt: url(o, `projects/${project.slug}`),
+        },
       })),
     ];
   });
@@ -76,6 +81,17 @@ const posts = 'posts' in props ? props.posts : [];
 const featuredPost = posts[0];
 const restPosts = posts.slice(1);
 const restYears = [...new Set(restPosts.map((p) => p.data.date.getFullYear()))];
+const extractHeadings = (body?: string) =>
+  (body ?? '').match(/^#{2,3}\s+.+$/gm)?.map((h) => h.replace(/^#+\s+/, '').trim()) ?? [];
+const postQuery = (p: CollectionEntry<'blog'>) =>
+  [p.data.title, p.data.description, ...p.data.tags, ...extractHeadings(p.body)].join(' ').toLowerCase();
+const tagCounts = new Map<string, number>();
+for (const p of posts) {
+  for (const tag of p.data.tags) tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+}
+const allTags = [...tagCounts.entries()]
+  .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+  .map(([tag]) => tag);
 ---
 {props.kind === 'home' && (
   <Base lang={lang} title={`${site.name} · ${s.role.split(' · ')[0]}`} description={s.intro} alt={alt} wide active="projects">
@@ -115,6 +131,23 @@ const restYears = [...new Set(restPosts.map((p) => p.data.date.getFullYear()))];
       <Lightbox lang={lang} label={props.project.name} />
     )}
     {Content && <article class="yf-prose project-prose yf-rise" style="--i:8"><Content /></article>}
+    {props.relatedPosts.length > 0 && (
+      <section class="project-posts yf-rise" style="--i:9">
+        <h2 class="project-posts-h">{s.relatedPosts}</h2>
+        <ol class="yf-posts">
+          {props.relatedPosts.map((p) => (
+            <li>
+              <a class="yf-post" href={url(lang, `blog/${p.id.split('/')[1]}`)}>
+                <span class="yf-post-t">{p.data.title}</span>
+                <span class="yf-post-d">{p.data.description}</span>
+                <time datetime={p.data.date.toISOString()}>{formatDate(lang, p.data.date, true)} · {readingTime(p.body)} {s.minutes}</time>
+                <span class="yf-post-arr" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
     <a class="yf-back" href={`${url(lang)}#projects`}>{s.backHome}</a>
   </Base>
 )}
@@ -123,17 +156,33 @@ const restYears = [...new Set(restPosts.map((p) => p.data.date.getFullYear()))];
   <Base lang={lang} title={`${props.post.data.title} · ${site.name}`} description={props.post.data.description} alt={alt} progress wide active="blog" image={image}>
     <header class="yf-head post-head">
       <a class="yf-back yf-rise" style="--i:1; margin: 0 0 28px" href={url(lang, 'blog')}>{s.back}</a>
-      <p class="post-pill yf-rise" style="--i:2">
-        <time datetime={props.post.data.date.toISOString()}>{formatDate(lang, props.post.data.date)}</time>
-        <span aria-hidden="true">·</span>
-        <span>{minutes} {s.minutes}</span>
-      </p>
+      <div class="post-meta-row yf-rise" style="--i:2">
+        <p class="post-pill">
+          <time datetime={props.post.data.date.toISOString()}>{formatDate(lang, props.post.data.date)}</time>
+          <span aria-hidden="true">·</span>
+          <span>{minutes} {s.minutes}</span>
+        </p>
+        <button type="button" class="post-copy-link" data-copy-link data-label={s.copyLink} data-copied={s.linkCopied}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+          </svg>
+          <span data-copy-label>{s.copyLink}</span>
+        </button>
+      </div>
       <h1 class="post-title yf-rise" style="--i:3">{props.post.data.title}</h1>
       <p class="yf-sub yf-rise" style="--i:4">{props.post.data.description}</p>
+      {props.post.data.tags.length > 0 && (
+        <div class="post-tags yf-rise" style="--i:4">
+          {props.post.data.tags.map((tag) => (
+            <a class="yf-chip" href={`${url(lang, 'blog')}?tag=${encodeURIComponent(tag)}`}>{tag}</a>
+          ))}
+        </div>
+      )}
     </header>
     <div class:list={['post-layout', { 'has-toc': toc.length >= 2 }]}>
       <div class="post-main">
-        <article class="yf-prose post-prose yf-rise" style="--i:5"><Content /></article>
+        <article class="yf-prose post-prose yf-rise" style="--i:5" data-heading-link={s.headingLink}><Content /></article>
         {(props.newer || props.older) && (
           <nav class="post-nav" aria-label="Blog">
             {props.newer ? (
@@ -254,12 +303,20 @@ const restYears = [...new Set(restPosts.map((p) => p.data.date.getFullYear()))];
           {s.feed} <span class="yf-arr">↗</span>
         </a>
       </div>
+      {allTags.length > 0 && (
+        <div class="blog-tags yf-rise" style="--i:4" role="group" aria-label={s.blogTags} data-blog-tags>
+          <button type="button" class="blog-tag is-on" data-blog-tag="all" aria-pressed="true">{s.all}</button>
+          {allTags.map((tag) => (
+            <button type="button" class="blog-tag" data-blog-tag={tag.toLowerCase()} data-tag-name={tag} aria-pressed="false">{tag}</button>
+          ))}
+        </div>
+      )}
     </header>
 
     {posts.length ? (
       <>
         {featuredPost && (
-          <article class="blog-hero yf-rise" style="--i:5" data-blog-item data-q={`${featuredPost.data.title} ${featuredPost.data.description}`.toLowerCase()}>
+          <article class="blog-hero yf-rise" style="--i:5" data-blog-item data-q={postQuery(featuredPost)} data-tags={featuredPost.data.tags.map((x) => x.toLowerCase()).join('|')}>
             <div class="blog-hero-meta">
               <span class="blog-badge"><span class="yf-dot"></span>{s.blogLatest}</span>
               <span class="yf-faint yf-small">
@@ -270,7 +327,14 @@ const restYears = [...new Set(restPosts.map((p) => p.data.date.getFullYear()))];
               <a href={url(lang, `blog/${featuredPost.id.split('/')[1]}`)}>{featuredPost.data.title}</a>
             </h2>
             <p class="blog-hero-desc">{featuredPost.data.description}</p>
-            <span class="blog-hero-go" aria-hidden="true">{s.blogRead} <span class="blog-arr">→</span></span>
+            <div class="blog-hero-foot">
+              <span class="blog-hero-go" aria-hidden="true">{s.blogRead} <span class="blog-arr">→</span></span>
+              {featuredPost.data.tags.length > 0 && (
+                <div class="blog-card-tags">
+                  {featuredPost.data.tags.map((tag) => <span class="yf-chip">{tag}</span>)}
+                </div>
+              )}
+            </div>
           </article>
         )}
 
@@ -285,7 +349,7 @@ const restYears = [...new Set(restPosts.map((p) => p.data.date.getFullYear()))];
               </div>
               <div class="blog-grid">
                 {yearPosts.map((p, i) => (
-                  <article class="blog-card yf-rise" style={`--i:${7 + y + i}`} data-blog-item data-q={`${p.data.title} ${p.data.description}`.toLowerCase()}>
+                  <article class="blog-card yf-rise" style={`--i:${7 + y + i}`} data-blog-item data-q={postQuery(p)} data-tags={p.data.tags.map((x) => x.toLowerCase()).join('|')}>
                     <div class="blog-card-meta">
                       <time datetime={p.data.date.toISOString()}>{formatDate(lang, p.data.date, true)} · {readingTime(p.body)} {s.minutes}</time>
                       <span class="blog-card-arr" aria-hidden="true">→</span>
@@ -294,6 +358,11 @@ const restYears = [...new Set(restPosts.map((p) => p.data.date.getFullYear()))];
                       <a href={url(lang, `blog/${p.id.split('/')[1]}`)}>{p.data.title}</a>
                     </h3>
                     <p class="blog-card-desc">{p.data.description}</p>
+                    {p.data.tags.length > 0 && (
+                      <div class="blog-card-tags">
+                        {p.data.tags.map((tag) => <span class="yf-chip">{tag}</span>)}
+                      </div>
+                    )}
                   </article>
                 ))}
               </div>
@@ -402,6 +471,24 @@ const restYears = [...new Set(restPosts.map((p) => p.data.date.getFullYear()))];
   }
   .blog-search input:focus-visible { outline: none; }
   .blog-search input::placeholder { color: var(--yf-faint); }
+  .blog-tags {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin-top: 16px;
+  }
+  .blog-tag {
+    display: inline-flex; align-items: center;
+    height: 30px; padding: 0 12px; border-radius: 999px;
+    border: 1px solid var(--yf-line);
+    background: color-mix(in srgb, var(--yf-surface) 64%, transparent);
+    color: var(--yf-muted); font: 500 12.5px var(--yf-font);
+    cursor: pointer;
+    transition: background .25s, border-color .25s, color .25s, transform .3s var(--yf-ease);
+  }
+  .blog-tag:hover { border-color: var(--yf-line-2); color: var(--yf-text); transform: translateY(-1px); }
+  .blog-tag.is-on {
+    background: var(--yf-text); color: var(--yf-bg);
+    border-color: var(--yf-text);
+  }
 
   /* Featured latest blog post card */
   .blog-hero {
@@ -450,12 +537,21 @@ const restYears = [...new Set(restPosts.map((p) => p.data.date.getFullYear()))];
     margin: 12px 0 0; max-width: 64ch;
     color: var(--yf-muted); font-size: 15.5px; line-height: 1.6;
   }
+  .blog-hero-foot {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px 16px; flex-wrap: wrap; margin-top: 22px;
+  }
   .blog-hero-go {
     display: inline-flex; align-items: center; gap: 6px;
-    margin-top: 22px; font-size: 14px; font-weight: 500; color: var(--yf-text);
+    font-size: 14px; font-weight: 500; color: var(--yf-text);
   }
   .blog-hero-go .blog-arr { transition: transform .45s var(--yf-ease); }
   .blog-hero:hover .blog-hero-go .blog-arr { transform: translateX(4px); }
+  .blog-card-tags {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin-top: auto; padding-top: 14px;
+  }
+  .blog-hero-foot .blog-card-tags { margin-top: 0; padding-top: 0; }
 
   /* Year divider & 2-col card grid */
   .blog-sec { margin-top: 48px; }
@@ -517,6 +613,9 @@ const restYears = [...new Set(restPosts.map((p) => p.data.date.getFullYear()))];
     padding: 44px 0 32px; margin-bottom: 36px;
     border-bottom: 1px solid var(--yf-line);
   }
+  .post-meta-row {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
   .post-pill {
     display: inline-flex; align-items: center; gap: 8px;
     margin: 0; padding: 4px 12px; border-radius: 999px;
@@ -524,9 +623,35 @@ const restYears = [...new Set(restPosts.map((p) => p.data.date.getFullYear()))];
     background: color-mix(in srgb, var(--yf-surface) 68%, transparent);
     color: var(--yf-muted); font-size: 12.5px;
   }
+  .post-copy-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 11px; border-radius: 999px;
+    border: 1px solid var(--yf-line);
+    background: transparent;
+    color: var(--yf-faint); font: 500 12.5px var(--yf-font);
+    cursor: pointer;
+    transition: border-color .25s, color .25s, background .25s;
+  }
+  .post-copy-link svg { width: 13px; height: 13px; flex: none; }
+  .post-copy-link:hover { border-color: var(--yf-line-2); color: var(--yf-text); background: var(--yf-soft); }
+  .post-copy-link.is-copied { border-color: var(--yf-line-2); color: var(--yf-text); }
+  .post-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+  .post-tags .yf-chip { transition: border-color .25s, color .25s, background .25s; }
+  .post-tags .yf-chip:hover { border-color: var(--yf-line-2); color: var(--yf-text); background: var(--yf-soft); }
   .post-layout { display: grid; grid-template-columns: minmax(0, 680px); gap: 56px; align-items: start; }
   .post-layout.has-toc { grid-template-columns: minmax(0, 680px) minmax(0, 224px); }
-  .post-prose h2 { scroll-margin-top: 28px; padding-top: 8px; }
+  .post-prose h2 { scroll-margin-top: 28px; padding-top: 8px; position: relative; }
+  .post-prose h2 .h-anchor {
+    display: inline-block; margin-left: 8px; padding: 0 4px;
+    color: var(--yf-faint); font-weight: 400; text-decoration: none;
+    opacity: 0; transition: opacity .2s, color .2s;
+  }
+  .post-prose h2:hover .h-anchor,
+  .post-prose h2 .h-anchor:focus-visible,
+  .post-prose h2 .h-anchor.is-copied { opacity: 1; }
+  .post-prose h2 .h-anchor:hover,
+  .post-prose h2 .h-anchor.is-copied { color: var(--yf-text); }
+  @media (hover: none) { .post-prose h2 .h-anchor { opacity: .6; } }
   .post-prose blockquote {
     padding: 14px 18px; border-radius: 0 14px 14px 0;
     background: var(--yf-soft); border-left: 2px solid var(--yf-line-2);
@@ -592,6 +717,10 @@ const restYears = [...new Set(restPosts.map((p) => p.data.date.getFullYear()))];
   .project-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 22px; }
   .project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 22px; }
   .project-prose { padding-top: 32px; border-top: 1px solid var(--yf-line); }
+  .project-posts { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--yf-line); }
+  .project-posts-h { margin: 0 0 14px; font-size: 13px; font-weight: 500; letter-spacing: .02em; color: var(--yf-muted); }
+  .project-posts .yf-posts li + li { border-top: 1px solid var(--yf-line); }
+  .project-posts .yf-posts li:hover + li, .project-posts .yf-posts li:hover { border-top-color: transparent; }
   .shots { display: grid; gap: 22px; margin: 0 0 44px; }
   .shots.is-multi { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
   .shots.is-odd figure:first-child { grid-column: 1 / -1; }
@@ -858,17 +987,24 @@ const restYears = [...new Set(restPosts.map((p) => p.data.date.getFullYear()))];
 </script>
 
 <script>
-  // Live search filter on /blog/.
+  // Live search & tag filter on /blog/.
   const search = document.querySelector<HTMLInputElement>('[data-blog-search]');
-  if (search) {
+  const tagBar = document.querySelector<HTMLElement>('[data-blog-tags]');
+  if (search || tagBar) {
     const items = [...document.querySelectorAll<HTMLElement>('[data-blog-item]')];
     const secs = [...document.querySelectorAll<HTMLElement>('[data-blog-sec]')];
     const empty = document.querySelector<HTMLElement>('[data-blog-empty]');
-    search.addEventListener('input', () => {
-      const q = search.value.trim().toLowerCase();
+    const tagBtns = tagBar ? [...tagBar.querySelectorAll<HTMLButtonElement>('[data-blog-tag]')] : [];
+    let activeTag = 'all';
+
+    const applyFilter = () => {
+      const q = (search?.value ?? '').trim().toLowerCase();
       let visible = 0;
       for (const el of items) {
-        const hit = !q || (el.dataset.q ?? '').includes(q);
+        const hitQ = !q || (el.dataset.q ?? '').includes(q);
+        const tags = (el.dataset.tags ?? '').split('|').filter(Boolean);
+        const hitTag = activeTag === 'all' || tags.includes(activeTag);
+        const hit = hitQ && hitTag;
         el.hidden = !hit;
         if (hit) visible++;
       }
@@ -879,7 +1015,78 @@ const restYears = [...new Set(restPosts.map((p) => p.data.date.getFullYear()))];
         if (badge) badge.textContent = String(count);
       }
       if (empty) empty.hidden = visible > 0;
+    };
+
+    const setTag = (tag: string, updateUrl = true) => {
+      activeTag = tag;
+      tagBtns.forEach((b) => {
+        const on = b.dataset.blogTag === tag;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      if (updateUrl) {
+        const u = new URL(location.href);
+        const activeBtn = tagBtns.find((b) => b.dataset.blogTag === tag);
+        if (tag === 'all') u.searchParams.delete('tag');
+        else u.searchParams.set('tag', activeBtn?.dataset.tagName ?? tag);
+        history.replaceState(null, '', u.pathname + u.search + u.hash);
+      }
+      applyFilter();
+    };
+
+    search?.addEventListener('input', applyFilter);
+    tagBtns.forEach((btn) => btn.addEventListener('click', () => {
+      const t = btn.dataset.blogTag!;
+      setTag(t === activeTag && t !== 'all' ? 'all' : t);
+    }));
+
+    const initTag = new URLSearchParams(location.search).get('tag')?.toLowerCase();
+    if (initTag && tagBtns.some((b) => b.dataset.blogTag === initTag)) {
+      setTag(initTag, false);
+    }
+  }
+
+  // Copy article link button & H2 section anchor links.
+  const copyLinkBtn = document.querySelector<HTMLButtonElement>('[data-copy-link]');
+  if (copyLinkBtn) {
+    const lbl = copyLinkBtn.querySelector<HTMLElement>('[data-copy-label]')!;
+    let timer: number | undefined;
+    copyLinkBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(location.origin + location.pathname);
+        lbl.textContent = `✓ ${copyLinkBtn.dataset.copied}`;
+        copyLinkBtn.classList.add('is-copied');
+        clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          lbl.textContent = copyLinkBtn.dataset.label!;
+          copyLinkBtn.classList.remove('is-copied');
+        }, 2000);
+      } catch {}
     });
+  }
+
+  const postProse = document.querySelector<HTMLElement>('.post-prose[data-heading-link]');
+  if (postProse) {
+    const label = postProse.dataset.headingLink!;
+    for (const h2 of postProse.querySelectorAll<HTMLHeadingElement>('h2[id]')) {
+      const a = document.createElement('a');
+      a.className = 'h-anchor';
+      a.href = `#${h2.id}`;
+      a.textContent = '#';
+      a.setAttribute('aria-label', `${label}: ${h2.textContent?.trim() ?? ''}`);
+      a.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(`${location.origin}${location.pathname}#${h2.id}`);
+          a.textContent = '✓';
+          a.classList.add('is-copied');
+          setTimeout(() => {
+            a.textContent = '#';
+            a.classList.remove('is-copied');
+          }, 1600);
+        } catch {}
+      });
+      h2.appendChild(a);
+    }
   }
 
   // Active section highlight for sticky article Table of Contents.

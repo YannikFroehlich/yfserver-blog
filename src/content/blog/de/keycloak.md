@@ -2,6 +2,8 @@
 title: Ein Login für alle meine Apps
 description: Wie ich vier Web-Apps mit Keycloak auf einen gemeinsamen Login umgestellt habe, inklusive Zwei-Faktor, Google-Anmeldung und einem Abmelden, das wirklich überall abmeldet.
 date: 2026-11-29T21:00:00Z
+tags: [Self-Hosting, Keycloak, Security]
+project: homeserver
 ---
 
 Auf meinem [Homeserver](/blog/homeserver/) laufen vier Web-Apps: [Lunora](/projects/lunora/), [MyTools](/projects/mytools/), [RoundRush](/projects/roundrush/) und [Nexora](/projects/nexora/). Lange hatte jede davon ihre eigenen Konten, ihr eigenes Passwort und ihre eigene Zwei-Faktor-Abfrage. Vier Logins für dieselbe Person sind lästig, und vier Stellen, an denen Passwörter gespeichert werden, sind vier Stellen, die man absichern muss. Heute gibt es einen Login für alles. Hier beschreibe ich, wie das aufgebaut ist und wo es gehakt hat.

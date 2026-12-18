@@ -2,6 +2,7 @@
 title: My own app store
 description: How I built my own store for my Android apps, with a website, its own app and automatic updates, and what Google thinks of it.
 date: 2026-12-01T19:00:00Z
+tags: [Android, Self-Hosting, Cloudflare]
 ---
 
 By now I have a handful of Android apps: [YFRemote](/en/projects/yfremote/), a drawing app, a music quiz and a few games. None of them is on the Play Store. For a long time that meant: build a new version, download the APK from GitHub, tap it, install it, by hand for every app and every phone. Now there is the [YFAppstore](https://apps.yfserver.de) for that: a website, its own app, and updates that install themselves.
