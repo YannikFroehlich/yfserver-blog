@@ -2,6 +2,8 @@
 title: One login for all my apps
 description: How I moved four web apps to a shared login with Keycloak, including two-factor, Google sign-in and a sign-out that really signs you out everywhere.
 date: 2026-11-29T21:00:00Z
+tags: [Self-Hosting, Keycloak, Security]
+project: homeserver
 ---
 
 My [home server](/en/blog/homeserver/) runs four web apps: [Lunora](/en/projects/lunora/), [MyTools](/en/projects/mytools/), [RoundRush](/en/projects/roundrush/) and [Nexora](/en/projects/nexora/). For a long time each of them had its own accounts, its own password and its own two-factor prompt. Four logins for the same person are annoying, and four places that store passwords are four places to secure. Today there is one login for everything. This post describes how it is built and where it got stuck.

@@ -2,6 +2,8 @@
 title: Mein Homeserver auf einem alten Laptop
 description: Wie Web-Apps, Smart Home und Monitoring mit einem gemeinsamen Login, ohne offene Ports und mit getesteten Backups auf einem ausgedienten Laptop laufen.
 date: 2026-11-29
+tags: [Linux, Self-Hosting, Docker]
+project: homeserver
 ---
 
 Meine Web-Apps laufen nicht in der Cloud, sondern auf einem alten Laptop in meinem Zimmer: Intel i3 der fünften Generation, knapp 8 GB RAM, eine 1-TB-Festplatte mit 5400 Umdrehungen. Darauf läuft Ubuntu Server, und darauf laufen [Lunora](/projects/lunora/), [MyTools](/projects/mytools/), [RoundRush](/projects/roundrush/) und [Nexora](/projects/nexora/), jeweils mit einer Produktiv- und einer Testinstanz, dazu mein Smart Home und einiges mehr. In diesem Beitrag beschreibe ich, wie das Ganze aufgebaut ist und was ich dabei gelernt habe.

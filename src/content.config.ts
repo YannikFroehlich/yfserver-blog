@@ -12,6 +12,8 @@ export const collections = {
       description: z.string(),
       date: z.coerce.date(),
       draft: z.boolean().default(false),
+      tags: z.array(z.string()).default([]),
+      project: z.string().optional(),
     }),
   }),
   // Detail text of featured projects; name, summary, tech and links live in src/data/projects.ts

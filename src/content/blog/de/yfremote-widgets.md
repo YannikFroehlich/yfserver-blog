@@ -2,6 +2,8 @@
 title: Homescreen-Widgets in YFRemote
 description: Wie ich in der Android-App von YFRemote vier Homescreen-Widgets für Medien, Schnellaktionen, PC-Status und eigene Makro-Buttons gebaut habe – inklusive Live-Vorschau, Themes und Hintergrund-Netzwerk.
 date: 2026-12-16T19:00:00Z
+tags: [Android, Kotlin]
+project: yfremote
 ---
 
 Wer seinen PC regelmäßig vom Handy aus steuert – etwa am Fernseher oder vom Sofa aus –, will für ein kurzes Pause, Sperren oder Aufwecken nicht jedes Mal erst die App öffnen. In der Android-App von [YFRemote](/projects/yfremote/) gibt es deshalb jetzt eine ganze Reihe eigener **Homescreen-Widgets**, die direkt vom Startbildschirm aus mit dem PC sprechen.

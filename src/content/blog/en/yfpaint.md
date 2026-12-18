@@ -2,6 +2,8 @@
 title: YFPaint – Why I Built My Own Drawing App for Android
 description: How I built YFPaint from scratch in Kotlin without a UI framework – using front-buffered rendering, GPU layer caching and 120 fps animations so it runs noticeably smoother than many Play Store apps.
 date: 2026-12-16T20:00:00Z
+tags: [Android, Kotlin]
+project: yfpaint
 ---
 
 I love drawing on my Samsung Galaxy Tab S7+ with the S Pen. The Play Store has no shortage of drawing apps, yet almost none of them felt right: either ink visibly lagged behind the pen tip, the UI stuttered as soon as a painting grew to more than a handful of layers, or half the useful features sat behind subscriptions, ads and cluttered menus. So I built my own drawing app: **YFPaint**. And the best part is that on my tablet and phone it runs noticeably smoother and more responsively than the Play Store apps I had used before.

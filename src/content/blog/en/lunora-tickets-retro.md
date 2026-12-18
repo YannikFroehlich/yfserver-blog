@@ -2,6 +2,8 @@
 title: Ticketing System and Retrospectives in Lunora
 description: How I built a full ticketing system with Kanban board, sprints, Planning Poker and a live retrospective board inside Lunora – using Django, PostgreSQL and no frontend framework.
 date: 2026-12-16T18:00:00Z
+tags: [Django, Python, Self-Hosting]
+project: lunora
 ---
 
 [Lunora](/en/projects/lunora/) started out as my calm personal dashboard for appointments, habits, shopping lists and everyday utilities. As my side projects grew, I needed a proper place for issues, sprints and sprint reviews – without spinning up Jira or juggling yet another external account. So I built both directly into Lunora: a full **ticketing system** and a **retrospective board** that also welcomes guests.

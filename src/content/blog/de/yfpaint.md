@@ -2,6 +2,8 @@
 title: YFPaint – warum ich meine eigene Zeichen-App gebaut habe
 description: Wie ich mit YFPaint eine eigene Zeichen-App für Android gebaut habe – ohne UI-Framework, mit Front-Buffer-Rendering, GPU-Ebenen-Cache und 120 fps, sodass sie spürbar flüssiger läuft als viele Play-Store-Apps.
 date: 2026-12-16T20:00:00Z
+tags: [Android, Kotlin]
+project: yfpaint
 ---
 
 Auf dem Samsung Galaxy Tab S7+ zeichne ich gerne mit dem S Pen. Im Play Store gibt es zwar jede Menge Zeichen-Apps, aber zufrieden war ich mit kaum einer: Entweder hinkt der Strich spürbar hinter der Stiftspitze her, die Oberfläche ruckelt sobald mehrere Ebenen im Spiel sind, oder die Hälfte der Funktionen steckt hinter Abos, Werbung und überladenen Menüs. Also habe ich mir meine eigene Zeichen-App gebaut: **YFPaint**. Und das Beste daran: Sie läuft auf meinem Tablet und Handy spürbar flüssiger und direkter als die Apps, die ich vorher aus dem Play Store ausprobiert habe.

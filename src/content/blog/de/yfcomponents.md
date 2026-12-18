@@ -2,6 +2,8 @@
 title: YFComponents – ein einheitliches Design für alle meine Apps
 description: Warum ich mit YFComponents eine eigene, framework-unabhängige Komponenten-Bibliothek gebaut und in meine Web-Apps eingebunden habe – mit reinem CSS, Vanilla-JS, Playwright-Tests und automatischen Releases.
 date: 2026-12-16T21:00:00Z
+tags: [Design-System, CSS, JavaScript]
+project: yfcomponents
 ---
 
 Auf meinem Homeserver laufen inzwischen mehrere eigene Web-Apps nebeneinander: [Lunora](/projects/lunora/) und [Nexora](/projects/nexora/) in Django, [RoundRush](/projects/roundrush/) in Angular, dazu [MyTools](/projects/mytools/), mein Portal und der Web-Store. Mit der Zeit hat jede App ihre eigenen Textfelder, Auswahlboxen, Schalter, Datums-Picker und Tabellen bekommen – überall ein bisschen anders gestylt, überall doppelt gepflegt. Damit alle Apps wie aus einem Guss wirken, habe ich das Ganze in eine eigene Bibliothek ausgelagert: **YFComponents**.

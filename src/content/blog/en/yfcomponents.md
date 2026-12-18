@@ -2,6 +2,8 @@
 title: YFComponents – One Unified Design Across All My Apps
 description: Why I built YFComponents, a zero-dependency UI component library in plain CSS and vanilla JS, and rolled it out across my web apps with Playwright tests and automated releases.
 date: 2026-12-16T21:00:00Z
+tags: [Design-System, CSS, JavaScript]
+project: yfcomponents
 ---
 
 By now my home server hosts a growing family of custom web apps: [Lunora](/en/projects/lunora/) and [Nexora](/en/projects/nexora/) in Django, [RoundRush](/en/projects/roundrush/) in Angular, plus [MyTools](/en/projects/mytools/), my portal and the web app store. Over time each app accumulated its own text fields, selects, switches, date pickers and tables – styled slightly differently everywhere and maintained in multiple places. To make every app feel like part of one cohesive system, I extracted them into a dedicated library: **YFComponents**.
