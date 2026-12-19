@@ -2,6 +2,7 @@
 title: My home server on an old laptop
 description: How web apps, a smart home and monitoring run on a retired laptop with one shared login, no open ports and backups I have actually tested.
 date: 2026-11-29
+cover: ../../../assets/blog/homeserver/cover.webp
 tags: [Linux, Self-Hosting, Docker]
 project: homeserver
 ---

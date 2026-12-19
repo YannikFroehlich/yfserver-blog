@@ -2,6 +2,7 @@
 title: YFComponents – One Unified Design Across All My Apps
 description: Why I built YFComponents, a zero-dependency UI component library in plain CSS and vanilla JS, and rolled it out across my web apps with Playwright tests and automated releases.
 date: 2026-12-16T21:00:00Z
+cover: ../../../assets/blog/yfcomponents/cover.webp
 tags: [Design-System, CSS, JavaScript]
 project: yfcomponents
 ---

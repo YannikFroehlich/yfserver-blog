@@ -2,6 +2,7 @@
 title: YFComponents – ein einheitliches Design für alle meine Apps
 description: Warum ich mit YFComponents eine eigene, framework-unabhängige Komponenten-Bibliothek gebaut und in meine Web-Apps eingebunden habe – mit reinem CSS, Vanilla-JS, Playwright-Tests und automatischen Releases.
 date: 2026-12-16T21:00:00Z
+cover: ../../../assets/blog/yfcomponents/cover.webp
 tags: [Design-System, CSS, JavaScript]
 project: yfcomponents
 ---

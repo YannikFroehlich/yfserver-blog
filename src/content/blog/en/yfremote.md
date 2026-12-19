@@ -2,6 +2,7 @@
 title: The phone as a remote for the PC
 description: How YFRemote turns a phone or tablet into a remote, a touchpad and a controller for the PC, and which stumbling blocks Windows puts in the way.
 date: 2026-11-29T21:30:00Z
+cover: ../../../assets/blog/yfremote/cover.webp
 tags: [Android, Windows, C#]
 project: yfremote
 ---
