@@ -2,6 +2,7 @@
 title: My own app store
 description: How I built my own store for my Android apps, with a website, its own app and automatic updates, and what Google thinks of it.
 date: 2026-12-01T19:00:00Z
+cover: ../../../assets/blog/yfappstore/cover.webp
 tags: [Android, Self-Hosting, Cloudflare]
 ---
 

@@ -7,10 +7,11 @@ import { z } from 'astro/zod';
 export const collections = {
   blog: defineCollection({
     loader: glob({ pattern: '*/*.md', base: './src/content/blog' }),
-    schema: z.object({
+    schema: ({ image }) => z.object({
       title: z.string(),
       description: z.string(),
       date: z.coerce.date(),
+      cover: image(), // required: python scripts/cover.py
       draft: z.boolean().default(false),
       tags: z.array(z.string()).default([]),
       project: z.string().optional(),

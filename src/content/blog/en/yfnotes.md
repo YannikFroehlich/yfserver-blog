@@ -2,6 +2,7 @@
 title: Building my own handwriting notes app for Android
 description: How I built YFNotes for my Galaxy Tab S7+ with S Pen – vector strokes, low-latency ink, PDF annotation and my own home-network sync.
 date: 2026-12-03T21:00:00Z
+cover: ../../../assets/blog/yfnotes/cover.webp
 tags: [Android, Kotlin]
 project: yfnotes
 ---

@@ -2,6 +2,7 @@
 title: Ein Login für alle meine Apps
 description: Wie ich vier Web-Apps mit Keycloak auf einen gemeinsamen Login umgestellt habe, inklusive Zwei-Faktor, Google-Anmeldung und einem Abmelden, das wirklich überall abmeldet.
 date: 2026-11-29T21:00:00Z
+cover: ../../../assets/blog/keycloak/cover.webp
 tags: [Self-Hosting, Keycloak, Security]
 project: homeserver
 ---

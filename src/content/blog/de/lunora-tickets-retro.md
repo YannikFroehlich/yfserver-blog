@@ -2,6 +2,7 @@
 title: Ticketsystem und Retrospektive in Lunora
 description: Wie ich in Lunora ein eigenes Ticketsystem mit Kanban-Board, Sprints, Planning Poker und eine Live-Retrospektive gebaut habe – mit Django, PostgreSQL und ohne Frontend-Framework.
 date: 2026-12-16T18:00:00Z
+cover: ../../../assets/blog/lunora-tickets-retro/cover.webp
 tags: [Django, Python, Self-Hosting]
 project: lunora
 ---
