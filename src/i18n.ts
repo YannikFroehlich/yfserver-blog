@@ -4,6 +4,7 @@ export type Lang = (typeof langs)[number];
 export const site = {
   name: 'Yannik Fröhlich',
   email: 'kontakt@yfserver.de',
+  contactForm: 'https://lunora.yfserver.de/kontakt/', // lives in Lunora, which already has mail and bot protection; German only
   github: 'https://github.com/YannikFroehlich',
   analytics: 'G-JMYPMJ56SB', // GA4 stream shared by the yfserver.de sites, told apart by host name
 };
