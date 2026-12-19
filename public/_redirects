@@ -1,2 +1,4 @@
-/hello-world/ /blog/hello-world/ 301
-/en/hello-world/ /en/blog/hello-world/ 301
+/hello-world/ /blog/ 301
+/blog/hello-world/ /blog/ 301
+/en/hello-world/ /en/blog/ 301
+/en/blog/hello-world/ /en/blog/ 301
