@@ -2,6 +2,7 @@
 title: YFTimeTracker – meine Spielzeit-App und ihre Website im Rückblick
 description: Wie YFTimeTracker Spielzeiten unter Windows automatisch erfasst, was die Website tracker.yfserver.de konnte und wo es beim Bauen gehakt hat – mit Screenshots von beidem.
 date: 2026-12-19T19:00:00Z
+cover: ../../../assets/blog/yftimetracker/cover.webp
 tags: [Windows, Web, C#, TypeScript]
 project: yftimetracker
 ---

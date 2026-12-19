@@ -2,6 +2,7 @@
 title: One login for all my apps
 description: How I moved four web apps to a shared login with Keycloak, including two-factor, Google sign-in and a sign-out that really signs you out everywhere.
 date: 2026-11-29T21:00:00Z
+cover: ../../../assets/blog/keycloak/cover.webp
 tags: [Self-Hosting, Keycloak, Security]
 project: homeserver
 ---

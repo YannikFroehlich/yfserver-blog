@@ -2,6 +2,7 @@
 title: Hallo Welt
 description: Der Blog von yfserver.de ist online.
 date: 2026-11-28
+cover: ../../../assets/blog/hello-world/cover.webp
 ---
 
 Hier entsteht der Blog zu yfserver.de: Notizen zu meinen Projekten, zum Homeserver dahinter und zu dem, was beim Basteln so schiefgeht.

@@ -2,6 +2,7 @@
 title: Hello world
 description: The yfserver.de blog is online.
 date: 2026-11-28
+cover: ../../../assets/blog/hello-world/cover.webp
 ---
 
 This is the blog of yfserver.de: notes on my projects, the home server behind them and whatever goes wrong while tinkering.

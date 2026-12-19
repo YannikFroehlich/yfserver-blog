@@ -2,6 +2,7 @@
 title: YFPaint – Why I Built My Own Drawing App for Android
 description: How I built YFPaint from scratch in Kotlin without a UI framework – using front-buffered rendering, GPU layer caching and 120 fps animations so it runs noticeably smoother than many Play Store apps.
 date: 2026-12-16T20:00:00Z
+cover: ../../../assets/blog/yfpaint/cover.webp
 tags: [Android, Kotlin]
 project: yfpaint
 ---

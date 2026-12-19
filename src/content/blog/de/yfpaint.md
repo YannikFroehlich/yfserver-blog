@@ -2,6 +2,7 @@
 title: YFPaint – warum ich meine eigene Zeichen-App gebaut habe
 description: Wie ich mit YFPaint eine eigene Zeichen-App für Android gebaut habe – ohne UI-Framework, mit Front-Buffer-Rendering, GPU-Ebenen-Cache und 120 fps, sodass sie spürbar flüssiger läuft als viele Play-Store-Apps.
 date: 2026-12-16T20:00:00Z
+cover: ../../../assets/blog/yfpaint/cover.webp
 tags: [Android, Kotlin]
 project: yfpaint
 ---

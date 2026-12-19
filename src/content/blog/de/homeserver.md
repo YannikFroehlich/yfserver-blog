@@ -2,6 +2,7 @@
 title: Mein Homeserver auf einem alten Laptop
 description: Wie Web-Apps, Smart Home und Monitoring mit einem gemeinsamen Login, ohne offene Ports und mit getesteten Backups auf einem ausgedienten Laptop laufen.
 date: 2026-11-29
+cover: ../../../assets/blog/homeserver/cover.webp
 tags: [Linux, Self-Hosting, Docker]
 project: homeserver
 ---

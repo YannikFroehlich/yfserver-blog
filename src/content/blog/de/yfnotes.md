@@ -2,6 +2,7 @@
 title: Meine eigene Handschrift-Notiz-App fürs Tablet
 description: Wie ich mit YFNotes eine eigene Notiz-App für mein Galaxy Tab S7+ mit S Pen gebaut habe – mit Vektor-Strichen, niedriger Latenz, PDF-Import und eigenem Sync.
 date: 2026-12-03T21:00:00Z
+cover: ../../../assets/blog/yfnotes/cover.webp
 tags: [Android, Kotlin]
 project: yfnotes
 ---

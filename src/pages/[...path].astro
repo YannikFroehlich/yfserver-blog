@@ -7,6 +7,7 @@ import StoreBadge from '../components/StoreBadge.astro';
 //   /status/      service status (live, functions/api/status.ts)
 //   /impressum/, /datenschutz/ only with an address (src/imprint.ts)
 import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Home from '../components/Home.astro';
 import Lightbox from '../components/Lightbox.astro';
@@ -182,6 +183,7 @@ const allTags = [...tagCounts.entries()]
     </header>
     <div class:list={['post-layout', { 'has-toc': toc.length >= 2 }]}>
       <div class="post-main">
+        <Image class="post-cover yf-rise" src={props.post.data.cover} alt="" widths={[480, 800, 1200, 1600]} sizes="(max-width: 760px) calc(100vw - 32px), 680px" loading="eager" style="--i:5" />
         <article class="yf-prose post-prose yf-rise" style="--i:5" data-heading-link={s.headingLink}><Content /></article>
         <Lightbox lang={lang} label="Screenshots" />
         {(props.newer || props.older) && (
@@ -318,6 +320,7 @@ const allTags = [...tagCounts.entries()]
       <>
         {featuredPost && (
           <article class="blog-hero yf-rise" style="--i:5" data-blog-item data-q={postQuery(featuredPost)} data-tags={featuredPost.data.tags.map((x) => x.toLowerCase()).join('|')}>
+            <Image class="blog-hero-cover" src={featuredPost.data.cover} alt="" widths={[480, 800, 1200, 1600]} sizes="(max-width: 760px) calc(100vw - 32px), 440px" loading="eager" />
             <div class="blog-hero-meta">
               <span class="blog-badge"><span class="yf-dot"></span>{s.blogLatest}</span>
               <span class="yf-faint yf-small">
@@ -351,6 +354,7 @@ const allTags = [...tagCounts.entries()]
               <div class="blog-grid">
                 {yearPosts.map((p, i) => (
                   <article class="blog-card yf-rise" style={`--i:${7 + y + i}`} data-blog-item data-q={postQuery(p)} data-tags={p.data.tags.map((x) => x.toLowerCase()).join('|')}>
+                    <Image class="blog-card-cover" src={p.data.cover} alt="" widths={[480, 800, 1200, 1600]} sizes="(max-width: 760px) calc(100vw - 32px), 470px" />
                     <div class="blog-card-meta">
                       <time datetime={p.data.date.toISOString()}>{formatDate(lang, p.data.date, true)} · {readingTime(p.body)} {s.minutes}</time>
                       <span class="blog-card-arr" aria-hidden="true">→</span>
@@ -553,6 +557,16 @@ const allTags = [...tagCounts.entries()]
     margin-top: auto; padding-top: 14px;
   }
   .blog-hero-foot .blog-card-tags { margin-top: 0; padding-top: 0; }
+
+  /* Covers (frontmatter `cover`, 16:9) */
+  .post-cover, .blog-hero-cover, .blog-card-cover { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  .post-cover { margin-bottom: 36px; border-radius: 18px; border: 1px solid var(--yf-line); }
+  .blog-card-cover { width: calc(100% + 48px); max-width: none; margin: -22px -24px 20px; border-bottom: 1px solid var(--yf-line); }
+  .blog-hero-cover { margin-bottom: 22px; border-radius: 14px; border: 1px solid var(--yf-line); }
+  @media (min-width: 900px) {
+    .blog-hero { padding-right: calc(46% + 32px); }
+    .blog-hero-cover { position: absolute; top: 0; right: 0; width: 46%; height: 100%; margin: 0; border: 0; border-left: 1px solid var(--yf-line); border-radius: 0; }
+  }
 
   /* Year divider & 2-col card grid */
   .blog-sec { margin-top: 48px; }
