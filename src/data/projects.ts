@@ -156,8 +156,8 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: 'yftimetracker-web', name: 'YFTimeTracker-Web', year: 2026, group: 'web', tech: ['TypeScript', 'Supabase'], live: 'https://tracker.yfserver.de',
-    summary: { de: 'Website zum Tracker: Spieler suchen, Spielzeiten, Bestenlisten und Profile.', en: 'Website for the tracker: find players, play times, leaderboards and profiles.' },
+    slug: 'yftimetracker-web', name: 'YFTimeTracker-Web', year: 2026, group: 'web', tech: ['TypeScript', 'Supabase'],
+    summary: { de: 'Website zum Tracker mit Spielzeiten, Bestenlisten und Profilen. Macht seit Dezember 2026 Pause.', en: 'Website for the tracker with play times, leaderboards and profiles. On a break since December 2026.' },
   },
   {
     slug: 'media-hub', name: 'media-hub', year: 2026, group: 'web', tech: ['TypeScript', 'Angular', 'SCSS'], live: 'https://media.yfserver.de', repo: gh('media-hub'),
