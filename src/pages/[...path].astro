@@ -183,6 +183,7 @@ const allTags = [...tagCounts.entries()]
     <div class:list={['post-layout', { 'has-toc': toc.length >= 2 }]}>
       <div class="post-main">
         <article class="yf-prose post-prose yf-rise" style="--i:5" data-heading-link={s.headingLink}><Content /></article>
+        <Lightbox lang={lang} label="Screenshots" />
         {(props.newer || props.older) && (
           <nav class="post-nav" aria-label="Blog">
             {props.newer ? (
@@ -909,6 +910,15 @@ const allTags = [...tagCounts.entries()]
   if (box) {
     // The screenshots of the clicked project or app; looked up per click, the cards on /apps/ arrive later.
     let links: HTMLAnchorElement[] = [];
+    const shots = '.shots a, .store-shots a, .post-prose a:has(> img)';
+    // Images in a blog post come from Markdown without a link, so add one to the large view.
+    for (const pic of document.querySelectorAll<HTMLImageElement>('.post-prose img')) {
+      const a = document.createElement('a');
+      a.href = pic.src;
+      a.dataset.caption = pic.alt;
+      pic.replaceWith(a);
+      a.append(pic);
+    }
     const img = box.querySelector<HTMLImageElement>('[data-lb-img]')!;
     const cap = box.querySelector<HTMLElement>('[data-lb-cap]')!;
     const count = box.querySelector<HTMLElement>('[data-lb-count]')!;
@@ -929,10 +939,10 @@ const allTags = [...tagCounts.entries()]
     };
 
     document.addEventListener('click', (e) => {
-      const a = (e.target as Element).closest<HTMLAnchorElement>('.shots a, .store-shots a');
+      const a = (e.target as Element).closest<HTMLAnchorElement>(shots);
       if (!a) return;
       e.preventDefault();
-      links = [...a.closest('.shots, .store-shots')!.querySelectorAll('a')];
+      links = [...a.closest('.shots, .store-shots, .post-prose')!.querySelectorAll<HTMLAnchorElement>(shots)];
       img.removeAttribute('src');
       show(links.indexOf(a));
       box.showModal();
