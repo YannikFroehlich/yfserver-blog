@@ -22,6 +22,7 @@ const { address, phone } = imprint!;
       <h2>{s.contactTitle}</h2>
       <p>
         {de ? 'E-Mail' : 'Email'}: <a href={`mailto:${site.email}`}>{site.email}</a>
+        <br />{de ? 'Kontaktformular' : 'Contact form (German)'}: <a href={site.contactForm}>lunora.yfserver.de/kontakt/</a>
         {phone && <><br />{de ? 'Telefon' : 'Phone'}: <a href={`tel:${phone.replace(/[^+\d]/g, '')}`}>{phone}</a></>}
       </p>
       <h2>{de ? 'Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV' : 'Responsible for the content under section 18 (2) MStV (German Interstate Media Treaty)'}</h2>
@@ -29,7 +30,7 @@ const { address, phone } = imprint!;
     </>}
 
     {kind === 'datenschutz' && (de ? <>
-      <p>Diese Erklärung gilt für yfserver.de. Die verlinkten Apps auf eigenen Adressen, zum Beispiel Lunora oder MyTools, gehören nicht dazu.</p>
+      <p>Diese Erklärung gilt für yfserver.de, für die Anmeldung unter auth.yfserver.de und für das Portal my.yfserver.de. Die Apps auf eigenen Adressen, zum Beispiel Lunora oder MyTools, haben eigene Erklärungen.</p>
       <h2>Verantwortlich</h2>
       <p>{site.name}{address.map((line) => <><br />{line}</>)}<br />E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a></p>
       <h2>Aufruf der Website</h2>
@@ -41,19 +42,25 @@ const { address, phone } = imprint!;
       <p>Diese Website nutzt keine Werbedienste. Zum Schutz vor automatisierten Zugriffen führt Cloudflare beim Aufruf ein kurzes Prüfskript aus und kann dessen Ergebnis im Cookie „cf_clearance“ speichern. Es dient nur dazu, Menschen von Bots zu unterscheiden. Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG und Art. 6 Abs. 1 lit. f DSGVO, mein berechtigtes Interesse am Schutz der Website.</p>
       <p>Wer das helle oder dunkle Design umschaltet, speichert diese Auswahl im eigenen Browser (Local Storage, Eintrag „yf-theme“). Sie wird nicht übertragen und lässt sich über die Browserdaten löschen. Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG.</p>
       <p>Die Antwort auf die Frage nach der Statistik steht 180 Tage lang im Cookie „yf-consent“, damit die Frage nicht auf jeder Seite neu erscheint. Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG.</p>
+      <h2>Anmeldung und Portal</h2>
+      <p>Die Anmeldung (auth.yfserver.de) und das Portal (my.yfserver.de) laufen auf meinem eigenen Server in Deutschland, der Aufruf geht über Cloudflare. Gespeichert werden Benutzername, Name, E-Mail-Adresse, ein gehashtes Passwort und der Schlüssel für den zweiten Faktor, falls er eingerichtet ist. Wer eine App öffnet, gibt ihr Benutzername, Name und E-Mail-Adresse weiter, soweit sie diese braucht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Die Daten bleiben gespeichert, bis das Konto gelöscht wird, dafür genügt eine E-Mail.</p>
+      <p>Wer sich mit Google anmeldet, wird zu Google weitergeleitet. Ich erhalte von dort Name und E-Mail-Adresse, Google erfährt von der Anmeldung.</p>
+      <p>An- und Abmeldungen sowie Fehlversuche werden mit IP-Adresse 6 Stunden lang gespeichert, Fehlermeldungen des Servers 14 Tage. Nach mehreren Fehlversuchen wird ein Konto vorübergehend gesperrt. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO, mein berechtigtes Interesse an der Sicherheit der Konten.</p>
+      <p>Für die Anmeldung sind Cookies nötig, zum Beispiel „KEYCLOAK_IDENTITY“ und „AUTH_SESSION_ID“ auf auth.yfserver.de und „_portal“ auf my.yfserver.de. Mit „Angemeldet bleiben“ gelten sie bis zu 30 Tage. Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG.</p>
+      <p>Verschlüsselte Sicherungen liegen bei Cloudflare. Gelöschte Daten können darin noch etwa ein Jahr enthalten sein.</p>
       <h2>Google Analytics</h2>
       <p>Nur mit Einwilligung nutzt diese Website Google Analytics der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Vorher wird nichts von Google geladen. Ich sehe damit, welche Seiten wie oft besucht werden, und kann die Website verbessern.</p>
       <p>Verarbeitet werden aufgerufene Seiten, Zeitpunkt und Dauer, die zuvor besuchte Seite, Browser, Gerät und Sprache sowie der ungefähre Standort. Den Standort leitet Google aus der IP-Adresse ab, speichert sie nach eigenen Angaben aber nicht. Google setzt die Cookies „_ga“ und „_ga_…“ mit einer zufälligen Kennung, sie laufen nach 180 Tagen ab. Werbefunktionen sind abgeschaltet. Nutzungsdaten löscht Google nach 2 Monaten.</p>
       <p>Google verarbeitet die Daten in meinem Auftrag. Dabei können Daten an die Google LLC in die USA gelangen, die nach dem EU-US Data Privacy Framework zertifiziert ist (Art. 45 DSGVO). Mehr dazu in der <a href="https://policies.google.com/privacy?hl=de">Datenschutzerklärung von Google</a>.</p>
       <p>Rechtsgrundlage ist die Einwilligung nach § 25 Abs. 1 TDDDG und Art. 6 Abs. 1 lit. a DSGVO. Sie ist freiwillig und gilt für alle yfserver.de-Seiten, die diesen Hinweis zeigen. Sie lässt sich jederzeit für die Zukunft widerrufen: in der Fußzeile <button type="button" class="legal-link" data-yf-consent>Cookie-Einstellungen</button> öffnen und „Ablehnen“ wählen. Dabei werden die Cookies von Google Analytics gelöscht.</p>
-      <h2>Kontakt per E-Mail</h2>
-      <p>Wer mir schreibt, übermittelt mir E-Mail-Adresse, Inhalt und Zeitpunkt der Nachricht. Das Postfach liegt bei der STRATO GmbH in Deutschland. Ich nutze diese Daten nur für die Antwort und lösche sie, sobald sie nicht mehr gebraucht werden und keine gesetzliche Pflicht zur Aufbewahrung besteht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO, bei Anfragen zu einem Vertrag Art. 6 Abs. 1 lit. b DSGVO.</p>
+      <h2>Kontakt</h2>
+      <p>Wer mir eine E-Mail schreibt oder das <a href={site.contactForm}>Kontaktformular</a> nutzt, übermittelt mir Name, E-Mail-Adresse, Inhalt und Zeitpunkt der Nachricht. Das Formular liegt auf meinem eigenen Server und schickt die Nachricht nur per E-Mail weiter; Cloudflare Turnstile prüft dabei, ob ein Mensch es ausfüllt. Das Postfach liegt bei der STRATO GmbH in Deutschland. Ich nutze diese Daten nur für die Antwort und lösche sie, sobald sie nicht mehr gebraucht werden und keine gesetzliche Pflicht zur Aufbewahrung besteht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO, bei Anfragen zu einem Vertrag Art. 6 Abs. 1 lit. b DSGVO.</p>
       <h2>Rechte</h2>
       <p>Betroffene haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit (Art. 15 bis 20 DSGVO).</p>
       <p><strong>Widerspruch:</strong> Gegen eine Verarbeitung auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO kann jederzeit aus Gründen der besonderen Situation Widerspruch eingelegt werden (Art. 21 DSGVO). Eine E-Mail genügt.</p>
       <p>Außerdem besteht ein Beschwerderecht bei einer Datenschutz-Aufsichtsbehörde, zum Beispiel am eigenen Wohnort (Art. 77 DSGVO).</p>
     </> : <>
-      <p>This policy covers yfserver.de. Linked apps on their own addresses, such as Lunora or MyTools, are not part of it. The German version is authoritative.</p>
+      <p>This policy covers yfserver.de, the sign-in at auth.yfserver.de and the portal my.yfserver.de. Apps on their own addresses, such as Lunora or MyTools, have their own policies. The German version is authoritative.</p>
       <h2>Controller</h2>
       <p>{site.name}{address.map((line) => <><br />{line}</>)}<br />Email: <a href={`mailto:${site.email}`}>{site.email}</a></p>
       <h2>Visiting the website</h2>
@@ -65,13 +72,19 @@ const { address, phone } = imprint!;
       <p>This website uses no advertising services. To protect it against automated access, Cloudflare runs a short check script when you open a page and may store the result in the cookie “cf_clearance”. It only serves to tell people from bots. The legal basis is section 25(2) no. 2 TDDDG and Art. 6(1)(f) GDPR, my legitimate interest in protecting the website.</p>
       <p>If you switch between light and dark mode, your choice is stored in your own browser (local storage, entry “yf-theme”). It is not transmitted and can be deleted with your browser data. The legal basis is section 25(2) no. 2 TDDDG.</p>
       <p>Your answer to the statistics question is stored for 180 days in the cookie “yf-consent”, so that it is not asked again on every page. The legal basis is section 25(2) no. 2 TDDDG.</p>
+      <h2>Sign-in and portal</h2>
+      <p>The sign-in (auth.yfserver.de) and the portal (my.yfserver.de) run on my own server in Germany, and requests go through Cloudflare. Stored are your username, name, email address, a hashed password and the key for your second factor if you set one up. When you open an app, it receives your username, name and email address as far as it needs them. The legal basis is Art. 6(1)(b) GDPR. The data is kept until the account is deleted; an email is enough for that.</p>
+      <p>If you sign in with Google, you are redirected to Google. I receive your name and email address from there, and Google learns about the sign-in.</p>
+      <p>Sign-ins, sign-outs and failed attempts are stored with the IP address for 6 hours, server error messages for 14 days. After several failed attempts an account is locked temporarily. The legal basis is Art. 6(1)(f) GDPR, my legitimate interest in account security.</p>
+      <p>Signing in needs cookies, for example “KEYCLOAK_IDENTITY” and “AUTH_SESSION_ID” on auth.yfserver.de and “_portal” on my.yfserver.de. With “Remember me” they last up to 30 days. The legal basis is section 25(2) no. 2 TDDDG.</p>
+      <p>Encrypted backups are stored with Cloudflare. They may still contain deleted data for about a year.</p>
       <h2>Google Analytics</h2>
       <p>Only with your consent, this website uses Google Analytics by Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Nothing is loaded from Google before that. It shows me which pages are visited how often, so I can improve the website.</p>
       <p>The data processed is: pages visited, time and duration, the previously visited page, browser, device and language, and your approximate location. Google derives the location from your IP address but, according to Google, does not store the address. Google sets the cookies “_ga” and “_ga_…” with a random identifier; they expire after 180 days. Advertising features are turned off. Google deletes usage data after 2 months.</p>
       <p>Google processes the data on my behalf. Data may reach Google LLC in the USA, which is certified under the EU-US Data Privacy Framework (Art. 45 GDPR). See <a href="https://policies.google.com/privacy?hl=en">Google's privacy policy</a> for more.</p>
       <p>The legal basis is your consent under section 25(1) TDDDG and Art. 6(1)(a) GDPR. It is voluntary and applies to all yfserver.de sites that show this notice. You can withdraw it at any time for the future: open <button type="button" class="legal-link" data-yf-consent>Cookie settings</button> in the footer and choose “Decline”. This deletes the Google Analytics cookies.</p>
-      <h2>Contact by email</h2>
-      <p>If you write to me, I receive your email address, the content and the time of your message. The mailbox is hosted by STRATO GmbH in Germany. I use this data only to reply and delete it once it is no longer needed and no legal retention duty applies. The legal basis is Art. 6(1)(f) GDPR, or Art. 6(1)(b) GDPR for enquiries about a contract.</p>
+      <h2>Contact</h2>
+      <p>If you send me an email or use the <a href={site.contactForm}>contact form</a> (German), I receive your name, email address, the content and the time of your message. The form runs on my own server and only forwards the message by email; Cloudflare Turnstile checks that a person fills it in. The mailbox is hosted by STRATO GmbH in Germany. I use this data only to reply and delete it once it is no longer needed and no legal retention duty applies. The legal basis is Art. 6(1)(f) GDPR, or Art. 6(1)(b) GDPR for enquiries about a contract.</p>
       <h2>Your rights</h2>
       <p>You have the right to access, rectification, erasure, restriction of processing and data portability (Art. 15 to 20 GDPR).</p>
       <p><strong>Objection:</strong> You can object at any time, on grounds relating to your particular situation, to processing based on Art. 6(1)(f) GDPR (Art. 21 GDPR). An email is enough.</p>
