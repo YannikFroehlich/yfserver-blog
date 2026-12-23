@@ -1,0 +1,94 @@
+---
+title: Labryothek – vom Azubi-Projekt zum Horror-Labyrinth in 3D
+description: Wie aus einem Labyrinthspiel für neue Azubis ein 3D-Spiel in einer Geisterbibliothek wurde – mit Godot, Claude Opus 5.6 und vielen Spieltests. Mit Screenshots von der ersten Version bis heute.
+date: 2026-12-23T02:00:00Z
+cover: ../../../assets/blog/labryothek/cover.webp
+tags: [Godot, C#, Windows, KI]
+---
+
+**Labryothek** war ursprünglich ein Projekt für neue Auszubildende in meiner Firma: ein Labyrinth in einer Bibliothek, in dem man das goldene Buch finden muss. Heute ist daraus ein Horrorspiel in der Ich-Perspektive geworden, mit Fackel, Türmen über mehrere Etagen und einem Geist, der einen jagt.
+
+Hier halte ich fest, wie es dazu kam und wie ich dabei mit Claude gearbeitet habe.
+
+## Der Anfang: ein Azubi-Projekt
+
+Angefangen hat es im September 2025 mit C# und WPF, also der Technik, mit der man sonst eher Fenster und Formulare für Windows baut. Zuerst gab es nur den Level Builder, in dem man Wände, Wege, Start und Ziel auf ein Raster malt. Zwei Tage später war das Labyrinth in 2D spielbar.
+
+![Version 1.0 in 2D: das Labyrinth von oben, der Hinweisweg zum goldenen Buch ist gelb markiert](../../../assets/blog/labryothek/wpf-2d.webp)
+
+Danach kamen Musik, Geräusche und Einstellungen dazu, und im Oktober eine 3D-Ansicht. Man bewegte sich darin Feld für Feld und drehte sich in 90-Grad-Schritten. Am 19. November 2025 war Version 1.0 fertig.
+
+![Version 1.0 in 3D: ein Gang aus Bücherregalen mit Kompass und Timer](../../../assets/blog/labryothek/wpf-3d.webp)
+
+## Neue Ideen, alte Technik
+
+Die Idee mit der Bibliothek hat mich nicht losgelassen. Im August 2026 habe ich den Code mit Claude aufgeräumt, und im Dezember ging es richtig weiter: freie Bewegung mit Maus und Tastatur, eine Laterne als einziges Licht, zufällige Labyrinthe, Schlüssel und Türen in drei Farben, Schränke zum Verstecken und ein Geist, der Schritte hört.
+
+![Die WPF-Version im Dezember 2026: dunkler, mit Minimap und neuen Bücherregalen](../../../assets/blog/labryothek/wpf-dezember.webp)
+
+Damit war WPF aber am Ende. Es kann zwar 3D anzeigen, ist aber keine Spiele-Engine. Echte Schatten, Nebel und Animationen hätte ich mir alle selbst zusammenbauen müssen. Also habe ich Claude gefragt, ob man das Spiel mit einer richtigen Engine noch einmal bauen kann.
+
+## Neustart mit Godot
+
+Am 22. Dezember stand der erste Prototyp in **Godot 4**. Godot kann C#, deshalb konnten die Spielregeln aus der alten Version mit umziehen: Labyrinthe erzeugen, Wege suchen, Schlüssel und Türen, Gehör und Blickfeld des Geistes. Neu ist alles, was man sieht.
+
+![Ein Altarraum mit Kerzen, Porträts und Fackel](../../../assets/blog/labryothek/altarraum.webp)
+
+Die Bibliothek besteht jetzt aus echter Geometrie, die der Code selbst aufbaut, bis hin zu einzelnen Büchern im Regal. Dazu kommen Kerzen, Spinnweben, Bodennebel und Fenster, durch die der Mond scheint.
+
+![Blick durch ein Fenster auf Mond, Berge und Tannen](../../../assets/blog/labryothek/fenster.webp)
+
+Die Fackel ist nicht nur Deko: Sie brennt nach zwei Minuten herunter, und dann muss man ein Feuerzeug finden. Im Dunkeln sieht der Geist einen dafür schlechter.
+
+### Spielfigur und Geist
+
+Man spielt den Hüter der Bibliothek, mit Kapuze und geflickter Porzellanmaske. Schaut man nach unten, sieht man seinen Körper und die Füße beim Laufen. Gejagt wird man vom Archivar, der hier schon viel zu lange liest. Er hat vier Arme und ein Geweih, und aus der Ferne kommt er auf allen vieren.
+
+![Links die Spielfigur mit Fackel, rechts der Geist](../../../assets/blog/labryothek/figuren.webp)
+
+Auf gerader Strecke ist er etwas schneller als man selbst. Abhängen kann man ihn nur um Ecken, oder man versteckt sich in einem Schrank oder unter einem Tisch. Kommt er näher, verschwinden die Farben, und vom Rand läuft Tinte ins Bild.
+
+![Der Geist jagt durch den Gang, am Bildrand läuft Tinte herein](../../../assets/blog/labryothek/geist-im-gang.webp)
+
+### Türme und Level Builder
+
+Neben normalen Labyrinthen gibt es Türme mit drei oder vier Etagen, Treppen und Galerien rund um einen offenen Lesesaal.
+
+![Blick von der Galerie im dritten Stock hinunter in den Lesesaal](../../../assets/blog/labryothek/turm.webp)
+
+Auch der Level Builder ist geblieben, mit dem alles angefangen hat. Er zeigt das Labyrinth jetzt als 3D-Modell, und man kann Möbel, Schränke, Treppen und Etagen selbst setzen.
+
+![Der Level Builder mit einem eigenen Raum, Möbeln und Schlüsseln](../../../assets/blog/labryothek/level-editor.webp)
+
+## Wie ich mit Claude gearbeitet habe
+
+Die komplette Godot-Version ist mit **Claude Opus 5.6** in Claude Code entstanden. An der WPF-Version hatten vorher ältere Modelle mitgearbeitet: Sonnet 5 beim Aufräumen im August und Opus 5.5 beim Ausbau im Dezember.
+
+Den Code hat dabei Claude geschrieben, auch die Figuren: Sie sind nicht in Blender modelliert, sondern werden von Skripten erzeugt. Von mir kamen die Ideen, die Entscheidungen und die Spieltests. Das lief meistens so ab:
+
+- **Sagen, was ich will.** Oft habe ich einfach eingesprochen, was mir beim Spielen aufgefallen ist, manchmal acht Punkte auf einmal.
+- **Tickets.** Claude hat daraus Tickets in [Lunora](/projects/lunora/) gemacht und sie der Reihe nach abgearbeitet. So ging auch bei langen Listen nichts verloren.
+- **Selbst testen lassen.** Das Spiel hat einen Prüfmodus, in dem es allein durch das Labyrinth zum Ziel läuft, Screenshots macht und die Bildrate misst. Claude hat sich diese Bilder angesehen und nachgebessert, bevor ich etwas zu sehen bekam. Dazu kommen 78 Unit-Tests für die Spielregeln.
+- **Freigeben.** Jede Änderung kam als Pull Request. Live ging sie erst, wenn ich zugestimmt habe.
+
+Vom ersten Godot-Prototyp bis zur aktuellen Version 1.0.10 hat das zwei Tage gedauert.
+
+## Wo es gehakt hat
+
+**Schritte wie Schüsse.** Die ersten Schrittgeräusche waren künstlich erzeugt und klangen, als würde jemand schießen. Jetzt sind es wieder die echten Aufnahmen aus der alten Version, nur tiefer und weicher.
+
+**Der Schlüssel war falsch herum.** Beim Aufschließen steckt die linke Hand den Schlüssel ins Schloss und dreht ihn um. Bis er richtig herum drin war, und zwar von beiden Seiten der Tür, brauchte es mehrere Anläufe.
+
+**Die Fackel hakte beim Laufen.** Auf einzelnen Screenshots sah alles gut aus, beim Spielen ruckelte die Fackel aber bei jedem Schritt. Jetzt schwingt sie weich mit, und ein eigener Test misst, ob sie springt.
+
+**Volle Räume.** Die großen Räume standen erst so voller Tische, dass sie gar nicht mehr groß wirkten. Jetzt steht meistens nur noch ein Möbelstück in der Mitte.
+
+## Was ich dabei gelernt habe
+
+- **Selbst spielen bleibt wichtig.** Die Tests merken, ob man ins Ziel kommt. Ob sich eine Fackel echt anfühlt oder ein Geist gruselig ist, merkt man nur beim Spielen.
+- **Regeln und Grafik trennen lohnt sich.** Weil die Spiellogik schon in der WPF-Version ein eigenes Projekt war, konnte sie in die neue Engine umziehen.
+- **Genaues Feedback bringt am meisten.** „Mach es schöner“ geht auch, aber „die Fackel hakt beim Laufen“ führt viel schneller zum Ziel.
+
+## Wie es weitergeht
+
+Labryothek gibt es inzwischen in sieben Sprachen, darunter Deutsch, Englisch und Spanisch. Öffentlich herunterladen kann man das Spiel noch nicht. Wenn sich das ändert, steht es hier im Blog.
