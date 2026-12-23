@@ -2,7 +2,7 @@ YFTownTycoon is a city builder set in the Middle Ages. You start with a town hal
 
 ## What you do in the game
 
-- **Build:** more than 100 buildings, from a hut to the world wonder, the Sky Tower. Houses grow through six levels when their people get what they need.
+- **Build:** 100 different things to build, from a road to the world wonder, the Sky Tower. Houses grow through six levels when their people get what they need.
 - **Economy:** 37 goods in production chains such as wheat, flour, bread. Carts bring them to the nearest storehouse, ships and neighbouring towns buy and sell.
 - **Town quarters:** many buildings of one kind side by side form a quarter with its own name and bonus.
 - **Politics:** people, clergy and crown make requests and grant privileges. Add taxes, laws, council elections and, if things go badly, revolts.
