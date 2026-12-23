@@ -60,6 +60,16 @@ The level builder that started it all is still there, too. It now shows the maze
 
 ![The level builder with a custom room, furniture and keys (German interface)](../../../assets/blog/labryothek/level-editor.webp)
 
+### Setup and tutorial
+
+Since version 1.0.12 the first start no longer drops you straight into the main menu. The game first asks for the language, then brightness, graphics and volumes. Brightness matters most here: if the picture is too bright nothing is scary any more, and if it is too dark you do not see the ghost coming.
+
+![The setup on the first start: adjusting the brightness, with candles showing the progress (German interface)](../../../assets/blog/labryothek/einrichtung.webp)
+
+After that you can go on to a short tutorial. It is a small maze of its own where you do everything once yourself: relight the torch, fetch a key, unlock a door and hide in a wardrobe while the ghost walks past. Instead of long texts there is never more than one sentence on the screen.
+
+![The tutorial: the ghost appears at the end of the corridor, and you are told to hide in the wardrobe (German interface)](../../../assets/blog/labryothek/tutorial.webp)
+
 ## How I worked with Claude
 
 The entire Godot version was made with **Claude Opus 5.6** in Claude Code. Older models had worked on the WPF version before: Sonnet 5 on the clean-up in August and Opus 5.5 on the new features in December.
@@ -68,10 +78,10 @@ Claude wrote the code, and that includes the characters: they were not modelled 
 
 - **Saying what I want.** Often I simply dictated what I had noticed while playing, sometimes eight points at once.
 - **Tickets.** Claude turned that into tickets in [Lunora](/en/projects/lunora/) and worked through them one by one, so nothing got lost even on long lists.
-- **Letting it test itself.** The game has a check mode in which it walks through the maze to the goal on its own, takes screenshots and measures the frame rate. Claude looked at those pictures and fixed things before I got to see them. There are also 78 unit tests for the rules of the game.
+- **Letting it test itself.** The game has a check mode in which it walks through the maze to the goal on its own, takes screenshots and measures the frame rate. Claude looked at those pictures and fixed things before I got to see them. There are also 79 unit tests for the rules of the game.
 - **Approving.** Every change came as a pull request and only went live once I agreed.
 
-Getting from the first Godot prototype to the current version 1.0.10 took two days.
+Getting from the first Godot prototype to the current version 1.0.12 took two days.
 
 ## Where it got stuck
 
@@ -84,6 +94,8 @@ Getting from the first Godot prototype to the current version 1.0.10 took two da
 **The ghost was no threat.** At first he was slower than you, so you could simply run away and the tension was gone. Just making him faster would have been unfair. Now he catches up with you on a straight stretch but loses your trail after two or three corners.
 
 **Every floor of a tower looked the same.** In the first version each floor had the same plan, only turned. Now there are different kinds of floors, and no two in a tower are built alike.
+
+**The key did not sound like a key.** Almost all sounds in the game are computed. That did not work for unlocking a door: at first you could hear next to nothing, then it was loud but still not a key. Claude can only measure sounds, not hear them, so it took me playing the game to notice. Now it is a real, freely usable [recording of a big key](https://bigsoundbank.com/lock-and-big-key-s0378.html) in a wooden door.
 
 ## What I learned
 
