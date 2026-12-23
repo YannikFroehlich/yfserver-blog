@@ -122,7 +122,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'labryothek', name: 'Labryothek', year: 2026, group: 'games', featured: true, icon: 'labryothek.svg', color: '#d9a441',
-    tech: ['Godot 4', 'C#', '.NET', 'GLSL', 'Windows'],
+    tech: ['Godot 4', 'C#', '.NET', 'GLSL', 'Windows'], repo: gh('Labryothek-Godot'), win: 'YannikFroehlich/Labryothek-Godot',
     summary: {
       de: 'Horror-Labyrinth in 3D für Windows: mit der Fackel durch eine verfluchte Bibliothek, das goldene Buch finden und dem Geist entkommen.',
       en: 'Horror maze in 3D for Windows: through a haunted library with a torch, find the golden book and escape the ghost.',
