@@ -2,7 +2,7 @@ YFTownTycoon ist ein Städtebauspiel im Mittelalter. Du beginnst mit einem Ratha
 
 ## Was man im Spiel macht
 
-- **Bauen:** über 100 Gebäude, von der Hütte bis zum Weltwunder Himmelsturm. Häuser wachsen in sechs Stufen, wenn ihre Bewohner bekommen, was sie brauchen.
+- **Bauen:** 100 verschiedene Bauten, von der Straße bis zum Weltwunder Himmelsturm. Häuser wachsen in sechs Stufen, wenn ihre Bewohner bekommen, was sie brauchen.
 - **Wirtschaft:** 37 Waren in Produktionsketten wie Weizen, Mehl, Brot. Lastkarren bringen sie zum nächsten Lager, Schiffe und Nachbarstädte kaufen und verkaufen.
 - **Stadtviertel:** Stehen viele Gebäude einer Art beisammen, entsteht ein Viertel mit eigenem Namen und Bonus.
 - **Politik:** Volk, Klerus und Krone stellen Anliegen und vergeben Privilegien. Dazu kommen Steuern, Gesetze, Ratswahlen und, wenn es schlecht läuft, Aufstände.
