@@ -102,6 +102,24 @@ export const projects: Project[] = [
       { de: 'Android-App: das Handy selbst fernsteuern lassen, Bluetooth-Controller, Verbindungsmenü', en: 'Android app: let the phone itself be remote-controlled, Bluetooth controller, connection menu' },
     ],
   },
+  {
+    slug: 'yftowntycoon', name: 'YFTownTycoon', year: 2026, group: 'games', featured: true, icon: 'yftowntycoon.png', color: '#b45309',
+    tech: ['Godot 4', 'GDScript', 'GLSL', 'Android'], store: 'de.yfserver.stadttycoon',
+    summary: {
+      de: 'Mittelalterliches Städtebauspiel in 3D für Handys und Tablets: vom kleinen Weiler zur prächtigen Kaiserstadt.',
+      en: 'Medieval city builder in 3D for phones and tablets: from a small hamlet to a splendid imperial city.',
+    },
+    screens: [
+      { de: 'Die Stadt am Tag: Kamera frei drehen, kippen und zoomen', en: 'The town by day: turn, tilt and zoom the camera freely' },
+      { de: 'Nachts leuchten die Fenster', en: 'At night the windows glow' },
+      { de: 'Winter: Schnee auf Dächern, Feldern und Wiesen', en: 'Winter: snow on roofs, fields and meadows' },
+      { de: 'Herbst: reife Felder und tiefe Sonne', en: 'Autumn: ripe fields and a low sun' },
+      { de: 'Bauen mit Karten, die das fertige Gebäude zeigen', en: 'Building with cards that show the finished building' },
+      { de: 'Stadtviertel mit eigenem Namen und Bonus', en: 'Town quarters with their own name and bonus' },
+      { de: 'Die drei Stände Volk, Klerus und Krone mit Anliegen und Privilegien', en: 'The three estates (people, clergy and crown) with requests and privileges' },
+      { de: 'Die Burg wächst Teil für Teil, hier der Bergfried', en: 'The castle grows part by part, here the keep' },
+    ],
+  },
 
   // ---- further projects ----
   {
@@ -135,10 +153,6 @@ export const projects: Project[] = [
   {
     slug: 'frontline-forge', name: 'YFFrontlineForge', year: 2026, group: 'games', tech: ['Godot 4', 'GDScript', 'Android'], repo: gh('frontline-forge'), store: 'io.github.yannikfroehlich.frontlineforge',
     summary: { de: 'Actionspiel für Android mit modularem Waffensystem.', en: 'Action game for Android with a modular weapon system.' },
-  },
-  {
-    slug: 'yftowntycoon', name: 'YFTownTycoon', year: 2026, group: 'games', tech: ['Godot 4', 'GDScript', 'Android'], store: 'de.yfserver.stadttycoon',
-    summary: { de: 'Mittelalterliches Städtebauspiel für Tablets: vom kleinen Weiler zur prächtigen Hauptstadt.', en: 'Medieval city builder for tablets: from a small hamlet to a splendid capital.' },
   },
   {
     slug: 'yfblockpuzz', name: 'YFBlockPuzz', year: 2026, group: 'games', tech: ['Godot 4', 'GDScript', 'Android'], store: 'de.yfserver.blockypuzz',
