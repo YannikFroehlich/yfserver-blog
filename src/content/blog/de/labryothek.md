@@ -60,6 +60,16 @@ Auch der Level Builder ist geblieben, mit dem alles angefangen hat. Er zeigt das
 
 ![Der Level Builder mit einem eigenen Raum, Möbeln und Schlüsseln](../../../assets/blog/labryothek/level-editor.webp)
 
+### Einrichtung und Tutorial
+
+Beim ersten Start landet man seit Version 1.0.12 nicht mehr direkt im Hauptmenü. Das Spiel fragt zuerst die Sprache ab, dann Helligkeit, Grafik und Lautstärken. Gerade die Helligkeit ist hier wichtig: Ist das Bild zu hell, ist nichts mehr gruselig, ist es zu dunkel, sieht man den Geist nicht kommen.
+
+![Die Einrichtung beim ersten Start: Helligkeit einstellen, die Kerzen unten zeigen den Fortschritt](../../../assets/blog/labryothek/einrichtung.webp)
+
+Danach geht es auf Wunsch in ein kurzes Tutorial. Es ist ein eigenes kleines Labyrinth, in dem man alles einmal selbst macht: die Fackel wieder anzünden, einen Schlüssel holen, eine Tür aufschließen und sich im Schrank verstecken, während der Geist vorbeiläuft. Statt langer Texte steht immer nur ein Satz da.
+
+![Das Tutorial: Am Ende des Gangs taucht der Geist auf, man soll sich im Schrank verstecken](../../../assets/blog/labryothek/tutorial.webp)
+
 ## Wie ich mit Claude gearbeitet habe
 
 Die komplette Godot-Version ist mit **Claude Opus 5.6** in Claude Code entstanden. An der WPF-Version hatten vorher ältere Modelle mitgearbeitet: Sonnet 5 beim Aufräumen im August und Opus 5.5 beim Ausbau im Dezember.
@@ -68,10 +78,10 @@ Den Code hat dabei Claude geschrieben, auch die Figuren: Sie sind nicht in Blend
 
 - **Sagen, was ich will.** Oft habe ich einfach eingesprochen, was mir beim Spielen aufgefallen ist, manchmal acht Punkte auf einmal.
 - **Tickets.** Claude hat daraus Tickets in [Lunora](/projects/lunora/) gemacht und sie der Reihe nach abgearbeitet. So ging auch bei langen Listen nichts verloren.
-- **Selbst testen lassen.** Das Spiel hat einen Prüfmodus, in dem es allein durch das Labyrinth zum Ziel läuft, Screenshots macht und die Bildrate misst. Claude hat sich diese Bilder angesehen und nachgebessert, bevor ich etwas zu sehen bekam. Dazu kommen 78 Unit-Tests für die Spielregeln.
+- **Selbst testen lassen.** Das Spiel hat einen Prüfmodus, in dem es allein durch das Labyrinth zum Ziel läuft, Screenshots macht und die Bildrate misst. Claude hat sich diese Bilder angesehen und nachgebessert, bevor ich etwas zu sehen bekam. Dazu kommen 79 Unit-Tests für die Spielregeln.
 - **Freigeben.** Jede Änderung kam als Pull Request. Live ging sie erst, wenn ich zugestimmt habe.
 
-Vom ersten Godot-Prototyp bis zur aktuellen Version 1.0.10 hat das zwei Tage gedauert.
+Vom ersten Godot-Prototyp bis zur aktuellen Version 1.0.12 hat das zwei Tage gedauert.
 
 ## Wo es gehakt hat
 
@@ -84,6 +94,8 @@ Vom ersten Godot-Prototyp bis zur aktuellen Version 1.0.10 hat das zwei Tage ged
 **Der Geist war keine Gefahr.** Anfangs war er langsamer als man selbst, man konnte also einfach wegrennen, und die Spannung war weg. Nur schneller machen wäre unfair gewesen. Jetzt holt er einen auf gerader Strecke ein, verliert aber nach zwei oder drei Ecken die Spur.
 
 **Die Türme sahen überall gleich aus.** In der ersten Fassung war jede Etage derselbe Grundriss, nur gedreht. Jetzt gibt es verschiedene Arten von Etagen, und in einem Turm sind nie zwei gleich aufgebaut.
+
+**Der Schlüssel klang nicht nach Schlüssel.** Fast alle Geräusche im Spiel sind berechnet. Beim Aufschließen hat das nicht funktioniert: Erst hörte man fast nichts, dann war es laut, aber eben kein Schlüssel. Claude kann Töne nur messen und nicht hören, deshalb fiel das erst mir beim Spielen auf. Jetzt steckt dort eine echte, frei nutzbare [Aufnahme eines großen Schlüssels](https://bigsoundbank.com/lock-and-big-key-s0378.html) in einer Holztür.
 
 ## Was ich dabei gelernt habe
 
