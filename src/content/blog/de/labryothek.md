@@ -75,13 +75,15 @@ Vom ersten Godot-Prototyp bis zur aktuellen Version 1.0.10 hat das zwei Tage ged
 
 ## Wo es gehakt hat
 
-**Schritte wie Schüsse.** Die ersten Schrittgeräusche waren künstlich erzeugt und klangen, als würde jemand schießen. Jetzt sind es wieder die echten Aufnahmen aus der alten Version, nur tiefer und weicher.
+**WPF war zu langsam.** Die alte 3D-Ansicht bestand aus Tausenden einzelnen Würfeln und lief entsprechend zäh. Zusammengefasste Wände und weniger gezeichnete Blöcke haben geholfen, aber jede neue Idee stieß wieder an dieselbe Grenze. Das war am Ende der Hauptgrund für den Neustart mit Godot.
 
-**Der Schlüssel war falsch herum.** Beim Aufschließen steckt die linke Hand den Schlüssel ins Schloss und dreht ihn um. Bis er richtig herum drin war, und zwar von beiden Seiten der Tür, brauchte es mehrere Anläufe.
+**Eine Bibliothek hat sehr viele Bücher.** Auch in Godot kostet es Leistung, wenn jedes Buch echte Geometrie ist. Deshalb zeichnet das Spiel nicht, was hinter Regalen verschwindet, und nur Bücher in der Nähe werfen Schatten. Auf meiner RTX 3080 läuft es jetzt mit rund 360 Bildern pro Sekunde, und für schwächere Rechner gibt es niedrigere Grafikstufen.
 
-**Die Fackel hakte beim Laufen.** Auf einzelnen Screenshots sah alles gut aus, beim Spielen ruckelte die Fackel aber bei jedem Schritt. Jetzt schwingt sie weich mit, und ein eigener Test misst, ob sie springt.
+**Figuren und Animationen wirkten starr.** Das hat die meisten Anläufe gebraucht. Der erste Geist bewegte sich ruckartig wie eine Animatronic, und die Spielfigur stand im Hauptmenü steif herum. Beide Figuren gibt es inzwischen in der dritten Fassung. Jetzt atmen sie, verlagern ihr Gewicht, und die Füße bleiben beim Laufen am Boden.
 
-**Volle Räume.** Die großen Räume standen erst so voller Tische, dass sie gar nicht mehr groß wirkten. Jetzt steht meistens nur noch ein Möbelstück in der Mitte.
+**Der Geist war keine Gefahr.** Anfangs war er langsamer als man selbst, man konnte also einfach wegrennen, und die Spannung war weg. Nur schneller machen wäre unfair gewesen. Jetzt holt er einen auf gerader Strecke ein, verliert aber nach zwei oder drei Ecken die Spur.
+
+**Die Türme sahen überall gleich aus.** In der ersten Fassung war jede Etage derselbe Grundriss, nur gedreht. Jetzt gibt es verschiedene Arten von Etagen, und in einem Turm sind nie zwei gleich aufgebaut.
 
 ## Was ich dabei gelernt habe
 

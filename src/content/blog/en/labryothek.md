@@ -75,13 +75,15 @@ Getting from the first Godot prototype to the current version 1.0.10 took two da
 
 ## Where it got stuck
 
-**Footsteps like gunshots.** The first footsteps were generated and sounded like someone shooting. Now they are the real recordings from the old version again, only deeper and softer.
+**WPF was too slow.** The old 3D view was made of thousands of separate cubes and ran accordingly. Merging the walls and drawing fewer blocks helped, but every new idea hit the same limit again. In the end that was the main reason for starting over with Godot.
 
-**The key was the wrong way round.** To unlock a door, the left hand puts the key into the lock and turns it. It took several attempts until the key went in the right way, and from both sides of the door.
+**A library has a lot of books.** Even in Godot it costs performance when every book is real geometry. So the game does not draw what is hidden behind the shelves, and only books nearby cast shadows. On my RTX 3080 it now runs at around 360 frames per second, and there are lower graphics levels for weaker computers.
 
-**The torch jerked while walking.** Single screenshots looked fine, but in the game the torch jumped with every step. Now it swings along smoothly, and a test of its own measures whether it jumps.
+**Characters and animations felt stiff.** This took the most attempts. The first ghost moved in jerks like an animatronic, and the player stood around rigidly in the main menu. Both characters are now in their third version. They breathe, shift their weight, and their feet stay on the ground as they walk.
 
-**Crowded halls.** The large rooms were so full of tables at first that they no longer felt large. Now there is usually just one piece of furniture in the middle.
+**The ghost was no threat.** At first he was slower than you, so you could simply run away and the tension was gone. Just making him faster would have been unfair. Now he catches up with you on a straight stretch but loses your trail after two or three corners.
+
+**Every floor of a tower looked the same.** In the first version each floor had the same plan, only turned. Now there are different kinds of floors, and no two in a tower are built alike.
 
 ## What I learned
 
