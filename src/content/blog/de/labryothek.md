@@ -12,7 +12,7 @@ Hier halte ich fest, wie es dazu kam und wie ich dabei mit Claude gearbeitet hab
 
 ## Der Anfang: ein Azubi-Projekt
 
-Angefangen hat es im September 2025 mit C# und WPF, also der Technik, mit der man sonst eher Fenster und Formulare für Windows baut. Zuerst gab es nur den Level Builder, in dem man Wände, Wege, Start und Ziel auf ein Raster malt. Zwei Tage später war das Labyrinth in 2D spielbar.
+Als Azubi habe ich das Spiel allein gebaut. Angefangen hat es im September 2025 mit C# und WPF, also der Technik, mit der man sonst eher Fenster und Formulare für Windows baut. Zuerst gab es nur den Level Builder, in dem man Wände, Wege, Start und Ziel auf ein Raster malt. Zwei Tage später war das Labyrinth in 2D spielbar.
 
 ![Version 1.0 in 2D: das Labyrinth von oben, der Hinweisweg zum goldenen Buch ist gelb markiert](../../../assets/blog/labryothek/wpf-2d.webp)
 

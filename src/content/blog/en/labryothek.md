@@ -12,7 +12,7 @@ This post is about how it got there and how I worked with Claude along the way.
 
 ## The beginning: a trainee project
 
-It began in September 2025 with C# and WPF, a technology usually used for windows and forms on Windows. At first there was only the level builder, where you paint walls, paths, start and goal onto a grid. Two days later the maze was playable in 2D.
+As a trainee I built the game on my own. It began in September 2025 with C# and WPF, a technology usually used for windows and forms on Windows. At first there was only the level builder, where you paint walls, paths, start and goal onto a grid. Two days later the maze was playable in 2D.
 
 ![Version 1.0 in 2D: the maze from above, with the hint path to the golden book marked in yellow](../../../assets/blog/labryothek/wpf-2d.webp)
 
