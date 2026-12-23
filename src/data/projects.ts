@@ -176,7 +176,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'yfstackyup', name: 'YFStackyUp', year: 2026, group: 'games', tech: ['Godot 4', 'GDScript', 'Android'], store: 'de.yfserver.stackyup',
-    summary: { de: 'Im richtigen Moment tippen und Block auf Block stapeln, acht Modi bis zum Duell zu zweit.', en: 'Tap at the right moment and stack block on block, eight modes up to a two-player duel.' },
+    summary: { de: 'Im richtigen Moment tippen und Block auf Block stapeln, jetzt in 3D: acht Modi bis zum Duell zu zweit, 90 Level und 18 Kulissen mit eigener Musik.', en: 'Tap at the right moment and stack block on block, now in 3D: eight modes up to a two-player duel, 90 levels and 18 sceneries with their own music.' },
   },
   {
     slug: 'yfcomponents', name: 'YFComponents', year: 2026, group: 'web', tech: ['CSS', 'JavaScript', 'Playwright'], repo: gh('YFComponents'),
