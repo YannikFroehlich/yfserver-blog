@@ -173,7 +173,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'yfblockpuzz', name: 'YFBlockPuzz', year: 2026, group: 'games', tech: ['Godot 4', 'GDScript', 'Android'], store: 'de.yfserver.blockypuzz',
-    summary: { de: 'Das 9×9-Blockpuzzle: Reihen, Spalten und 3×3-Felder füllen, fünf Modi und 90 Level.', en: 'The 9×9 block puzzle: fill rows, columns and 3×3 squares, five modes and 90 levels.' },
+    summary: { de: 'Das 9×9-Blockpuzzle mit sieben Modi: 120 Abenteuer-Level in sechs Welten, 90 Puzzle-Level und eigene Musik für jedes der acht Themen.', en: 'The 9×9 block puzzle with seven modes: 120 adventure levels in six worlds, 90 puzzle levels and its own music for each of the eight themes.' },
   },
   {
     slug: 'yfstackyup', name: 'YFStackyUp', year: 2026, group: 'games', tech: ['Godot 4', 'GDScript', 'Android'], store: 'de.yfserver.stackyup',
