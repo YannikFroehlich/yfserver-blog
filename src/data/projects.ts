@@ -87,8 +87,8 @@ export const projects: Project[] = [
     slug: 'yfremote', name: 'YFRemote.Server', year: 2026, group: 'windows', featured: true, icon: 'yfremote.png', color: '#6366f1',
     tech: ['C#', '.NET', 'Angular', 'Kotlin', 'WebSocket'], repo: gh('YFRemote.Server'), store: 'de.yfserver.yfremote', win: 'YannikFroehlich/YFRemote.Server',
     summary: {
-      de: 'Macht Handy oder Tablet zur Fernbedienung für den PC: Touchpad, Tastatur, Bildschirm, Controller, OBS und Android-Homescreen-Widgets.',
-      en: 'Turns a phone or tablet into a remote for the PC: touchpad, keyboard, screen, controller, OBS and Android home screen widgets.',
+      de: 'Macht Handy oder Tablet zur Fernbedienung für den PC: Touchpad, Tastatur, Bildschirm, zweiter Monitor, Controller, OBS und Android-Homescreen-Widgets.',
+      en: 'Turns a phone or tablet into a remote for the PC: touchpad, keyboard, screen, second monitor, controller, OBS and Android home screen widgets.',
     },
     screens: [
       { de: 'Android-App mit gefundenen PCs, Fernbedienung mit Medienleiste und Touchpad', en: 'Android app with the PCs it found, remote with media bar, and touchpad' },
@@ -100,6 +100,7 @@ export const projects: Project[] = [
       { de: 'Einstellungen: Maus und Scrollen, Tabs ein- und ausblenden, Layout-Profile mit JSON-Export', en: 'Settings: mouse and scrolling, show and hide tabs, layout profiles with JSON export' },
       { de: 'Drei Stile für dieselbe Oberfläche: Standard, Futuristisch, Minimalistisch', en: 'Three styles for the same interface: Standard, Futuristic, Minimal' },
       { de: 'Android-App: das Handy selbst fernsteuern lassen, Bluetooth-Controller, Verbindungsmenü', en: 'Android app: let the phone itself be remote-controlled, Bluetooth controller, connection menu' },
+      { de: 'Zweiter Monitor und Zeichentablett (Beta): Tablet als erweiterter Bildschirm oder Stift-Tablett für den PC', en: 'Second monitor and drawing tablet (beta): a tablet as an extended screen or pen tablet for the PC' },
     ],
   },
   {
