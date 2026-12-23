@@ -3,6 +3,7 @@ title: Labryothek – vom Azubi-Projekt zum Horror-Labyrinth in 3D
 description: Wie aus einem Labyrinthspiel für neue Azubis ein 3D-Spiel in einer Geisterbibliothek wurde – mit Godot, Claude Opus 5.6 und vielen Spieltests. Mit Screenshots von der ersten Version bis heute.
 date: 2026-12-23T02:00:00Z
 cover: ../../../assets/blog/labryothek/cover.webp
+project: labryothek
 tags: [Godot, C#, Windows, KI]
 ---
 

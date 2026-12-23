@@ -3,6 +3,7 @@ title: Labryothek – From Trainee Project to 3D Horror Maze
 description: How a maze game for new trainees turned into a 3D game set in a haunted library – with Godot, Claude Opus 5.6 and a lot of playtesting. With screenshots from the first version to today.
 date: 2026-12-23T02:00:00Z
 cover: ../../../assets/blog/labryothek/cover.webp
+project: labryothek
 tags: [Godot, C#, Windows, AI]
 ---
 
