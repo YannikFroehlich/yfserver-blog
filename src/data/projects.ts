@@ -121,6 +121,22 @@ export const projects: Project[] = [
       { de: 'Die Burg wächst Teil für Teil, hier der Bergfried', en: 'The castle grows part by part, here the keep' },
     ],
   },
+  {
+    slug: 'labryothek', name: 'Labryothek', year: 2026, group: 'games', featured: true, icon: 'labryothek.svg', color: '#d9a441',
+    tech: ['Godot 4', 'C#', '.NET', 'GLSL', 'Windows'], repo: gh('Labryothek-Godot'), win: 'YannikFroehlich/Labryothek-Godot',
+    summary: {
+      de: 'Horror-Labyrinth in 3D für Windows: mit der Fackel durch eine verfluchte Bibliothek, das goldene Buch finden und dem Geist entkommen.',
+      en: 'Horror maze in 3D for Windows: through a haunted library with a torch, find the golden book and escape the ghost.',
+    },
+    screens: [
+      { de: 'Der Geist jagt durch den Gang, am Bildrand läuft Tinte herein', en: 'The ghost hunts through the corridor while ink runs in from the edges' },
+      { de: 'Altarraum mit Kerzen, Porträts und dem Licht der Fackel', en: 'Altar room with candles, portraits and the light of the torch' },
+      { de: 'Turm: Blick von der Galerie hinunter in den Lesesaal', en: 'Tower: view from the gallery down into the reading hall' },
+      { de: 'Fenster mit Blick auf Mond, Berge und Tannen', en: 'Window with a view of the moon, mountains and firs' },
+      { de: 'Level-Editor: eigene Labyrinthe mit Möbeln, Türen und Etagen bauen', en: 'Level editor: build your own mazes with furniture, doors and floors' },
+      { de: 'Links die Spielfigur mit Fackel, rechts der Geist', en: 'The player with the torch on the left, the ghost on the right' },
+    ],
+  },
 
   // ---- further projects ----
   {
