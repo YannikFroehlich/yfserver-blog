@@ -104,6 +104,23 @@ Vom ersten Godot-Prototyp bis zur aktuellen Version 1.0.12 hat das zwei Tage ged
 - **Regeln und Grafik trennen lohnt sich.** Weil die Spiellogik schon in der WPF-Version ein eigenes Projekt war, konnte sie in die neue Engine umziehen.
 - **Genaues Feedback bringt am meisten.** „Mach es schöner“ geht auch, aber „die Fackel hakt beim Laufen“ führt viel schneller zum Ziel.
 
-## Wie es weitergeht
+## Update: Version 1.2
 
-Labryothek gibt es inzwischen in sieben Sprachen, darunter Deutsch, Englisch und Spanisch. Öffentlich herunterladen kann man das Spiel noch nicht. Wenn sich das ändert, steht es hier im Blog.
+*Stand 24. Dezember 2026. Der Text oben beschreibt Version 1.0.12, seitdem hat sich einiges geändert:*
+
+- **Neue Labyrinthe.** Die Karten bestehen nicht mehr aus gleich großen Feldern, sondern aus freien Grundrissen mit geschwungenen Gängen und runden oder eckigen Räumen. Auch die Türme sind so gebaut.
+- **Eingerichtete Räume.** Es gibt Kaminzimmer, Archiv, Wintergarten und mehr, mit Möbeln und Pflanzen aus Blender. Figuren und Möbel entstehen weiterhin über Skripte.
+- **Tilda.** Der zweite Geist ist blind, hört aber viel weiter.
+- **Mehr zu entdecken.** Tägliche Labyrinthe, Karten-Codes zum Nachspielen und ein Tagebuch mit zwölf Seiten.
+- **Intro und Musik.** Das Spiel startet mit einem kurzen Intro, und das Hauptmenü hat eigene Musik.
+- **Eine lebendigere Spielfigur.** Im Hauptmenü schaut sie sich um, verlagert ihr Gewicht und zupft am Schal.
+
+![Ein Kaminzimmer mit Ledersessel und verschlossener Tür](../../../assets/blog/labryothek/kaminzimmer.webp)
+
+![Mondlicht fällt durch ein Fenster in einen langen Büchergang](../../../assets/blog/labryothek/mondlicht.webp)
+
+Der Level Builder ist vorerst ausgeblendet: Er arbeitet noch mit Feldern und passt nicht zu den neuen Karten.
+
+## Herunterladen
+
+Labryothek gibt es kostenlos für Windows, in sieben Sprachen: im [App Store](https://apps.yfserver.de/#/win/labryothek) oder direkt bei [GitHub](https://github.com/YannikFroehlich/Labryothek-Godot/releases/latest).
