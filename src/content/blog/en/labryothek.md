@@ -104,6 +104,23 @@ Getting from the first Godot prototype to the current version 1.0.12 took two da
 - **Keeping rules and graphics apart pays off.** The game logic was already a separate project in the WPF version, so it could move to the new engine.
 - **Precise feedback helps the most.** "Make it prettier" works too, but "the torch jerks while walking" gets you there much faster.
 
-## What comes next
+## Update: version 1.2
 
-Labryothek is now available in seven languages, including English, German and Spanish. The game cannot be downloaded publicly yet. If that changes, you will read about it here.
+*As of 24 December 2026. The text above describes version 1.0.12; a lot has changed since:*
+
+- **New mazes.** The maps are no longer made of cells of the same size but of free ground plans, with winding corridors and round or square rooms. The towers are built that way, too.
+- **Furnished rooms.** There is a room with a fireplace, an archive, a winter garden and more, with furniture and plants from Blender. Characters and furniture are still made by scripts.
+- **Tilda.** The second ghost is blind but hears much farther.
+- **More to discover.** Daily mazes, map codes to play a maze again and a diary of twelve pages.
+- **Intro and music.** The game starts with a short intro, and the main menu has music of its own.
+- **A livelier player.** In the main menu the player looks around, shifts their weight and tugs at the scarf.
+
+![A room with a fireplace, a leather armchair and a locked door](../../../assets/blog/labryothek/kaminzimmer.webp)
+
+![Moonlight falling through a window into a long corridor of books](../../../assets/blog/labryothek/mondlicht.webp)
+
+The level builder is hidden for now: it still works in cells and does not fit the new maps.
+
+## Download
+
+Labryothek is free for Windows, in seven languages: in the [app store](https://apps.yfserver.de/#/win/labryothek) (in German) or directly from [GitHub](https://github.com/YannikFroehlich/Labryothek-Godot/releases/latest).
