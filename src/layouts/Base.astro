@@ -38,6 +38,7 @@ const s = t[lang];
   <link rel="preload" href="/yfserver/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href={asset('/yfserver/yfserver.css')}>
   <script is:inline src={asset('/yfserver/yfserver.js')}></script>
+  <script is:inline src={asset('/yfserver/yf-lightbox.js')} defer></script>
   {/* Google Analytics, only after consent; needs the privacy page, so nothing without an address */}
   {imprint && <script is:inline defer src={asset('/yfserver/yf-analytics.js')} data-id={site.analytics} data-privacy={url(lang, 'datenschutz')}></script>}
   <style is:global>
