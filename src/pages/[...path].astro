@@ -5,12 +5,14 @@ import StoreBadge from '../components/StoreBadge.astro';
 //   /blog/<slug>/ post                   /projects/<slug>/ featured project
 //   /apps/        store apps (live)       /changelog/  app changes (live, RSS: functions/changelog.xml.ts)
 //   /status/      service status (live, functions/api/status.ts)
+//   /2026/        year in review (src/data/year-2026.json, scripts/year.py)
 //   /impressum/, /datenschutz/ only with an address (src/imprint.ts)
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Home from '../components/Home.astro';
 import Legal from '../components/Legal.astro';
+import Year from '../components/Year.astro';
 import { imprint } from '../imprint';
 import { t, langs, other, url, site, formatDate, type Lang } from '../i18n';
 import { projects, type Project } from '../data/projects';
@@ -18,7 +20,7 @@ import { asset } from '../asset';
 import { existsSync } from 'node:fs';
 
 type Props =
-  | { kind: 'home' | 'blog'; lang: Lang; alt: string; posts: CollectionEntry<'blog'>[] }
+  | { kind: 'home' | 'blog' | 'year'; lang: Lang; alt: string; posts: CollectionEntry<'blog'>[] }
   | { kind: 'apps' | 'changelog' | 'status' | 'impressum' | 'datenschutz'; lang: Lang; alt: string }
   | { kind: 'post'; lang: Lang; alt: string; post: CollectionEntry<'blog'>; newer?: CollectionEntry<'blog'>; older?: CollectionEntry<'blog'> }
   | { kind: 'project'; lang: Lang; alt: string; project: Project; entry?: CollectionEntry<'projects'>; relatedPosts: CollectionEntry<'blog'>[] };
@@ -36,6 +38,7 @@ export async function getStaticPaths() {
     return [
       { params: { path: toPath(url(lang)) }, props: { kind: 'home', lang, posts, alt: url(o) } },
       { params: { path: toPath(url(lang, 'blog')) }, props: { kind: 'blog', lang, posts, alt: url(o, 'blog') } },
+      { params: { path: toPath(url(lang, '2026')) }, props: { kind: 'year', lang, posts, alt: url(o, '2026') } },
       { params: { path: toPath(url(lang, 'apps')) }, props: { kind: 'apps', lang, alt: url(o, 'apps') } },
       { params: { path: toPath(url(lang, 'changelog')) }, props: { kind: 'changelog', lang, alt: url(o, 'changelog') } },
       { params: { path: toPath(url(lang, 'status')) }, props: { kind: 'status', lang, alt: url(o, 'status') } },
@@ -259,6 +262,12 @@ const allTags = [...tagCounts.entries()]
   </Base>
 )}
 
+{props.kind === 'year' && (
+  <Base lang={lang} title={`${s.year.link(2026)} · ${site.name}`} description={s.year.intro(projects.length, posts.length)} alt={alt}>
+    <Year lang={lang} posts={posts.filter((p) => p.data.date.getFullYear() === 2026).length} />
+  </Base>
+)}
+
 {props.kind === 'status' && (
   <Base lang={lang} title={`Status · ${site.name}`} description={s.statusTagline} alt={alt}>
     <header class="yf-head">
@@ -274,6 +283,7 @@ const allTags = [...tagCounts.entries()]
         <div class="skel-row"></div>
       </div>
     </div>
+    <div data-incidents></div>
     <p class="status-note yf-faint yf-rise" style="--i:4">{s.st.note}</p>
   </Base>
 )}
@@ -784,6 +794,12 @@ const allTags = [...tagCounts.entries()]
   .status-row .yf-bars i { flex: 1; width: auto; transition: transform .25s var(--yf-ease), opacity .25s; }
   .status-row .yf-bars i:hover { transform: scaleY(1.18); opacity: 1; }
   .status-axis { display: flex; justify-content: space-between; margin-top: 8px; font-size: 12px; }
+  .incidents { display: grid; margin: 12px 0 0; padding: 0; list-style: none; border: 1px solid var(--yf-line); border-radius: 16px; overflow: hidden; }
+  .incidents li { display: flex; align-items: center; gap: 12px; padding: 12px 16px; font-size: 14.5px; }
+  .incidents li + li { border-top: 1px solid var(--yf-line); }
+  .incidents b { font-weight: 600; }
+  .incidents small { display: block; color: var(--yf-faint); font-size: 12.5px; }
+  .incident-when { margin-left: auto; text-align: right; white-space: nowrap; font-size: 13.5px; color: var(--yf-muted); }
   .status-note { margin-top: 28px; font-size: 13px; line-height: 1.6; }
 </style>
 
@@ -791,6 +807,7 @@ const allTags = [...tagCounts.entries()]
   // /status/: live state from functions/api/status.ts (portal's public-status.json), refreshed every minute.
   import { esc } from '../store';
   type App = { up: boolean; slow: boolean; ms: number | null; down_since: string | null; days: string[]; uptime: number | null; avg_ms?: number | null };
+  type Incident = { app: string; start: string; end: string | null };
   const root = document.querySelector<HTMLElement>('[data-status]');
   if (root) {
     const t = JSON.parse(root.dataset.t!);
@@ -818,12 +835,31 @@ const allTags = [...tagCounts.entries()]
     const groupCount = (list: [string, App][]) =>
       t.groupCount.replace('{up}', String(list.filter(([, a]) => a.up).length)).replace('{total}', String(list.length));
     const dayLabel = (i: number, n: number) => new Date(Date.now() - (n - 1 - i) * 864e5).toLocaleDateString(loc, { day: 'numeric', month: 'short' });
+    // Outages (YFSRV-43): "server" stands for the whole home server without internet or switched off.
+    const span = (from: string, to: string) => {
+      const min = Math.max(1, Math.round((Date.parse(to) - Date.parse(from)) / 60000));
+      return min < 60 ? `${min} ${t.units.m}` : `${Math.floor(min / 60)} ${t.units.h}${min % 60 ? ` ${min % 60} ${t.units.m}` : ''}`;
+    };
+    const incidentBox = document.querySelector<HTMLElement>('[data-incidents]')!;
+    const showIncidents = (list: Incident[], since: string | null | undefined, checked: string) => {
+      if (!since) { incidentBox.innerHTML = ''; return; }
+      const date = new Date(since).toLocaleDateString(loc, { day: 'numeric', month: 'short', year: 'numeric' });
+      incidentBox.innerHTML = `<section class="status-group">
+        <h2 class="status-group-head"><span>${esc(t.incidents)}</span><span class="yf-faint">${esc(t.incidentsSince.replace('{date}', date))}</span></h2>
+        ${list.length ? `<ul class="incidents">${list.map((i) => {
+          const server = i.app === 'server';
+          return `<li><span class="yf-dot${i.end ? ' is-warn' : ' is-bad'}"></span><span><b>${esc(server ? t.server : info(i.app)[0])}</b>${server ? `<small>${esc(t.serverSub)}</small>` : ''}</span>
+            <span class="incident-when"><time datetime="${esc(i.start)}">${esc(when(i.start))}</time><small>${esc(span(i.start, i.end ?? checked))}${i.end ? '' : ` · ${esc(t.ongoing)}`}</small></span></li>`;
+        }).join('')}</ul>` : `<p class="yf-muted">${esc(t.incidentsNone)}</p>`}
+      </section>`;
+    };
     let lastKeys = '';
     const barClass = (s: string) => s === 'ok' ? '' : `is-${{ down: 'bad', warn: 'warn' }[s] ?? 'none'}`;
     const load = async () => {
-      let d: { unknown?: boolean; checked?: string; apps?: Record<string, App> };
+      let d: { unknown?: boolean; checked?: string; apps?: Record<string, App>; incidents?: Incident[]; incidents_since?: string | null };
       try { d = await (await fetch('/api/status')).json(); } catch { d = { unknown: true }; }
       const apps = Object.entries(d.apps ?? {});
+      if (d.checked) showIncidents(d.incidents ?? [], d.incidents_since, d.checked);
       const down = apps.filter(([, a]) => !a.up).length;
       const sum = d.unknown ? t.unknown : down ? t.some.replace('{d}', String(down)).replace('{t}', String(apps.length)) : t.ok;
       const bannerHtml = `<p class="status-sum"><span class="yf-dot${d.unknown ? ' is-unknown' : down ? ' is-bad' : ''}"></span><span>${esc(sum)}</span></p>

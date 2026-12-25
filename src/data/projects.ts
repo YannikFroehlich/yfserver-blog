@@ -87,8 +87,8 @@ export const projects: Project[] = [
     slug: 'yfremote', name: 'YFRemote.Server', year: 2026, group: 'windows', featured: true, icon: 'yfremote.png', color: '#6366f1',
     tech: ['C#', '.NET', 'Angular', 'Kotlin', 'WebSocket'], repo: gh('YFRemote.Server'), store: 'de.yfserver.yfremote', win: 'YannikFroehlich/YFRemote.Server',
     summary: {
-      de: 'Macht Handy oder Tablet zur Fernbedienung für den PC: Touchpad, Tastatur, Bildschirm, Controller, OBS und Android-Homescreen-Widgets.',
-      en: 'Turns a phone or tablet into a remote for the PC: touchpad, keyboard, screen, controller, OBS and Android home screen widgets.',
+      de: 'Macht Handy oder Tablet zur Fernbedienung für den PC: Touchpad, Tastatur, Bildschirm, zweiter Monitor, Controller, OBS und Android-Homescreen-Widgets.',
+      en: 'Turns a phone or tablet into a remote for the PC: touchpad, keyboard, screen, second monitor, controller, OBS and Android home screen widgets.',
     },
     screens: [
       { de: 'Android-App mit gefundenen PCs, Fernbedienung mit Medienleiste und Touchpad', en: 'Android app with the PCs it found, remote with media bar, and touchpad' },
@@ -100,6 +100,7 @@ export const projects: Project[] = [
       { de: 'Einstellungen: Maus und Scrollen, Tabs ein- und ausblenden, Layout-Profile mit JSON-Export', en: 'Settings: mouse and scrolling, show and hide tabs, layout profiles with JSON export' },
       { de: 'Drei Stile für dieselbe Oberfläche: Standard, Futuristisch, Minimalistisch', en: 'Three styles for the same interface: Standard, Futuristic, Minimal' },
       { de: 'Android-App: das Handy selbst fernsteuern lassen, Bluetooth-Controller, Verbindungsmenü', en: 'Android app: let the phone itself be remote-controlled, Bluetooth controller, connection menu' },
+      { de: 'Zweiter Monitor und Zeichentablett (Beta): Tablet als erweiterter Bildschirm oder Stift-Tablett für den PC', en: 'Second monitor and drawing tablet (beta): a tablet as an extended screen or pen tablet for the PC' },
     ],
   },
   {
@@ -136,12 +137,46 @@ export const projects: Project[] = [
       { de: 'Links die Spielfigur mit Fackel, rechts der Geist', en: 'The player with the torch on the left, the ghost on the right' },
     ],
   },
+  {
+    slug: 'yfpaint', name: 'YFPaint', year: 2026, group: 'android', featured: true, icon: 'yfpaint.png', color: '#eab308',
+    tech: ['Kotlin', 'Android', 'AGSL'], repo: gh('YFPaint'), store: 'de.yfserver.paint',
+    summary: {
+      de: 'Zeichen-App für Android-Handys und -Tablets (inkl. S Pen): druckempfindliche Pinsel, Ebenen, GPU-Effekte, Zeitraffer und 120 fps ohne UI-Framework.',
+      en: 'Drawing app for Android phones and tablets (including S Pen): pressure-sensitive brushes, layers, GPU effects, time-lapse and 120 fps without a UI framework.',
+    },
+    screens: [
+      { de: 'Leinwand mit schwebenden Werkzeugleisten', en: 'Canvas with floating toolbars' },
+      { de: 'Pinselauswahl mit Probestrich für jede Vorlage', en: 'Brush picker with a sample stroke for every preset' },
+      { de: 'Das Ebenen-Panel', en: 'The layers panel' },
+      { de: 'Anpassungen und Filter als Kacheln, jede zeigt ihre Wirkung', en: 'Adjustments and filters as tiles, each showing what it does' },
+    ],
+  },
+  {
+    slug: 'yfnotes', name: 'YFNotes', year: 2026, group: 'android', featured: true, icon: 'yfnotes.png', color: '#0ea5e9',
+    tech: ['Kotlin', 'Android', 'ML Kit'], repo: gh('YFNotes'), store: 'de.yfserver.notes',
+    summary: { de: 'Handschrift-Notizen für Tablets mit S Pen: Vektor-Striche, endlose Leinwand, PDF-Import, Handschrift-Suche und Heimnetz-Sync.', en: 'Handwriting notes for tablets with S Pen: vector strokes, endless canvas, PDF import, on-device handwriting search and LAN sync.' },
+    screens: [
+      { de: 'Lasso: Geschriebenes umkreisen, dann verschieben, drehen oder umfärben', en: 'Lasso: circle what you wrote, then move, rotate or recolor it' },
+      { de: 'PDF importieren und direkt darauf schreiben', en: 'Import a PDF and write straight on it' },
+      { de: 'Endlose Leinwand auf kariertem Papier im dunklen Design', en: 'Endless canvas on squared paper in the dark theme' },
+    ],
+  },
+  {
+    slug: 'yftimetracker', name: 'YFTimeTracker', year: 2026, group: 'windows', featured: true, icon: 'yftimetracker.png', color: '#f97316',
+    tech: ['C#', 'WinUI', 'PostgreSQL'], repo: gh('YFTimeTracker'), win: 'YannikFroehlich/YFTimeTracker',
+    summary: { de: 'Erfasst Spielzeit automatisch und erkennt alle gängigen Spiele-Launcher, komplett lokal.', en: 'Tracks play time automatically and detects all common game launchers, fully local.' },
+    screens: [
+      { de: 'Dashboard: laufendes Spiel, Spielzeit heute, diese Woche und insgesamt', en: 'Dashboard: running game, play time today, this week and overall' },
+      { de: 'Statistiken: Spielzeit-Trend und Top-Spiele', en: 'Statistics: play time trend and top games' },
+      { de: 'Zeitraumvergleich, Spielmuster und Kalender-Heatmap', en: 'Period comparison, play patterns and calendar heatmap' },
+      { de: 'Jahresrückblick mit Monatsverlauf und Highlights', en: 'Year in review with monthly trend and highlights' },
+      { de: 'Bibliothek mit Spielen aus allen Launchern, Tags und Favoriten', en: 'Library with games from every launcher, tags and favorites' },
+      { de: 'Spieldetails mit Verlauf der letzten 30 Tage', en: 'Game details with the last 30 days' },
+      { de: 'Sessions durchsuchen, ergänzen und als CSV exportieren', en: 'Search, add and export sessions as CSV' },
+    ],
+  },
 
   // ---- further projects ----
-  {
-    slug: 'yftimetracker', name: 'YFTimeTracker', year: 2026, group: 'windows', tech: ['C#', 'WinUI', 'PostgreSQL'], repo: gh('YFTimeTracker'), win: 'YannikFroehlich/YFTimeTracker',
-    summary: { de: 'Erfasst Spielzeit automatisch und erkennt alle gängigen Spiele-Launcher, komplett lokal.', en: 'Tracks play time automatically and detects all common game launchers, fully local.' },
-  },
   {
     slug: 'yfappcenter', name: 'YFAppCenter', year: 2026, group: 'windows', tech: ['C#', 'WPF'], repo: gh('YFAppCenter'), win: 'YannikFroehlich/YFAppCenter',
     summary: { de: 'Launcher, der Spiele aller Launcher und eigene Programme an einem Ort sammelt.', en: 'Launcher that collects games from every launcher and your own programs in one place.' },
@@ -149,17 +184,6 @@ export const projects: Project[] = [
   {
     slug: 'screenstream', name: 'ScreenStream', year: 2026, group: 'windows', tech: ['C#', 'C', 'FFmpeg', 'NVENC', 'OBS-Plugin'],
     summary: { de: 'Überträgt den Bildschirm mit sehr geringer Verzögerung über LAN direkt als Quelle in OBS.', en: 'Streams the screen over LAN with very low latency straight into OBS as a source.' },
-  },
-  {
-    slug: 'yfpaint', name: 'YFPaint', year: 2026, group: 'android', tech: ['Kotlin', 'Android', 'AGSL'], repo: gh('YFPaint'), store: 'de.yfserver.paint',
-    summary: {
-      de: 'Zeichen-App für Android-Handys und -Tablets (inkl. S Pen): druckempfindliche Pinsel, Ebenen, GPU-Effekte, Zeitraffer und 120 fps ohne UI-Framework.',
-      en: 'Drawing app for Android phones and tablets (including S Pen): pressure-sensitive brushes, layers, GPU effects, time-lapse and 120 fps without a UI framework.',
-    },
-  },
-  {
-    slug: 'yfnotes', name: 'YFNotes', year: 2026, group: 'android', tech: ['Kotlin', 'Android', 'ML Kit'], repo: gh('YFNotes'), store: 'de.yfserver.notes',
-    summary: { de: 'Handschrift-Notizen für Tablets mit S Pen: Vektor-Striche, endlose Leinwand, PDF-Import, Handschrift-Suche und Heimnetz-Sync.', en: 'Handwriting notes for tablets with S Pen: vector strokes, endless canvas, PDF import, on-device handwriting search and LAN sync.' },
   },
   {
     slug: 'songquiz', name: 'SongQuiz', year: 2026, group: 'android', tech: ['Kotlin', 'Android', 'REST-APIs'], store: 'com.yfroe.songquiz',
