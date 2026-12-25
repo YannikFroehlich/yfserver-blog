@@ -8,12 +8,10 @@ export interface StoreVersion { name: string; code: number; added: number; size:
 export interface StoreApp { pkg: string; name: string; summary: string; icon: string; shots: string[]; versions: StoreVersion[] }
 export interface Change { app: StoreApp; version: StoreVersion }
 
-// Store metadata is German only; English pages show it as it is.
-const pick = (o: any) => o && (o.de ?? o['de-DE'] ?? o['en-US'] ?? Object.values(o)[0]);
-
-/** lang: which release notes (German changelogs.json, English changelogs-en.json; both rewritten for users
- *  by the store's scripts/notes.py, raw text where that has not run). */
+/** lang: which app texts and release notes (German changelogs.json, English changelogs-en.json; both rewritten
+ *  for users by the store's worker/notes.js, raw text where that has not run). */
 export async function loadStore(lang: 'de' | 'en' = 'de'): Promise<StoreApp[]> {
+  const pick = (o: any) => o && ((lang === 'en' ? o['en-US'] : o.de ?? o['de-DE']) ?? o['en-US'] ?? Object.values(o)[0]);
   const [index, notes] = await Promise.all([
     fetch(`${REPO}/index-v2.json`).then((r) => { if (!r.ok) throw new Error(`index ${r.status}`); return r.json(); }),
     fetch(`${REPO}/${lang === 'en' ? 'changelogs-en.json' : 'changelogs.json'}`).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),  // optional
