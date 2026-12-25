@@ -1,0 +1,110 @@
+---
+// Year in review, /2026/ and /en/2026/. All numbers come from scripts/year.py (src/data/year-2026.json).
+import { t, url, type Lang } from '../i18n';
+import { asset } from '../asset';
+import { projects } from '../data/projects';
+import data from '../data/year-2026.json';
+
+interface Props { lang: Lang; posts: number }
+const { lang, posts } = Astro.props;
+const s = t[lang], y = s.year;
+const num = (n: number) => n.toLocaleString(s.locale);
+const day = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString(s.locale, { day: 'numeric', month: 'long' });
+const month = (m: number, style: 'long' | 'short' | 'narrow') => new Date(Date.UTC(data.year, m, 15)).toLocaleDateString(s.locale, { month: style, timeZone: 'UTC' });
+const max = Math.max(...data.byMonth);
+const bySlug = new Map(projects.map((p) => [p.slug, p]));
+const started = data.byMonth
+  .map((_, m) => ({ m, list: Object.entries(data.started).filter(([, sm]) => sm === m + 1).flatMap(([slug]) => bySlug.get(slug) ?? []) }))
+  .filter(({ list }) => list.length);
+const tiles = [
+  [y.commits, num(data.commits), y.commitsSub(data.activeDays)],
+  [y.releases, num(data.releases), y.releasesSub],
+  [y.deploys, num(data.deploys), y.deploysSub],
+  [y.pullRequests, num(data.pullRequests), y.pullRequestsSub],
+  [y.downloads, num(data.downloads), y.downloadsSub],
+  [y.uptime, `${num(data.uptime)} %`, y.uptimeSub],
+];
+---
+<header class="yf-head">
+  <h1 class="yf-rise" style="--i:1">{y.title(data.year)}</h1>
+  <p class="yf-sub yf-rise" style="--i:2">{y.intro(Object.keys(data.started).length, posts)}</p>
+</header>
+
+<dl class="year-tiles yf-rise" style="--i:3">
+  {tiles.map(([label, value, sub]) => <div><dt>{label}</dt><dd><b>{value}</b><small>{sub}</small></dd></div>)}
+</dl>
+
+<section class="yf-rise" style="--i:4">
+  <h2>{y.months}</h2>
+  <p class="yf-muted">{y.busiest(day(data.busiest.date), num(data.busiest.commits))}</p>
+  <ol class="year-bars">
+    {data.byMonth.map((n, m) => (
+      <li tabindex="0" class:list={{ 'is-top': n === max }}>
+        <div class="year-col"><span>{num(n)}</span><i style={`height:${(n / max * 180).toFixed()}px`}></i></div>
+        <span class="yf-hide-sm" aria-hidden="true">{month(m, 'short')}</span><span class="year-narrow" aria-hidden="true">{month(m, 'narrow')}</span>
+        <span class="year-sr">{month(m, 'long')}</span>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<section class="yf-rise" style="--i:5">
+  <h2>{y.started}</h2>
+  <ol class="year-new">
+    {started.map(({ m, list }) => (
+      <li>
+        <h3>{month(m, 'long')}</h3>
+        <ul>
+          {list.map((p) => {
+            const inner = <>{p.icon && <img src={asset(`/icons/${p.icon}`)} alt="" width="20" height="20" loading="lazy">}{p.name}</>;
+            return <li>{p.featured ? <a href={url(lang, `projects/${p.slug}`)}>{inner}</a> : <span>{inner}</span>}</li>;
+          })}
+        </ul>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<section class="yf-rise" style="--i:6">
+  <h2>{y.top}</h2>
+  <ol class="year-top">
+    {data.top.map(({ slug, commits }) => <li><span>{bySlug.get(slug)?.name ?? slug}</span><span class="yf-muted">{num(commits)} Commits</span></li>)}
+  </ol>
+</section>
+<p class="year-note yf-faint">{y.note(day(data.asOf))}</p>
+
+<style>
+  section { margin-top: 56px; }
+  h2 { margin: 0 0 6px; font-size: 22px; letter-spacing: -.02em; }
+  .year-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 36px 0 0; }
+  .year-tiles div { padding: 16px 18px; border: 1px solid var(--yf-line); border-radius: 18px; background: color-mix(in srgb, var(--yf-surface) 70%, transparent); }
+  .year-tiles dt { color: var(--yf-faint); font-size: 12.5px; }
+  .year-tiles dd { margin: 4px 0 0; }
+  .year-tiles b { display: block; font-size: 28px; font-weight: 600; letter-spacing: -.03em; }
+  .year-tiles small { color: var(--yf-muted); font-size: 12.5px; }
+  /* One bar per month. The number shows on hover or focus, the highest month always; screen readers read them all. */
+  .year-bars { display: flex; margin: 10px 0 0; padding: 0; list-style: none; }
+  .year-bars li { position: relative; flex: 1; min-width: 0; color: var(--yf-faint); font-size: 12px; text-align: center; border-radius: 6px; }
+  .year-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 206px; margin-bottom: 8px; border-bottom: 1px solid var(--yf-line-2); }
+  .year-col span { margin-bottom: 5px; color: var(--yf-text); font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .2s; }
+  .year-col i { width: min(24px, 70%); min-height: 2px; border-radius: 4px 4px 0 0; background: var(--yf-ok); transition: opacity .2s; }
+  .is-top .year-col span, li:hover > .year-col span, li:focus-visible > .year-col span { opacity: 1; }
+  .year-bars:hover li:not(:hover) i { opacity: .45; }
+  .year-narrow { display: none; }
+  .year-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .year-new { margin: 14px 0 0; padding: 0; list-style: none; }
+  .year-new > li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-top: 1px solid var(--yf-line); }
+  .year-new h3 { margin: 4px 0 0; color: var(--yf-muted); font-size: 14px; font-weight: 500; }
+  .year-new ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .year-new ul a, .year-new ul span { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border: 1px solid var(--yf-line); border-radius: 999px; font-size: 14px; }
+  .year-new ul a:hover { border-color: var(--yf-line-2); background: var(--yf-soft); }
+  .year-new img { border-radius: 5px; }
+  .year-top { margin: 14px 0 0; padding: 0; list-style: none; }
+  .year-top li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--yf-line); }
+  .year-note { margin-top: 48px; font-size: 13px; }
+  @media (max-width: 680px) {
+    .year-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .year-narrow { display: inline; }
+    .year-new > li { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  }
+</style>

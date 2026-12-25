@@ -1,0 +1,3 @@
+# Public list for the search on my.yfserver.de (src/pages/search.json.ts)
+/search.json
+  Access-Control-Allow-Origin: *
