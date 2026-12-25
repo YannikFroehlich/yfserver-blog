@@ -5,12 +5,14 @@ import StoreBadge from '../components/StoreBadge.astro';
 //   /blog/<slug>/ post                   /projects/<slug>/ featured project
 //   /apps/        store apps (live)       /changelog/  app changes (live, RSS: functions/changelog.xml.ts)
 //   /status/      service status (live, functions/api/status.ts)
+//   /2026/        year in review (src/data/year-2026.json, scripts/year.py)
 //   /impressum/, /datenschutz/ only with an address (src/imprint.ts)
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Home from '../components/Home.astro';
 import Legal from '../components/Legal.astro';
+import Year from '../components/Year.astro';
 import { imprint } from '../imprint';
 import { t, langs, other, url, site, formatDate, type Lang } from '../i18n';
 import { projects, type Project } from '../data/projects';
@@ -18,7 +20,7 @@ import { asset } from '../asset';
 import { existsSync } from 'node:fs';
 
 type Props =
-  | { kind: 'home' | 'blog'; lang: Lang; alt: string; posts: CollectionEntry<'blog'>[] }
+  | { kind: 'home' | 'blog' | 'year'; lang: Lang; alt: string; posts: CollectionEntry<'blog'>[] }
   | { kind: 'apps' | 'changelog' | 'status' | 'impressum' | 'datenschutz'; lang: Lang; alt: string }
   | { kind: 'post'; lang: Lang; alt: string; post: CollectionEntry<'blog'>; newer?: CollectionEntry<'blog'>; older?: CollectionEntry<'blog'> }
   | { kind: 'project'; lang: Lang; alt: string; project: Project; entry?: CollectionEntry<'projects'>; relatedPosts: CollectionEntry<'blog'>[] };
@@ -36,6 +38,7 @@ export async function getStaticPaths() {
     return [
       { params: { path: toPath(url(lang)) }, props: { kind: 'home', lang, posts, alt: url(o) } },
       { params: { path: toPath(url(lang, 'blog')) }, props: { kind: 'blog', lang, posts, alt: url(o, 'blog') } },
+      { params: { path: toPath(url(lang, '2026')) }, props: { kind: 'year', lang, posts, alt: url(o, '2026') } },
       { params: { path: toPath(url(lang, 'apps')) }, props: { kind: 'apps', lang, alt: url(o, 'apps') } },
       { params: { path: toPath(url(lang, 'changelog')) }, props: { kind: 'changelog', lang, alt: url(o, 'changelog') } },
       { params: { path: toPath(url(lang, 'status')) }, props: { kind: 'status', lang, alt: url(o, 'status') } },
@@ -256,6 +259,12 @@ const allTags = [...tagCounts.entries()]
       </div>
       <p class="store-more yf-rise" style="--i:5"><a class="yf-link" href={url(lang, 'changelog')}>{s.allChanges}</a></p>
     </>}
+  </Base>
+)}
+
+{props.kind === 'year' && (
+  <Base lang={lang} title={`${s.year.link(2026)} · ${site.name}`} description={s.year.intro(projects.length, posts.length)} alt={alt}>
+    <Year lang={lang} posts={posts.filter((p) => p.data.date.getFullYear() === 2026).length} />
   </Base>
 )}
 
