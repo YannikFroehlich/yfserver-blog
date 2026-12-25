@@ -12,6 +12,7 @@ export const GET: APIRoute = async ({ site }) => {
     url(lang, 'apps'),
     url(lang, 'changelog'),
     url(lang, 'status'),
+    url(lang, '2026'),
     ...posts.filter((p) => p.id.startsWith(lang + '/')).map((p) => url(lang, `blog/${p.id.split('/')[1]}`)),
     ...projects.filter((p) => p.featured).map((p) => url(lang, `projects/${p.slug}`)),
   ]);

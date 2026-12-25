@@ -1,0 +1,66 @@
+{
+  "year": 2026,
+  "asOf": "2026-12-25",
+  "commits": 5125,
+  "byMonth": [
+    25,
+    27,
+    13,
+    80,
+    287,
+    246,
+    137,
+    199,
+    635,
+    732,
+    1255,
+    1489
+  ],
+  "activeDays": 266,
+  "busiest": {
+    "date": "2026-12-23",
+    "commits": 159
+  },
+  "pullRequests": 1858,
+  "releases": 332,
+  "deploys": 821,
+  "downloads": 232,
+  "uptime": 99.58,
+  "started": {
+    "homeserver": 11,
+    "roundrush": 9,
+    "lunora": 6,
+    "nexora": 7,
+    "mytools": 4,
+    "yfremote": 8,
+    "yftowntycoon": 10,
+    "labryothek": 8,
+    "yftimetracker": 8,
+    "yfappcenter": 10,
+    "screenstream": 11,
+    "yfpaint": 11,
+    "yfnotes": 12,
+    "songquiz": 10,
+    "frontline-forge": 11,
+    "yfblockpuzz": 10,
+    "yfstackyup": 10,
+    "yfcomponents": 12,
+    "yftimetracker-web": 9,
+    "media-hub": 8,
+    "yfstart": 11
+  },
+  "top": [
+    {
+      "slug": "lunora",
+      "commits": 932
+    },
+    {
+      "slug": "yfremote",
+      "commits": 726
+    },
+    {
+      "slug": "mytools",
+      "commits": 637
+    }
+  ]
+}
