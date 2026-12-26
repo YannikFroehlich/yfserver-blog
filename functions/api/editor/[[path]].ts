@@ -1,7 +1,7 @@
 // /api/editor/*: sign-in and storage for the post editor (/edit/).
 //   GET login, GET callback, GET logout   sign-in with Keycloak (code flow with PKCE)
 //   GET posts                             all posts as Markdown, straight from GitHub
-//   PUT posts                             saves one post as a commit; on `main` that is the deploy
+//   PUT posts                             saves one post and its new images as one commit; on `main` that is the deploy
 // Needs the Pages secrets OIDC_CLIENT_SECRET and GITHUB_TOKEN; without them every route answers 503.
 type Env = {
   OIDC_CLIENT_SECRET?: string;
@@ -96,26 +96,24 @@ async function callback(request: Request, issuer: string, redirectUri: string, s
   return redirect('/edit/', clear, cookie(SESSION, `${data}.${sig}`, HOURS * 3600, 'Strict'));
 }
 
-function github(env: Env, path: string, init: RequestInit = {}) {
-  return fetch(`${env.GITHUB_API ?? 'https://api.github.com'}${path}`, {
-    ...init,
+/** GitHub answers most errors with status 200 and `errors`; they are logged here, the caller only looks for its data. */
+async function graphql(env: Env, query: string, variables: object): Promise<{ data?: any }> {
+  const r = await fetch(`${env.GITHUB_API ?? 'https://api.github.com'}/graphql`, {
+    method: 'POST', body: JSON.stringify({ query, variables }),
     headers: { Authorization: `Bearer ${env.GITHUB_TOKEN}`, Accept: 'application/vnd.github+json', 'User-Agent': AGENT },
   });
+  const d = await r.json().catch(() => null) as any;
+  if (!r.ok || d?.errors) console.error('GitHub failed', r.status, JSON.stringify(d?.errors ?? null));
+  return r.ok && d ? d : {};
 }
 
 async function listPosts(env: Env) {
   const [owner, name] = REPO.split('/');
   const query = `query($owner: String!, $name: String!, $path: String!) { repository(owner: $owner, name: $name) { object(expression: $path) {
     ... on Tree { entries { name object { ... on Tree { entries { name object { ... on Blob { oid text } } } } } } } } } }`;
-  const r = await github(env, '/graphql', {
-    method: 'POST', body: JSON.stringify({ query, variables: { owner, name, path: `${BRANCH}:src/content/blog` } }),
-  });
-  const d = r.ok ? await r.json() as any : null;
-  const folders: { name: string; object: { entries?: { name: string; object: Blob }[] } }[] | undefined = d?.data?.repository?.object?.entries;
-  if (!folders) {
-    console.error('GitHub list failed', r.status, JSON.stringify(d?.errors ?? null));
-    return json({ error: 'github' }, 502);
-  }
+  const d = await graphql(env, query, { owner, name, path: `${BRANCH}:src/content/blog` });
+  const folders: { name: string; object: { entries?: { name: string; object: Blob }[] } }[] | undefined = d.data?.repository?.object?.entries;
+  if (!folders) return json({ error: 'github' }, 502);
   return json(folders.flatMap((f) => (f.object.entries ?? []).filter((p) => p.name.endsWith('.md'))
     .map((p) => ({ lang: f.name, slug: p.name.slice(0, -3), sha: p.object.oid, text: p.object.text ?? '' }))));
 }
@@ -131,32 +129,51 @@ export function check(text: string): string | null {
   return null;
 }
 
+const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+const isImage = (v: unknown, start: string) => typeof v === 'string' && v.length < 3_000_000 && v.startsWith(start); // base64, about 2 MB
+
 async function savePost(request: Request, env: Env) {
-  const { lang, slug, text: raw, sha } = await request.json().catch(() => ({})) as Record<string, unknown>;
-  if ((lang !== 'de' && lang !== 'en') || typeof slug !== 'string' || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) || slug.length > 80
-    || typeof raw !== 'string' || raw.length > 200_000 || (sha !== undefined && typeof sha !== 'string')) return json({ error: 'input' }, 400);
+  // images: file name -> WebP for src/assets/blog/<slug>/, og: PNG for the link preview, both base64
+  const { lang, slug, text: raw, sha, images = {}, og } = await request.json().catch(() => ({})) as Record<string, any>;
+  if ((lang !== 'de' && lang !== 'en') || typeof slug !== 'string' || !SLUG.test(slug) || slug.length > 80
+    || typeof raw !== 'string' || raw.length > 200_000 || (sha !== undefined && typeof sha !== 'string')
+    || (og !== undefined && !isImage(og, 'iVBORw0KGgo')) || !images || typeof images !== 'object' || Object.keys(images).length > 20
+    || !Object.entries(images).every(([name, data]) => name.endsWith('.webp') && SLUG.test(name.slice(0, -5)) && isImage(data, 'UklGR'))) return json({ error: 'input' }, 400);
   const text = raw.replace(/\r\n/g, '\n').trimEnd() + '\n';
   const problem = check(text);
   if (problem) return json({ error: problem }, 422);
-  if (!/^draft:[ \t]*true\b/m.test(text.split('\n---')[0])) {
-    // scripts/check-og.mjs stops the build when a public post has no preview image
-    const og = await github(env, `/repos/${REPO}/contents/public/og/blog/${lang}-${slug}.png?ref=${BRANCH}`, { method: 'HEAD' });
-    if (og.status === 404) return json({ error: 'og' }, 422);
-    if (!og.ok) return json({ error: 'github' }, 502);
-  }
-  const r = await github(env, `/repos/${REPO}/contents/src/content/blog/${lang}/${slug}.md`, {
-    method: 'PUT',
-    body: JSON.stringify({
-      message: `content: ${sha ? 'update' : 'add'} ${lang}/${slug} in the editor`, content: b64(enc.encode(text)), branch: BRANCH, sha,
-    }),
+
+  const post = `src/content/blog/${lang}/${slug}.md`, preview = `public/og/blog/${lang}-${slug}.png`;
+  const additions = [
+    { path: post, contents: b64(enc.encode(text)) },
+    ...Object.entries(images).map(([name, contents]) => ({ path: `src/assets/blog/${slug}/${name}`, contents })),
+    ...(og ? [{ path: preview, contents: og }] : []),
+  ];
+  // The build stops when a linked image is missing, or the preview image of a public post (scripts/check-og.mjs)
+  const needed = [...new Set([...text.matchAll(/\.\.\/\.\.\/\.\.\/(assets\/[\w./-]+)/g)].map((m) => `src/${m[1]}`))];
+  if (!/^draft:[ \t]*true\b/m.test(text.split('\n---')[0])) needed.push(preview);
+  const missing = needed.filter((path) => !additions.some((f) => f.path === path));
+
+  const [owner, name] = REPO.split('/');
+  const object = (alias: string, path: string) => `${alias}: object(expression: ${JSON.stringify(`${BRANCH}:${path}`)}) { oid }`;
+  const state = await graphql(env, `query($owner: String!, $name: String!) { repository(owner: $owner, name: $name) {
+    ref(qualifiedName: "refs/heads/${BRANCH}") { target { oid } } ${object('post', post)} ${missing.map((path, i) => object(`f${i}`, path)).join(' ')} } }`, { owner, name });
+  const repo = state.data?.repository;
+  if (!repo?.ref) return json({ error: 'github' }, 502);
+  // The post changed since it was opened, or a new post whose name exists already
+  if ((repo.post?.oid ?? null) !== (sha ?? null)) return json({ error: 'conflict' }, 409);
+  const lost = missing.find((_, i) => !repo[`f${i}`]);
+  if (lost) return json({ error: lost === preview ? 'og' : 'image' }, 422);
+
+  const saved = await graphql(env, 'mutation($input: CreateCommitOnBranchInput!, $post: String!) { createCommitOnBranch(input: $input) { commit { file(path: $post) { oid } } } }', {
+    post,
+    input: {
+      branch: { repositoryNameWithOwner: REPO, branchName: BRANCH }, expectedHeadOid: repo.ref.target.oid,
+      message: { headline: `content: ${sha ? 'update' : 'add'} ${lang}/${slug} in the editor` }, fileChanges: { additions },
+    },
   });
-  // 409: the post changed since it was opened, 422: a new post whose name exists already
-  if (r.status === 409 || r.status === 422) return json({ error: 'conflict' }, 409);
-  if (!r.ok) {
-    console.error('GitHub save failed', r.status);
-    return json({ error: 'github' }, 502);
-  }
-  return json({ sha: (await r.json() as any).content.sha, text });
+  const oid = saved.data?.createCommitOnBranch?.commit?.file?.oid;
+  return oid ? json({ sha: oid, text }) : json({ error: 'github' }, 502);
 }
 
 export const onRequest = async ({ request, env }: Context) => {

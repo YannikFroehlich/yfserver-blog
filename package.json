@@ -8,9 +8,16 @@
     "prebuild": "node scripts/check-og.mjs",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "node --test scripts/editor.test.mjs"
+    "test": "node --test scripts/editor.test.mjs scripts/markdown.test.mjs"
   },
   "dependencies": {
+    "@tiptap/core": "^3.35.3",
+    "@tiptap/extension-image": "^3.35.3",
+    "@tiptap/extension-paragraph": "^3.35.3",
+    "@tiptap/extension-table": "^3.35.3",
+    "@tiptap/markdown": "^3.35.3",
+    "@tiptap/pm": "^3.35.3",
+    "@tiptap/starter-kit": "^3.35.3",
     "astro": "^7.4.13"
   }
 }

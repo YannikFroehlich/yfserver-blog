@@ -1,10 +1,11 @@
 ---
 // /edit/: write and edit posts in the browser, only for the owner (sign-in and saving: functions/api/editor/[[path]].ts).
+// Posts are edited as they look on the page; src/editor/markdown.ts turns them into Markdown and back.
 // German only and not linked anywhere, because no visitor uses it.
 import Base from '../layouts/Base.astro';
 ---
 <Base lang="de" title="Beiträge bearbeiten · yfserver.de" alt="/en/" internal>
-  <header class="yf-head">
+  <header class="yf-head" id="head">
     <h1 class="yf-rise" style="--i:1">Beiträge</h1>
     <p class="yf-sub yf-rise" style="--i:2" id="state" role="status">Lädt …</p>
   </header>
@@ -22,18 +23,45 @@ import Base from '../layouts/Base.astro';
   </section>
 
   <form id="editor" hidden>
-    <div class="yf-field"><label for="text" id="name"></label><textarea id="text" spellcheck="true" placeholder=" "></textarea></div>
+    <div class="row">
+      <button class="yf-back" type="button" id="close">Zur Liste</button>
+      <span class="yf-small yf-faint" id="name"></span>
+    </div>
+    <div id="visual">
+      <div class="yf-head post-head">
+        <textarea id="title" class="plain" rows="1" aria-label="Titel" placeholder="Titel"></textarea>
+        <textarea id="description" class="plain yf-sub" rows="1" aria-label="Kurzbeschreibung" placeholder="Kurzbeschreibung"></textarea>
+        <div class="row">
+          <input id="date" class="plain" type="date" aria-label="Datum">
+          <input id="tags" class="plain" aria-label="Schlagwörter, mit Komma getrennt" placeholder="Schlagwörter, mit Komma getrennt">
+        </div>
+      </div>
+      <div id="cover">
+        <img alt="" hidden>
+        <button class="yf-btn is-inline" type="button" id="cover-button"></button>
+      </div>
+      <input id="file" type="file" accept="image/*" hidden>
+      <div id="tools" role="toolbar" aria-label="Formatierung"></div>
+      <div id="content"></div>
+    </div>
+    <textarea id="text" aria-label="Markdown" spellcheck="true" hidden></textarea>
     <div class="actions">
       <button class="yf-btn is-inline is-primary" id="save">Speichern</button>
-      <button class="yf-btn is-inline" type="button" id="close">Zur Liste</button>
+      <label id="draft-label"><input type="checkbox" id="draft"> Entwurf</label>
+      <button class="yf-btn is-inline" type="button" id="mode">Markdown</button>
+      <p class="yf-small" id="note" role="status"></p>
     </div>
   </form>
 </Base>
 
 <script>
+  import type { ChainedCommands, Editor } from '@tiptap/core';
+
   type Post = { lang: string; slug: string; text: string; sha?: string };
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-  const state = $('state'), list = $('list'), editor = $<HTMLFormElement>('editor'), text = $<HTMLTextAreaElement>('text');
+  const list = $('list'), editor = $<HTMLFormElement>('editor'), text = $<HTMLTextAreaElement>('text');
+  const title = $<HTMLTextAreaElement>('title'), description = $<HTMLTextAreaElement>('description');
+  const date = $<HTMLInputElement>('date'), tags = $<HTMLInputElement>('tags'), draft = $<HTMLInputElement>('draft');
   const save = $<HTMLButtonElement>('save');
   const errors: Record<string, string> = {
     login: 'Du bist nicht mehr angemeldet. Öffne die Seite in einem neuen Tab, melde dich an und speichere dann hier noch einmal.',
@@ -41,25 +69,176 @@ import Base from '../layouts/Base.astro';
     github: 'GitHub antwortet nicht richtig. Vielleicht ist der Zugangstoken abgelaufen.',
     conflict: 'Dieser Beitrag wurde inzwischen woanders geändert oder den Namen gibt es schon. Nichts gespeichert.',
     frontmatter: 'Der Kopf zwischen den beiden Zeilen --- fehlt.',
-    title: 'Im Kopf fehlt title.',
-    description: 'Im Kopf fehlt description.',
-    date: 'date muss so aussehen: 2026-12-31',
+    title: 'Der Titel fehlt.',
+    description: 'Die Kurzbeschreibung fehlt.',
+    date: 'Das Datum fehlt oder ist ungültig.',
     quotes: 'title oder description enthält einen Doppelpunkt oder #. Setze den Text in Anführungszeichen.',
-    cover: 'Ohne Titelbild (cover) geht nur ein Entwurf: draft: true',
-    og: 'Das Vorschaubild fehlt noch (scripts/og-image.py). Bis dahin geht nur ein Entwurf: draft: true',
+    cover: 'Ohne Titelbild geht nur ein Entwurf. Füge eins hinzu oder setze den Haken bei „Entwurf“.',
+    og: 'Das Vorschaubild fehlt (scripts/og-image.py).',
+    image: 'Ein Bild in diesem Beitrag gibt es nicht. Füge es neu ein.',
+    input: 'Das wurde abgelehnt. Vielleicht ist ein Bild zu groß.',
+    file: 'Dieses Bild kann der Browser nicht lesen oder umwandeln. PNG, JPG und WebP gehen.',
   };
-  const say = (code: string) => { state.textContent = errors[code] ?? 'Das hat nicht geklappt. Versuche es noch einmal.'; };
-  const field = (p: Post, name: string) => p.text.match(new RegExp(`^${name}:[ \\t]*(.*)$`, 'm'))?.[1].replace(/^(["'])(.*)\1$/, '$2') ?? '';
-  const isDraft = (p: Post) => field(p, 'draft').startsWith('true');
+  // The list and the editor each have a status line, only one of them is visible
+  const tell = (message: string) => { $('state').textContent = $('note').textContent = message; };
+  const say = (code: string) => tell(errors[code] ?? 'Das hat nicht geklappt. Versuche es noch einmal.');
+
+  // Loaded after the sign-in, so nobody else downloads the editor
+  let md: typeof import('../editor/markdown');
+  let tiptap: typeof import('@tiptap/core');
+  let img: typeof import('../editor/images');
+  const field = (p: Post, name: string) => md.getField(md.splitPost(p.text).head, name);
+  const isDraft = (p: Post) => field(p, 'draft') === 'true';
+
+  // label, name for screen readers, command, what has to be active for the button to look pressed
+  const tools: [string, string, (c: ChainedCommands) => ChainedCommands, string?, object?][] = [
+    ['Text', 'Normaler Text', (c) => c.setParagraph(), 'paragraph'],
+    ['Überschrift', 'Überschrift', (c) => c.toggleHeading({ level: 2 }), 'heading', { level: 2 }],
+    ['Zwischentitel', 'Kleine Überschrift', (c) => c.toggleHeading({ level: 3 }), 'heading', { level: 3 }],
+    ['<b>F</b>', 'Fett', (c) => c.toggleBold(), 'bold'],
+    ['<i>K</i>', 'Kursiv', (c) => c.toggleItalic(), 'italic'],
+    ['Link', 'Link', askLink, 'link'],
+    ['Bild', 'Bild einfügen', (c) => { pick(addImages); return c; }],
+    ['• Liste', 'Liste', (c) => c.toggleBulletList(), 'bulletList'],
+    ['1. Liste', 'Nummerierte Liste', (c) => c.toggleOrderedList(), 'orderedList'],
+    ['Zitat', 'Zitat', (c) => c.toggleBlockquote(), 'blockquote'],
+    ['Code', 'Code im Text', (c) => c.toggleCode(), 'code'],
+    ['{ }', 'Codeblock', (c) => c.toggleCodeBlock(), 'codeBlock'],
+    ['<span>↶</span>', 'Rückgängig', (c) => c.undo()],
+    ['<span>↷</span>', 'Wiederholen', (c) => c.redo()],
+  ];
+  function askLink(c: ChainedCommands) {
+    const href = prompt('Adresse des Links (leer lassen, um ihn zu entfernen)', visual?.getAttributes('link').href ?? 'https://');
+    if (href === null) return c;
+    c.extendMarkRange('link');
+    return href.trim() && href.trim() !== 'https://' ? c.setLink({ href: href.trim() }) : c.unsetLink();
+  }
+  function pick(use: (files: File[]) => void) {
+    const input = $<HTMLInputElement>('file');
+    input.value = '';
+    input.onchange = () => use([...input.files ?? []]);
+    input.click();
+  }
+  /** Keeps the image until the post is saved; both go into one commit. */
+  async function add(file: File, name: string) {
+    const post = current!;
+    try {
+      const { data, url } = await img.toWebp(file);
+      if (current !== post) return null;
+      const path = md.assetPath(post.slug, name);
+      uploads.set(path, data);
+      md.added.set(path, url);
+      return path;
+    } catch {
+      say('file');
+      return null;
+    }
+  }
+  async function addImages(files: File[]) {
+    for (const file of files.filter((f) => f.type.startsWith('image/'))) {
+      const alt = prompt('Was ist auf dem Bild zu sehen? (für Vorleseprogramme und Suchmaschinen)');
+      if (alt === null) continue;
+      const name = file.name.replace(/\.[^.]*$/, '').normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40).replace(/^-|-$/g, '') || 'bild';
+      const src = await add(file, `${name}-${Date.now().toString(36)}.webp`); // the time keeps an older image with the same name
+      // The cursor goes below the image, otherwise the next one would replace it
+      if (src) visual?.chain().focus().setImage({ src, alt: alt.trim() }).createParagraphNear().run();
+    }
+  }
+  function showCover() {
+    const image = $('cover').querySelector('img')!;
+    image.hidden = !cover;
+    if (cover) image.src = md.imageUrl(cover);
+    $('cover-button').textContent = cover ? 'Titelbild ändern' : 'Titelbild hinzufügen';
+  }
+  $('cover-button').onclick = () => pick(async ([file]) => {
+    // Always the same name: the German and the English post share their cover
+    const path = file && await add(file, 'cover.webp');
+    if (!path) return;
+    cover = path;
+    showCover();
+  });
+
+  $('tools').append(...tools.map(([label, name, command]) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.innerHTML = label;
+    button.title = name;
+    button.setAttribute('aria-label', name);
+    button.onmousedown = (e) => e.preventDefault(); // keeps the selection in the text
+    button.onclick = () => { if (visual) command(visual.chain().focus()).run(); };
+    return button;
+  }));
+  const showActive = () => tools.forEach(([, , , type, attrs], i) => {
+    if (type) $('tools').children[i].setAttribute('aria-pressed', String(!!visual?.isActive(type, attrs)));
+  });
 
   let posts: Post[] = [];
   let current: Post | null = null;
-  const dirty = () => current !== null && text.value !== current.text;
+  let visual: Editor | null = null; // null: the Markdown itself is on screen
+  let base = ''; // the text the visual editor was filled with
+  let cover = '';
+  const uploads = new Map<string, string>(); // path in the post -> new image as base64
+  const used = (value: string) => [...uploads].filter(([path]) => value.includes(path));
+
+  /** The post as Markdown, from whichever view is open. */
+  function compose(): string {
+    if (!visual) return text.value;
+    let { head, body } = md.splitPost(base);
+    head = md.setField(head, 'title', title.value.trim());
+    head = md.setField(head, 'description', description.value.trim());
+    if (date.value !== md.getField(head, 'date').slice(0, 10)) head = md.setField(head, 'date', date.value);
+    head = md.setTags(head, tags.value.split(',').map((t) => t.trim()).filter(Boolean));
+    if (cover !== md.getField(head, 'cover')) head = md.setField(head, 'cover', cover);
+    if (draft.checked !== (md.getField(head, 'draft') === 'true')) head = md.setField(head, 'draft', draft.checked ? 'true' : null);
+    return md.joinPost(head, md.serializeBody(visual.getJSON(), body));
+  }
+  const dirty = () => {
+    const value = current && compose();
+    return value !== null && (value !== current!.text || used(value).length > 0);
+  };
+
+  function show(value: string, markdown = false) {
+    const { head, body } = md.splitPost(value);
+    // Without a head or with content the visual editor would lose, only the Markdown can be edited
+    const possible = !!head && md.canEditVisually(body);
+    markdown ||= !possible;
+    visual?.destroy();
+    visual = null;
+    base = text.value = value;
+    $('visual').hidden = $('draft-label').hidden = markdown;
+    text.hidden = !markdown;
+    $('mode').textContent = markdown ? 'Ansicht' : 'Markdown';
+    if (markdown) return possible;
+    title.value = md.getField(head, 'title');
+    description.value = md.getField(head, 'description');
+    date.value = md.getField(head, 'date').slice(0, 10);
+    tags.value = md.getTags(head).join(', ');
+    draft.checked = md.getField(head, 'draft') === 'true';
+    cover = md.getField(head, 'cover');
+    showCover();
+    visual = new tiptap.Editor({
+      element: $('content'), extensions: md.extensions, content: md.parseBody(body), onTransaction: showActive,
+      // the bars at the top and bottom must not cover the cursor
+      editorProps: {
+        // `moved`: an image dragged from one place of the text to another. Text with pictures, for example from Word, is pasted as text
+        handleDrop: (_view, e, _slice, moved) => !moved && takeFiles(e, e.dataTransfer),
+        handlePaste: (_view, e) => !e.clipboardData?.getData('text/plain') && takeFiles(e, e.clipboardData),
+        scrollThreshold: { top: 80, bottom: 90, left: 0, right: 0 }, scrollMargin: { top: 100, bottom: 110, left: 0, right: 0 },
+        attributes: { class: 'yf-prose', role: 'textbox', 'aria-multiline': 'true', 'aria-label': 'Text des Beitrags', lang: current!.lang },
+      },
+    });
+    showActive();
+    return true;
+  }
 
   function showList() {
     current = null;
+    for (const path of uploads.keys()) md.added.delete(path); // not saved
+    uploads.clear();
+    visual?.destroy();
+    visual = null;
     editor.hidden = true;
-    list.hidden = false;
+    list.hidden = $('head').hidden = false;
     posts.sort((a, b) => field(b, 'date').localeCompare(field(a, 'date')) || a.slug.localeCompare(b.slug) || a.lang.localeCompare(b.lang));
     $('posts').replaceChildren(...posts.map((p) => {
       const li = document.createElement('li');
@@ -80,14 +259,35 @@ import Base from '../layouts/Base.astro';
 
   function open(p: Post) {
     current = p;
-    text.value = p.text;
     $('name').textContent = `${p.lang}/${p.slug}.md`;
-    state.textContent = 'Speichern stellt den Beitrag online. Mit draft: true im Kopf bleibt er ein Entwurf.';
-    list.hidden = true;
+    list.hidden = $('head').hidden = true;
     editor.hidden = false;
-    text.focus({ preventScroll: true });
-    text.setSelectionRange(0, 0);
+    tell(show(p.text) ? '' : 'Dieser Beitrag enthält etwas, das die Ansicht nicht kennt. Deshalb siehst du hier das Markdown.');
+    scrollTo(0, 0);
+    if (!p.sha) title.focus();
   }
+
+  function takeFiles(e: Event, data: DataTransfer | null) {
+    const files = [...data?.files ?? []].filter((f) => f.type.startsWith('image/'));
+    if (!files.length) return false;
+    e.preventDefault();
+    addImages(files);
+    return true;
+  }
+
+  $('mode').onclick = () => {
+    const wanted = !!visual;
+    tell(show(compose(), wanted) ? '' : 'Die Ansicht kennt etwas in diesem Text nicht, zum Beispiel HTML.');
+  };
+  for (const el of [title, description]) {
+    el.oninput = () => { if (el.value.includes('\n')) el.value = el.value.replace(/\s*\n\s*/g, ' '); };
+    el.onkeydown = (e) => { if (e.key === 'Enter') e.preventDefault(); };
+  }
+  addEventListener('keydown', (e) => {
+    if (!current || !(e.ctrlKey || e.metaKey) || e.key.toLowerCase() !== 's') return;
+    e.preventDefault();
+    if (!save.disabled) editor.requestSubmit();
+  });
 
   $<HTMLFormElement>('new').onsubmit = (e) => {
     e.preventDefault();
@@ -95,7 +295,9 @@ import Base from '../layouts/Base.astro';
     if (posts.some((p) => p.lang === lang && p.slug === slug)) return say('conflict');
     const now = new Date();
     const date = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
-    open({ lang, slug, text: `---\ntitle: \ndescription: \ndate: ${date}\ntags: []\ndraft: true\n---\n\n` });
+    const other = posts.find((p) => p.slug === slug); // the same post in the other language
+    const image = other ? field(other, 'cover') : '';
+    open({ lang, slug, text: `---\ntitle: \ndescription: \ndate: ${date}\n${image && `cover: ${image}\n`}tags: []\ndraft: true\n---\n\n` });
   };
 
   editor.onsubmit = async (e) => {
@@ -103,32 +305,35 @@ import Base from '../layouts/Base.astro';
     const post = current;
     if (!post) return;
     save.disabled = true;
-    state.textContent = 'Speichert …';
-    const sent = text.value;
+    tell('Speichert …');
+    const sent = compose(), images = used(sent);
     try {
+      // The link preview shows the title, so it is made again when a post goes online or gets a new title
+      const next = { ...post, text: sent }, title = field(next, 'title');
+      const og = title && !isDraft(next) && (!post.sha || isDraft(post) || title !== field(post, 'title')) ? await img.previewImage(title) : undefined;
       const r = await fetch('/api/editor/posts', {
         method: 'PUT', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ lang: post.lang, slug: post.slug, sha: post.sha, text: sent }),
+        body: JSON.stringify({ lang: post.lang, slug: post.slug, sha: post.sha, text: sent, og, images: Object.fromEntries(images.map(([path, data]) => [path.split('/').pop(), data])) }),
       });
       const d = await r.json();
       if (!r.ok) return say(d.error);
       if (!post.sha) posts.push(post);
+      for (const [path, data] of images) if (uploads.get(path) === data) uploads.delete(path);
       post.sha = d.sha;
       post.text = d.text;
-      if (current === post && text.value === sent) text.value = d.text;
-      state.textContent = isDraft(post) ? 'Entwurf gespeichert.' : 'Gespeichert. In etwa einer Minute ist der Beitrag online.';
+      if (current === post && d.text !== sent && compose() === sent) show(d.text, !visual);
+      tell(isDraft(post) ? 'Entwurf gespeichert.' : 'Gespeichert. In etwa einer Minute ist der Beitrag online.');
     } catch {
       say('');
     } finally {
       save.disabled = false;
-      state.scrollIntoView({ block: 'center' });
     }
   };
 
   $('close').onclick = () => {
     if (dirty() && !confirm('Änderungen verwerfen?')) return;
     showList();
-    state.textContent = `${posts.length} Beiträge`;
+    tell(`${posts.length} Beiträge`);
   };
   addEventListener('beforeunload', (e) => { if (dirty()) e.preventDefault(); });
 
@@ -137,13 +342,14 @@ import Base from '../layouts/Base.astro';
     const r = await fetch('/api/editor/posts');
     const d = await r.json();
     if (r.ok) {
+      [md, tiptap, img] = await Promise.all([import('../editor/markdown'), import('@tiptap/core'), import('../editor/images')]);
       posts = d;
       showList();
-      state.textContent = `${posts.length} Beiträge`;
+      tell(`${posts.length} Beiträge`);
     } else if (d.error === 'login') {
       $('login').hidden = false;
-      state.textContent = failed === 'role' ? 'Dein Konto darf hier nichts bearbeiten.'
-        : failed ? 'Die Anmeldung hat nicht geklappt. Versuche es noch einmal.' : 'Melde dich an, um Beiträge zu schreiben.';
+      tell(failed === 'role' ? 'Dein Konto darf hier nichts bearbeiten.'
+        : failed ? 'Die Anmeldung hat nicht geklappt. Versuche es noch einmal.' : 'Melde dich an, um Beiträge zu schreiben.');
     } else say(d.error);
   } catch {
     say('');
@@ -159,6 +365,34 @@ import Base from '../layouts/Base.astro';
   #posts :global(button) { display: flex; align-items: center; gap: 8px; width: 100%; padding: 14px 4px; border: 0; border-bottom: 1px solid var(--yf-line); background: none; color: var(--yf-text); font: 500 15px var(--yf-font); text-align: left; cursor: pointer; }
   #posts :global(button:hover) { background: var(--yf-soft); }
   #posts :global(.yf-chip) { flex: none; }
-  #text { min-height: 65vh; padding-top: 34px; font: 14px/1.6 ui-monospace, monospace; resize: vertical; }
-  .actions { display: flex; gap: 10px; margin-top: 16px; }
+  .row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  .row .yf-back { margin: 24px 0 0; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+  .row #name { margin-top: 24px; }
+  .plain { width: 100%; padding: 0; border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; letter-spacing: inherit; resize: none; overflow: hidden; field-sizing: content; }
+  .plain:focus { outline: none; }
+  .plain:focus-visible { box-shadow: 0 0 0 6px var(--yf-soft); background: var(--yf-soft); }
+  .post-head { padding: 32px 0 28px; }
+  #title { font-size: clamp(30px, 5vw, 44px); font-weight: 500; letter-spacing: -.04em; line-height: 1.1; }
+  #description { max-width: none; color: var(--yf-muted); }
+  .post-head .row { margin-top: 16px; color: var(--yf-muted); font-size: 14px; }
+  #date { width: auto; }
+  #tags { flex: 1 1 200px; width: auto; }
+  #cover { position: relative; margin-bottom: 28px; }
+  #cover img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--yf-line); border-radius: 18px; }
+  #cover img:not([hidden]) + button { position: absolute; right: 14px; bottom: 14px; }
+  #tools { position: sticky; top: 8px; z-index: 5; display: flex; flex-wrap: wrap; gap: 1px; margin: 0 -14px 24px; padding: 6px; border: 1px solid var(--yf-line-2); border-radius: 14px; background: var(--yf-surface); box-shadow: var(--yf-shadow); }
+  #tools :global(button) { min-width: 30px; height: 34px; padding: 0 7px; border: 0; border-radius: 9px; background: none; color: var(--yf-muted); font: 500 13px var(--yf-font); cursor: pointer; }
+  #tools :global(span) { font: 20px/1 system-ui, sans-serif; }
+  #tools :global(button:hover) { background: var(--yf-soft); color: var(--yf-text); }
+  #tools :global(button[aria-pressed="true"]) { background: var(--yf-text); color: var(--yf-bg); }
+  #content :global(.yf-prose) { min-height: 40vh; outline: none; }
+  #content :global(.yf-prose :is(li, th, td, blockquote) > p:last-child) { margin-bottom: 0; }
+  #content :global(img.ProseMirror-selectednode) { outline: 2px solid var(--yf-text); outline-offset: 3px; }
+  #content :global(.selectedCell) { background: var(--yf-soft); }
+  #text { width: 100%; min-height: 65vh; margin-top: 24px; padding: 18px; border: 1px solid var(--yf-line-2); border-radius: 14px; background: var(--yf-surface); color: var(--yf-text); font: 14px/1.6 ui-monospace, monospace; resize: vertical; }
+  .actions { position: sticky; bottom: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 24px; padding: 14px 0; border-top: 1px solid var(--yf-line); background: var(--yf-bg); }
+  .actions label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+  .actions p { flex: 1 1 200px; margin: 0; color: var(--yf-muted); }
+  .actions p:empty { display: none; }
+  @media (max-width: 600px) { #tools { margin-inline: 0; flex-wrap: nowrap; overflow-x: auto; } #tools :global(button) { flex: none; } }
 </style>
