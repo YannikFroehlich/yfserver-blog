@@ -12,14 +12,14 @@ const s = t[lang];
 const entry = await getEntry('about', lang);
 if (!entry) throw new Error(`src/content/about/${lang}.md is missing`);
 const { Content } = await render(entry);
-// Photo (YFSRV-53): put it at src/assets/about/portrait.webp (or .jpg, .png), square, at least 800 px.
-// Until then the initials stand in its place.
+// Photo (YFSRV-53): put it at src/assets/about/portrait.webp (or .jpg, .png), square, at least 360 px (shown at 180).
+// Without it the initials stand in its place.
 const portrait = Object.values(import.meta.glob<{ default: ImageMetadata }>('../assets/about/portrait.{webp,jpg,jpeg,png}', { eager: true }))[0]?.default;
 ---
 <header class="yf-head about-head">
   <div class="yf-rise" style="--i:1">
     {portrait
-      ? <Image class="portrait" src={portrait} alt={site.name} width={360} height={360} densities={[1, 2]} loading="eager" />
+      ? <Image class="portrait" src={portrait} alt={site.name} width={180} height={180} densities={[1, 2]} loading="eager" />
       : <div class="portrait is-empty" aria-hidden="true">YF</div>}
   </div>
   <div>
