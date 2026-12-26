@@ -124,7 +124,7 @@ const allTags = [...tagCounts.entries()]
       </div>
     </header>
     {props.project.screens && (
-      <div class:list={['shots yf-rise', { 'is-multi': props.project.screens.length > 1, 'is-odd': props.project.screens.length > 1 && props.project.screens.length % 2 === 1 }]} style="--i:7">
+      <div class:list={['shots yf-rise', { 'is-multi swipe': props.project.screens.length > 1, 'is-odd': props.project.screens.length > 1 && props.project.screens.length % 2 === 1 }]} style="--i:7">
         {props.project.screens.map((c, i) => (
           <figure>
             <a href={asset(`/screens/${props.project.slug}-${i + 1}.webp`)} data-caption={c[lang]}>
@@ -167,7 +167,7 @@ const allTags = [...tagCounts.entries()]
           <span aria-hidden="true">·</span>
           <span>{minutes} {s.minutes}</span>
         </p>
-        <button type="button" class="post-copy-link" data-copy-link data-label={s.copyLink} data-copied={s.linkCopied}>
+        <button type="button" class="post-copy-link" data-copy-link data-label={s.copyLink} data-copied={s.linkCopied} data-share={s.share}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
             <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
@@ -188,6 +188,13 @@ const allTags = [...tagCounts.entries()]
     <div class:list={['post-layout', { 'has-toc': toc.length >= 2 }]}>
       <div class="post-main">
         <Image class="post-cover yf-rise" src={props.post.data.cover} alt="" widths={[480, 800, 1200, 1600]} sizes="(max-width: 760px) calc(100vw - 32px), 680px" loading="eager" style="--i:5" />
+        {/* Phones and tablets have no room for the contents at the side */}
+        {toc.length >= 2 && (
+          <details class="yf-fold post-toc-sm yf-rise" style="--i:5">
+            <summary>{s.blogToc}<span class="yf-faint">{toc.length}</span></summary>
+            <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+          </details>
+        )}
         <article class="yf-prose post-prose yf-rise" style="--i:5" data-heading-link={s.headingLink}><Content /></article>
         {(props.newer || props.older) && (
           <nav class="post-nav" aria-label="Blog">
@@ -375,7 +382,7 @@ const allTags = [...tagCounts.entries()]
               <div class="blog-grid">
                 {yearPosts.map((p, i) => (
                   <article class="blog-card yf-rise" style={`--i:${7 + y + i}`} data-blog-item data-q={postQuery(p)} data-tags={p.data.tags.map((x) => x.toLowerCase()).join('|')}>
-                    <Image class="blog-card-cover" src={p.data.cover} alt="" widths={[480, 800, 1200, 1600]} sizes="(max-width: 760px) calc(100vw - 32px), 470px" />
+                    <Image class="blog-card-cover" src={p.data.cover} alt="" widths={[240, 480, 800, 1200, 1600]} sizes="(max-width: 680px) 230px, (max-width: 760px) calc(100vw - 32px), 470px" />
                     <div class="blog-card-meta">
                       <time datetime={p.data.date.toISOString()}>{formatDate(lang, p.data.date, true)} · {readingTime(p.body)} {s.minutes}</time>
                       <span class="blog-card-arr" aria-hidden="true">→</span>
@@ -450,7 +457,14 @@ const allTags = [...tagCounts.entries()]
   .change .yf-prose { margin: 12px 0 0 44px; font-size: 15px; line-height: 1.6; color: var(--yf-muted); }
   .change .yf-prose :is(p, ul) { margin: 0 0 .6em; }
   .change .yf-prose h4 { margin: .8em 0 .3em; font-size: 13px; color: var(--yf-text); }
-  @media (max-width: 680px) { .change { padding: 16px; } .change .yf-prose { margin-left: 0; } .store-shots img { height: 96px; } }
+  @media (max-width: 680px) {
+    .change { padding: 16px; }
+    .change .yf-prose { margin-left: 0; }
+    .change-head a { padding: 8px 0; }
+    .store-h { margin-top: 28px; }
+    .store-shots { margin-inline: -18px; padding-inline: 18px; mask-image: none; -webkit-mask-image: none; }
+    .store-shots img { height: 172px; }
+  }
 
   /* Blog overview (editorial index) */
   .blog-head { padding: 56px 0 36px; }
@@ -735,14 +749,43 @@ const allTags = [...tagCounts.entries()]
   .post-nav-k.is-next::before { transform: scaleX(-1); }
   .post-nav-t { font-size: 14.5px; font-weight: 500; letter-spacing: -.015em; line-height: 1.35; }
 
+  .post-toc-sm { display: none; margin-bottom: 32px; border: 1px solid var(--yf-line); border-radius: 16px; background: color-mix(in srgb, var(--yf-surface) 64%, transparent); }
+  .post-toc-sm summary { display: flex; align-items: center; justify-content: space-between; padding: 13px 18px; color: var(--yf-text); font-size: 14px; font-weight: 500; }
+  .post-toc-sm summary .yf-faint::after { content: '+'; display: inline-block; width: 14px; margin-left: 10px; font-size: 17px; line-height: 1; text-align: center; transition: rotate .4s var(--yf-ease); }
+  .post-toc-sm[open] summary .yf-faint::after { rotate: 45deg; }
+  .post-toc-sm ol { margin: 0; padding: 0 18px 10px; list-style: none; }
+  .post-toc-sm li a { display: block; padding: 10px 0; border-top: 1px solid var(--yf-line); color: var(--yf-muted); font-size: 14.5px; line-height: 1.4; }
+
   @media (max-width: 960px) {
     .post-layout.has-toc { grid-template-columns: minmax(0, 680px); }
     .post-toc { display: none; }
+    .post-toc-sm { display: block; }
   }
   @media (max-width: 680px) {
-    .blog-head { padding: 36px 0 28px; }
-    .blog-hero { padding: 22px 20px; }
-    .blog-grid { grid-template-columns: 1fr; }
+    .blog-hero { padding: 0 18px 18px; }
+    .blog-hero-cover { width: calc(100% + 36px); max-width: none; margin: 0 -18px 16px; border-width: 0 0 1px; border-radius: 0; }
+    .blog-hero-meta { margin-bottom: 12px; }
+    .blog-hero-desc { font-size: 14.5px; }
+    /* Search and feed share a row; 16px keeps iOS from zooming into the field */
+    .blog-toolbar { gap: 8px; margin-top: 20px; }
+    .blog-search { flex: 1 1 170px; width: auto; height: 44px; }
+    .blog-search input { height: 100%; font-size: 16px; }
+    .blog-toolbar .yf-arr { display: none; }
+    /* Topics in one row to swipe through */
+    .blog-tags { flex-wrap: nowrap; margin: 12px -16px 0; padding: 2px 16px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+    .blog-tags::-webkit-scrollbar { display: none; }
+    .blog-tag { flex: none; height: 38px; padding: 0 15px; font-size: 13.5px; }
+    /* Older posts as compact rows, like on the home page */
+    .blog-sec { margin-top: 32px; }
+    .blog-grid { grid-template-columns: 1fr; gap: 10px; }
+    .blog-card { justify-content: center; min-height: 104px; padding: 14px 16px 14px 144px; border-radius: 16px; }
+    .blog-card-cover { position: absolute; inset: 0 auto 0 0; width: 128px; height: 100%; margin: 0; aspect-ratio: auto; border-bottom: 0; border-right: 1px solid var(--yf-line); }
+    .blog-card-meta { margin-bottom: 5px; }
+    .blog-card-title { font-size: 15.5px; }
+    .blog-card :is(.blog-card-desc, .blog-card-tags, .blog-card-arr) { display: none; }
+    .post-head { margin-bottom: 24px; }
+    .post-pill, .post-copy-link { padding: 8px 14px; }
+    .post-cover { margin-bottom: 20px; }
     .post-nav { grid-template-columns: 1fr; }
     .post-nav-card.is-next { text-align: left; }
     .post-nav-k.is-next { align-self: flex-start; }
@@ -775,7 +818,10 @@ const allTags = [...tagCounts.entries()]
   }
   .shots a:hover img { transform: scale(1.02); }
   .shots figcaption { margin-top: 9px; color: var(--yf-faint); font-size: 13px; line-height: 1.45; }
-  @media (max-width: 680px) { .shots.is-multi { grid-template-columns: 1fr; } }
+  @media (max-width: 680px) {
+    .project-head img { margin-bottom: 18px; }
+    .shots { margin-bottom: 36px; }
+  }
 
   /* Status page */
   .status-banner {
@@ -817,6 +863,7 @@ const allTags = [...tagCounts.entries()]
   .incidents b { font-weight: 600; }
   .incidents small { display: block; color: var(--yf-faint); font-size: 12.5px; }
   .incident-when { margin-left: auto; text-align: right; white-space: nowrap; font-size: 13.5px; color: var(--yf-muted); }
+  @media (max-width: 680px) { .status-row { padding: 14px 16px; } .status-head a { display: inline-block; padding: 6px 0; } }
   .status-note { margin-top: 28px; font-size: 13px; line-height: 1.6; }
 </style>
 
@@ -1055,6 +1102,7 @@ const allTags = [...tagCounts.entries()]
     const initTag = new URLSearchParams(location.search).get('tag')?.toLowerCase();
     if (initTag && tagBtns.some((b) => b.dataset.blogTag === initTag)) {
       setTag(initTag, false);
+      tagBtns.find((b) => b.dataset.blogTag === initTag)!.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'instant' });
     }
   }
 
@@ -1063,7 +1111,14 @@ const allTags = [...tagCounts.entries()]
   if (copyLinkBtn) {
     const lbl = copyLinkBtn.querySelector<HTMLElement>('[data-copy-label]')!;
     let timer: number | undefined;
+    // Phones and tablets open the share sheet of the system, which can copy the link too
+    const share = 'share' in navigator && matchMedia('(pointer: coarse)').matches;
+    if (share) lbl.textContent = copyLinkBtn.dataset.share!;
     copyLinkBtn.addEventListener('click', async () => {
+      if (share) {
+        navigator.share({ title: document.querySelector('h1')!.textContent!, url: location.origin + location.pathname }).catch(() => {});
+        return;
+      }
       try {
         await navigator.clipboard.writeText(location.origin + location.pathname);
         lbl.textContent = `✓ ${copyLinkBtn.dataset.copied}`;

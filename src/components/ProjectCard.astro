@@ -75,6 +75,15 @@ const s = t[lang];
   .feat-card .yf-app-foot { margin-top: 14px; flex-wrap: wrap; gap: 8px 10px; }
   .feat-card[hidden] { display: none; }
 
+  @media (max-width: 680px) {
+    /* Screenshot from edge to edge, links in a row of their own */
+    .feat-shot { margin: -18px -18px 14px; border-width: 0 0 1px; border-radius: 0; }
+    .feat-card .yf-app-desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+    .feat-card .tech { flex: 1 0 100%; }
+    .feat-card .yf-spacer { display: none; }
+    /* In the row on the home page the links are left to the project page, so all cards are equally tall */
+    :global(.swipe) > .feat-card :global(.yf-chip) { display: none; }
+  }
   @media (min-width: 721px) {
     .feat-card.is-wide { grid-column: 1 / -1; grid-template-columns: minmax(0, 1.25fr) 44px minmax(0, 1fr) auto; grid-template-rows: 1fr auto; column-gap: 16px; }
     .is-wide .feat-shot { grid-column: 1; grid-row: 1 / 3; margin: 0 8px 0 0; }

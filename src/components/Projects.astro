@@ -17,11 +17,12 @@ const moreProjects = projects.filter((p) => !p.featured);
 <header class="yf-head">
   <h1 class="yf-rise" style="--i:1">{s.nav.projects}</h1>
   <p class="yf-sub yf-rise" style="--i:2">{s.projectsTagline(projects.length)}</p>
-  <div class="yf-seg filter yf-rise" style="--i:3" role="group" aria-label={s.filterProjects} data-filter-bar>
-    <button type="button" aria-pressed="true" class="is-on" data-filter="all">{s.all}</button>
-    {groups.map((g) => <button type="button" aria-pressed="false" data-filter={g}>{s.groups[g]}</button>)}
-  </div>
 </header>
+{/* Outside the header, so that it can stick to the top on phones */}
+<div class="yf-seg filter yf-rise" style="--i:3" role="group" aria-label={s.filterProjects} data-filter-bar>
+  <button type="button" aria-pressed="true" class="is-on" data-filter="all">{s.all}</button>
+  {groups.map((g) => <button type="button" aria-pressed="false" data-filter={g}>{s.groups[g]}</button>)}
+</div>
 
 <section class="yf-rise" style="--i:4" data-filter-sec>
   <h2 class="sec-h">{s.withPage}</h2>
@@ -61,7 +62,8 @@ const moreProjects = projects.filter((p) => !p.featured);
 </section>
 
 <style>
-  .filter { margin-top: 28px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .yf-head { padding-bottom: 28px; }
+  .filter { display: flex; width: fit-content; max-width: 100%; margin-bottom: 40px; overflow-x: auto; scrollbar-width: none; }
   .sec-h { margin: 0 0 18px; font-size: 13px; font-weight: 500; letter-spacing: .02em; color: var(--yf-muted); }
   .more { margin-top: 64px; }
   [data-filter-sec][hidden] { display: none; }
@@ -107,13 +109,29 @@ const moreProjects = projects.filter((p) => !p.featured);
   .more-tech { color: var(--yf-faint); font-size: 12px; }
   .more-chips { display: inline-flex; flex-wrap: wrap; gap: 6px; position: relative; z-index: 1; }
   @media (max-width: 720px) { .more-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 680px) {
+    .filter {
+      position: sticky; top: max(8px, env(safe-area-inset-top, 0px)); z-index: 10; width: auto; margin-bottom: 28px; padding: 4px;
+      background: color-mix(in srgb, var(--yf-surface) 82%, transparent); box-shadow: inset 0 0 0 1px var(--yf-line-2);
+      -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+    }
+    .filter > button { flex: 1 1 auto; height: 38px; padding: 0 6px; font-size: 13px; }
+    .filter > .is-on { background: var(--yf-text); color: var(--yf-bg); }
+    .more { margin-top: 48px; }
+    .more-tech { flex: 1 0 100%; }
+    .more-foot .yf-spacer { display: none; }
+  }
 </style>
 
 <script>
   const btns = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
   const secs = [...document.querySelectorAll<HTMLElement>('[data-filter-sec]')];
+  const bar = document.querySelector<HTMLElement>('[data-filter-bar]')!;
   btns.forEach((btn) => btn.addEventListener('click', () => {
     const f = btn.dataset.filter!;
+    // Filtered from the middle of the list (sticky bar on phones): back to the first match
+    const start = bar.previousElementSibling!.getBoundingClientRect().bottom + scrollY - 8;
+    const stuck = scrollY > start;
     btns.forEach((b) => {
       b.classList.toggle('is-on', b === btn);
       b.setAttribute('aria-pressed', String(b === btn));
@@ -122,6 +140,8 @@ const moreProjects = projects.filter((p) => !p.featured);
       const cards = [...sec.querySelectorAll<HTMLElement>('[data-group]')];
       cards.forEach((c) => { c.hidden = f !== 'all' && c.dataset.group !== f; });
       sec.hidden = cards.every((c) => c.hidden);
+      sec.classList.add('is-shown'); // may have been waiting for its scroll reveal
     }
+    if (stuck) scrollTo({ top: start, behavior: 'instant' });
   }));
 </script>
