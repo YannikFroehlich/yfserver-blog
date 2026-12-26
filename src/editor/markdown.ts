@@ -10,8 +10,13 @@ import StarterKit from '@tiptap/starter-kit';
 // Posts link their images relative to the Markdown file; the browser gets them from the public repo.
 const RELATIVE = '../../../assets/';
 const REPO = 'https://raw.githubusercontent.com/YannikFroehlich/yfserver-blog/main/src/assets/';
-export const imageUrl = (src: string) => src.startsWith(RELATIVE) ? REPO + src.slice(RELATIVE.length) : src;
-const imagePath = (src: string) => src.startsWith(REPO) ? RELATIVE + src.slice(REPO.length) : src;
+/** Path in the post -> URL of an image added in this browser. The repo shows it only after the save, and a few minutes late. */
+export const added = new Map<string, string>();
+export const assetPath = (slug: string, file: string) => `${RELATIVE}blog/${slug}/${file}`;
+export const imageUrl = (src: string) => added.get(src) ?? (src.startsWith(RELATIVE) ? REPO + src.slice(RELATIVE.length) : src);
+// Back again when an image is moved or copied inside the text
+const imagePath = (src: string) => src.startsWith(REPO) ? RELATIVE + src.slice(REPO.length)
+  : [...added].find(([, url]) => url === src)?.[0] ?? src;
 
 // The serializer escapes *, _ and the like, but not what turns the start of a line into a heading, a list or a rule
 const escapeLineStart = (md: string) => md.replace(/^(\d+)(?=[.)](?:\s|$))|^(?=#{1,6}(?:\s|$)|[-+](?:\s|$)|(?:-+|=+)\s*$)/gm, '$1\\');

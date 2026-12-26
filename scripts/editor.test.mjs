@@ -10,7 +10,7 @@ const issuer = 'https://auth.yfserver.de/realms/yfserver';
 const env = { OIDC_CLIENT_SECRET: 'test-secret', GITHUB_TOKEN: 'test-token' };
 const post = '---\ntitle: Test\ndescription: Text\ndate: 2026-12-26\ndraft: true\n---\n\nHällo\n';
 
-let claims, calls, ogStatus, putStatus, challenge;
+let claims, calls, files, challenge; // files: what exists on main besides the post
 globalThis.fetch = async (url, init = {}) => {
   calls.push({ url, ...init });
   if (url === `${issuer}/protocol/openid-connect/token`) {
@@ -20,18 +20,22 @@ globalThis.fetch = async (url, init = {}) => {
   }
   assert.ok(url.startsWith('https://api.github.com/'), url);
   assert.equal(init.headers.Authorization, 'Bearer test-token');
-  if (init.method === 'HEAD') return new Response(null, { status: ogStatus });
-  if (init.method === 'PUT') return Response.json({ content: { sha: 'new' } }, { status: putStatus });
-  return Response.json({ data: { repository: { object: { entries: [{ name: 'de', object: { entries: [{ name: 'a.md', object: { oid: '1', text: post } }] } }] } } } });
+  const { query, variables } = JSON.parse(init.body);
+  if (query.startsWith('mutation')) return Response.json({ data: { createCommitOnBranch: { commit: { file: { oid: 'new' } } } } });
+  if (query.includes('entries')) return Response.json({ data: { repository: { object: { entries: [{ name: 'de', object: { entries: [{ name: 'a.md', object: { oid: '1', text: post } }] } }] } } } });
+  const repository = { ref: { target: { oid: 'head' } } };
+  for (const [, alias, path] of query.matchAll(/(\w+): object\(expression: "main:([^"]+)"/g)) repository[alias] = files[path] ? { oid: files[path] } : null;
+  return Response.json({ data: { repository } });
 };
 beforeEach(() => {
   calls = [];
-  ogStatus = putStatus = 200;
+  files = { 'src/content/blog/de/a.md': '1' };
   claims = { iss: issuer, azp: 'yfserver-blog', resource_access: { 'yfserver-blog': { roles: ['editor'] } } };
 });
 
 const call = (path, { method = 'GET', cookie = '', headers = {}, body } = {}, e = env) =>
   onRequest({ env: e, request: new Request(`${origin}/api/editor/${path}`, { method, headers: { Cookie: cookie, ...headers }, body: body && JSON.stringify(body) }) });
+const commit = () => calls.map((c) => typeof c.body === 'string' && JSON.parse(c.body)).find((b) => b?.query?.startsWith('mutation'))?.variables.input;
 const cookies = (r) => r.headers.getSetCookie().filter((c) => !c.includes('Max-Age=0;')).map((c) => c.split(';')[0]).join('; ');
 
 async function signIn(state) {
@@ -77,24 +81,39 @@ test('missing, forged and expired sessions are rejected', async () => {
 test('a save becomes a commit on main', async () => {
   const r = await save({ sha: '1', text: post.replaceAll('\n', '\r\n') });
   assert.equal(r.status, 200);
-  const put = calls.at(-1), body = JSON.parse(put.body);
-  assert.ok(put.url.endsWith('/contents/src/content/blog/de/a.md'));
-  assert.equal(Buffer.from(body.content, 'base64').toString(), post);
-  assert.deepEqual([body.branch, body.sha], ['main', '1']);
+  const { branch, expectedHeadOid, fileChanges: { additions } } = commit();
+  assert.deepEqual([branch.branchName, expectedHeadOid, additions.length], ['main', 'head', 1]);
+  assert.equal(additions[0].path, 'src/content/blog/de/a.md');
+  assert.equal(Buffer.from(additions[0].contents, 'base64').toString(), post);
+  assert.deepEqual(await r.json(), { sha: 'new', text: post });
+});
+
+test('new images and the preview are part of the same commit', async () => {
+  const text = post.replace('draft: true', 'cover: ../../../assets/blog/a/cover.webp') + '\n![x](../../../assets/blog/a/x-1.webp)\n';
+  const images = { 'cover.webp': 'UklGRa', 'x-1.webp': 'UklGRb' };
+  assert.equal((await (await save({ sha: '1', text, images })).json()).error, 'og');
+  assert.equal((await (await save({ sha: '1', text, images: { 'cover.webp': 'UklGRa' }, og: 'iVBORw0KGgo' })).json()).error, 'image');
+  assert.equal(commit(), undefined);
+  assert.equal((await save({ sha: '1', text, images, og: 'iVBORw0KGgo' })).status, 200);
+  assert.deepEqual(commit().fileChanges.additions.map((f) => f.path),
+    ['src/content/blog/de/a.md', 'src/assets/blog/a/cover.webp', 'src/assets/blog/a/x-1.webp', 'public/og/blog/de-a.png']);
+  files['src/assets/blog/a/cover.webp'] = files['src/assets/blog/a/x-1.webp'] = files['public/og/blog/de-a.png'] = '2';
+  assert.equal((await save({ sha: '1', text })).status, 200);
 });
 
 test('other origins and paths outside the blog folder are rejected', async () => {
   for (const headers of [{}, { Origin: 'https://lunora.yfserver.de' }]) assert.equal((await save({}, headers)).status, 403);
-  for (const bad of [{ slug: '../../x' }, { slug: 'a/b' }, { slug: '' }, { lang: '..' }, { text: 1 }]) assert.equal((await save(bad)).status, 400);
-  assert.ok(!calls.some((c) => c.method === 'PUT'));
+  for (const bad of [{ slug: '../../x' }, { slug: 'a/b' }, { slug: '' }, { lang: '..' }, { text: 1 },
+    { images: { '../x.webp': 'UklGRa' } }, { images: { 'x.svg': 'UklGRa' } }, { images: { 'x.webp': 'PHN2Zz4' } }, { images: null }, { og: 'PHN2Zz4' }]) assert.equal((await save(bad)).status, 400);
+  assert.equal(commit(), undefined);
 });
 
 test('conflicts and posts that would stop the build are not saved', async () => {
-  putStatus = 409;
-  assert.equal((await save({})).status, 409);
+  for (const sha of [undefined, 'old']) assert.equal((await save({ sha })).status, 409);
+  files = {};
+  assert.equal((await save({ sha: '1' })).status, 409);
+  assert.equal(commit(), undefined);
   const live = post.replace('draft: true', 'cover: ./cover.webp');
-  ogStatus = 404;
-  assert.equal((await (await save({ text: live })).json()).error, 'og');
   assert.equal(check(live), null);
   assert.equal(check(post.replace('draft: true\n', '')), 'cover');
   assert.equal(check(post.replace('title: Test', 'title: A: B')), 'quotes');
