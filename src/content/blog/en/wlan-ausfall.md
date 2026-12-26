@@ -1,6 +1,6 @@
 ---
 title: My Most Annoying Server Outage – 50 Drops a Day
-description: The home server dropped off the Wi-Fi up to 50 times a day despite a perfect signal. How I narrowed down the cause and why the alerts had to be rebuilt as well.
+description: The home server dropped off the Wi-Fi up to 50 times a day despite a perfect signal. How I looked for the cause and why the alerts had to be rebuilt as well.
 date: 2026-12-26T11:00:00Z
 cover: ../../../assets/blog/wlan-ausfall/cover.webp
 project: homeserver
@@ -29,7 +29,7 @@ The laptop has a Realtek RTL8723BE. On a laptop running on battery it makes sens
 
 The next day it got worse. This time the system reported a working connection, but for 15 minutes not a single packet got through. For the apps that is the same as pulling the plug. On that day 41 of 1,322 checks failed for Lunora.
 
-The kernel log showed warnings about the card's memory access. That pointed to the next suspect: not only the card itself saves power, but also its link to the mainboard (PCIe ASPM). So I switched that off too. The whole solution is one line in `/etc/modprobe.d/rtl8723be.conf`, effective after a reboot:
+The kernel log showed warnings about the card's memory access. That pointed to the next suspect: not only the card itself saves power, but also its link to the mainboard (PCIe ASPM). So I switched that off too. The whole change is one line in `/etc/modprobe.d/rtl8723be.conf`, effective after a reboot:
 
 ```ini
 options rtl8723be fwlps=0 ips=0 swlps=0 aspm=0
@@ -43,11 +43,11 @@ The outage also showed how badly my alerts were built for exactly this case.
 
 **The alert could not get out.** Without internet the server cannot send a push message either. It now tries several times, and [healthchecks.io](https://healthchecks.io) also watches from outside.
 
-**Short dropouts were not failures.** The deployments now check first whether GitHub can be reached. If not, they skip the round instead of counting as failed.
+**Short dropouts looked like failures.** An alert now waits two and a half minutes and only speaks up if the problem is still there. The deployments also check first whether GitHub can be reached. If not, they skip the round instead of counting as failed.
 
 ## And now?
 
-It is not completely gone. Between 4 and 25 December there were 40 drops, half of them on a single day, 18 December. Why then, I do not know. On 13 of the 22 days, however, there were none at all.
+It is not completely gone, but no comparison to before. Between 4 and 25 December there were 32 drops, not counting restarts. 27 of them fell on just two days, 18 and 19 December. Why then, I do not know. On 16 of the 22 days there were none at all.
 
 A network cable would be the more thorough solution. For now the server stays on Wi-Fi, and the number of drops is shown in my portal and in the weekly report. The [status page](/en/status/) shows whether everything is up right now.
 

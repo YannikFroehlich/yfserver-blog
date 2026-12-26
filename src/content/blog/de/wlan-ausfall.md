@@ -1,6 +1,6 @@
 ---
 title: Mein nervigster Server-Ausfall – 50 Abbrüche am Tag
-description: Der Homeserver flog bis zu 50-mal am Tag aus dem WLAN, bei bestem Empfang. Wie ich die Ursache eingekreist habe und warum am Ende auch die Alarme umgebaut werden mussten.
+description: Der Homeserver flog bis zu 50-mal am Tag aus dem WLAN, bei bestem Empfang. Wie ich die Ursache gesucht habe und warum am Ende auch die Alarme umgebaut werden mussten.
 date: 2026-12-26T11:00:00Z
 cover: ../../../assets/blog/wlan-ausfall/cover.webp
 project: homeserver
@@ -29,7 +29,7 @@ Im Laptop steckt eine Realtek RTL8723BE. Bei einem Laptop im Akkubetrieb ist es 
 
 Am nächsten Tag kam es schlimmer. Diesmal zeigte das System eine bestehende Verbindung an, aber 15 Minuten lang ging kein einziges Paket durch. Für die Apps ist das dasselbe wie ein gezogener Stecker. An dem Tag schlugen bei Lunora 41 von 1.322 Prüfungen fehl.
 
-Im Kernel-Protokoll standen dazu Warnungen zum Speicherzugriff der Karte. Das sprach für den nächsten Verdächtigen: Nicht nur die Karte selbst spart Strom, sondern auch ihre Verbindung zum Mainboard (PCIe ASPM). Also habe ich auch das abgeschaltet. Die ganze Lösung ist eine Zeile in `/etc/modprobe.d/rtl8723be.conf`, die nach einem Neustart gilt:
+Im Kernel-Protokoll standen dazu Warnungen zum Speicherzugriff der Karte. Das sprach für den nächsten Verdächtigen: Nicht nur die Karte selbst spart Strom, sondern auch ihre Verbindung zum Mainboard (PCIe ASPM). Also habe ich auch das abgeschaltet. Die ganze Änderung ist eine Zeile in `/etc/modprobe.d/rtl8723be.conf`, die nach einem Neustart gilt:
 
 ```ini
 options rtl8723be fwlps=0 ips=0 swlps=0 aspm=0
@@ -43,11 +43,11 @@ Der Ausfall hat auch gezeigt, wie schlecht meine Alarme für genau diesen Fall g
 
 **Der Alarm kam nicht raus.** Ohne Internet kann der Server auch keine Push-Nachricht schicken. Er versucht es jetzt mehrmals, und von außen passt zusätzlich [healthchecks.io](https://healthchecks.io) auf.
 
-**Kurze Aussetzer waren keine Fehler.** Die Deployments prüfen jetzt zuerst, ob GitHub erreichbar ist. Wenn nicht, überspringen sie die Runde, statt als fehlgeschlagen zu gelten.
+**Kurze Aussetzer sahen aus wie Fehler.** Ein Alarm wartet jetzt zweieinhalb Minuten und meldet sich nur, wenn das Problem dann noch da ist. Die Deployments prüfen außerdem zuerst, ob GitHub erreichbar ist. Wenn nicht, überspringen sie die Runde, statt als fehlgeschlagen zu gelten.
 
 ## Und jetzt?
 
-Ganz weg ist es nicht. Zwischen dem 4. und dem 25. Dezember gab es 40 Abbrüche, die Hälfte davon an einem einzigen Tag, dem 18. Dezember. Warum gerade da, weiß ich nicht. An 13 der 22 Tage gab es dafür gar keinen.
+Ganz weg ist es nicht, aber kein Vergleich zu vorher. Zwischen dem 4. und dem 25. Dezember gab es 32 Abbrüche, Neustarts nicht mitgezählt. 27 davon fielen auf nur zwei Tage, den 18. und 19. Dezember. Warum gerade da, weiß ich nicht. An 16 der 22 Tage gab es gar keinen.
 
 Ein Netzwerkkabel wäre die gründlichere Lösung. Vorerst bleibt der Server aber im WLAN, und die Zahl der Abbrüche steht in meinem Portal und im wöchentlichen Bericht. Ob gerade alles läuft, zeigt die [Statusseite](/status/).
 

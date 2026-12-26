@@ -1,4 +1,4 @@
-Ich mache eine Ausbildung zum Fachinformatiker für Anwendungsentwicklung bei Solarlux in Melle. Davor war ich am Berufskolleg in Löhne und habe dort den Informationstechnischen Assistenten samt Fachhochschulreife gemacht.
+Zum Programmieren bin ich durch die Schule gekommen. Am Berufskolleg in Löhne habe ich den Informationstechnischen Assistenten samt Fachhochschulreife gemacht. Seit 2025 mache ich eine Ausbildung zum Fachinformatiker für Anwendungsentwicklung bei Solarlux in Melle.
 
 Neben der Ausbildung baue ich eigene Programme. Was daraus geworden ist, steht unter [Projekte](/projects/), und wie es dazu kam, im [Blog](/blog/).
 
@@ -15,6 +15,10 @@ Dabei lerne ich am meisten, weil ich alles einmal selbst in der Hand habe: die D
 ## Der Laptop in meinem Zimmer
 
 Meine Web-Apps laufen nicht in der Cloud, sondern auf einem [alten Laptop](/blog/homeserver/) mit knapp 8 GB RAM. Er steuert nebenbei auch mein Smart Home: Lampen, Klimagerät und Fernseher. Ob gerade alles läuft, zeigt die [Statusseite](/status/).
+
+## Wenn ich nicht programmiere
+
+Dann zocke ich, quer durch alles, zeichne auf dem Tablet oder höre Musik. Das merkt man auch den Projekten an: Unter den 21 sind mehrere Spiele, eine Zeichen-App und mit SongQuiz ein Musikquiz.
 
 ## Wie ich arbeite
 

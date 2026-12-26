@@ -1,4 +1,4 @@
-I am an apprentice software developer (Fachinformatiker für Anwendungsentwicklung) at Solarlux in Melle, Germany. Before that I went to a vocational college in Löhne, where I qualified as an information technology assistant and earned my university of applied sciences entrance qualification.
+I got into programming through school. At a vocational college in Löhne, Germany, I qualified as an information technology assistant and earned my university of applied sciences entrance qualification. Since 2025 I have been an apprentice software developer (Fachinformatiker für Anwendungsentwicklung) at Solarlux in Melle.
 
 Alongside the apprenticeship I build my own programs. The results are listed under [Projects](/en/projects/), and the [blog](/en/blog/) tells how they came about.
 
@@ -15,6 +15,10 @@ This is also how I learn the most, because I get to handle every part myself: th
 ## The laptop in my room
 
 My web apps do not run in the cloud but on an [old laptop](/en/blog/homeserver/) with just under 8 GB of RAM. It also runs my smart home: lamps, air conditioning and TV. The [status page](/en/status/) shows whether everything is up right now.
+
+## When I am not programming
+
+Then I play games of all kinds, draw on my tablet or listen to music. You can tell from the projects: among the 21 are several games, a drawing app and SongQuiz, a music quiz.
 
 ## How I work
 

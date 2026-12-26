@@ -1,13 +1,13 @@
 ---
 title: Von 2D zu 3D – wie YFStackyUp neu gebaut wurde
-description: Mein Turmbau-Spiel war fertig und lief. Trotzdem steht der Turm seit Version 2.0 in einer echten 3D-Welt. Was sich geändert hat, was bleiben durfte und wie ein Bot die Level testet.
+description: Mein Turmbau-Spiel lief, sah mir aber zu flach aus. Seit Version 2.0 steht der Turm in einer echten 3D-Welt. Was sich geändert hat, was bleiben durfte und wie ein Bot die Level testet.
 date: 2026-12-26T10:00:00Z
 cover: ../../../assets/blog/yfstackyup-3d/cover.webp
 project: yfstackyup
 tags: [Godot, Android, KI]
 ---
 
-In **YFStackyUp** gleitet ein Block über den Turm, man tippt, und was übersteht, fällt herunter. Das Spiel gibt es seit Anfang Oktober 2026 für Android. Es hatte Level, Missionen und einen Shop. Zu Weihnachten kam Version 2.0, und dafür wurde die komplette Darstellung neu gebaut.
+In **YFStackyUp** gleitet ein Block über den Turm, man tippt, und was übersteht, fällt herunter. Die erste Fassung für Android ist Anfang Oktober 2026 an zwei Tagen entstanden, mit Leveln, Missionen und Shop. Sie lief gut, sah mir aber zu flach aus. An Heiligabend kam Version 2.0, und dafür wurde die komplette Darstellung neu gebaut.
 
 ![Links Version 1 mit flachem Turm, rechts Version 2.0 mit Turm und Landschaft in 3D](../../../assets/blog/yfstackyup-3d/vorher-nachher.webp)
 
@@ -46,6 +46,6 @@ Gebaut wurde die neue Version mit Claude Opus 5.6. Wie so etwas bei mir abläuft
 
 - **Regeln und Bild trennen.** Das hat schon bei [Labryothek](/blog/labryothek/) den Wechsel auf eine neue Engine möglich gemacht. Hier war es dasselbe.
 - **Der Spielstand ist heilig.** Ein schöneres Spiel nützt nichts, wenn nach dem Update der Rekord weg ist.
-- **Eine zweite Achse ändert mehr als die Optik.** Neue Regeln wie die drehende Kamera sind erst dadurch möglich geworden.
+- **Eine zweite Achse ändert mehr als die Optik.** Angefangen hat es damit, dass mir das Spiel zu flach aussah. Neue Regeln wie die drehende Kamera sind erst dadurch möglich geworden.
 
 YFStackyUp gibt es kostenlos im [YFAppstore](https://apps.yfserver.de/#/de.yfserver.stackyup).

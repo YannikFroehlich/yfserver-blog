@@ -1,13 +1,13 @@
 ---
 title: From 2D to 3D – How YFStackyUp Was Rebuilt
-description: My tower building game was finished and working. Since version 2.0 the tower stands in a real 3D world anyway. What changed, what was allowed to stay and how a bot tests the levels.
+description: My tower building game worked but looked too flat to me. Since version 2.0 the tower stands in a real 3D world. What changed, what was allowed to stay and how a bot tests the levels.
 date: 2026-12-26T10:00:00Z
 cover: ../../../assets/blog/yfstackyup-3d/cover.webp
 project: yfstackyup
 tags: [Godot, Android, AI]
 ---
 
-In **YFStackyUp** a block glides across the tower, you tap, and whatever sticks out falls off. The game has been available for Android since early October 2026. It had levels, missions and a shop. Version 2.0 arrived for Christmas, and for that the entire presentation was rebuilt.
+In **YFStackyUp** a block glides across the tower, you tap, and whatever sticks out falls off. The first version for Android was made on two days in early October 2026, with levels, missions and a shop. It ran well but looked too flat to me. Version 2.0 arrived on Christmas Eve, and for that the entire presentation was rebuilt.
 
 ![Version 1 with a flat tower on the left, version 2.0 with tower and landscape in 3D on the right](../../../assets/blog/yfstackyup-3d/vorher-nachher.webp)
 
@@ -46,6 +46,6 @@ The new version was built with Claude Opus 5.6. How that works for me is describ
 
 - **Keep rules and picture apart.** That already made the move to a new engine possible for [Labryothek](/en/blog/labryothek/). It was the same here.
 - **The save file is sacred.** A prettier game is no use if your record is gone after the update.
-- **A second axis changes more than the looks.** New rules like the turning camera only became possible because of it.
+- **A second axis changes more than the looks.** It started because the game looked too flat to me. New rules like the turning camera only became possible because of it.
 
 YFStackyUp is free in [YFAppstore](https://apps.yfserver.de/#/de.yfserver.stackyup).

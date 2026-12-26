@@ -34,7 +34,7 @@ export const t = {
     about: {
       title: 'Moin, ich bin Yannik.',
       tagline: 'Azubi zum Fachinformatiker, Selbermacher und Betreiber eines Laptops, der ein Server sein muss.',
-      teaser: 'Wer hier schreibt, warum ich meine Programme lieber selbst baue und womit ich arbeite.',
+      teaser: 'Wie ich zum Programmieren gekommen bin, warum ich so viel selbst baue und was ich sonst gern mache.',
       more: 'Mehr über mich',
     },
     contactTitle: 'Kontakt',
@@ -158,7 +158,7 @@ export const t = {
     about: {
       title: 'Hi, I am Yannik.',
       tagline: 'Apprentice software developer, do-it-yourselfer and operator of a laptop that has to be a server.',
-      teaser: 'Who writes here, why I prefer to build my own programs and what I work with.',
+      teaser: 'How I got into programming, why I build so much myself and what else I like to do.',
       more: 'More about me',
     },
     contactTitle: 'Contact',
