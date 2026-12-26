@@ -103,6 +103,8 @@ const tiles = [
   .year-top li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--yf-line); }
   .year-note { margin-top: 48px; font-size: 13px; }
   @media (max-width: 680px) {
+    .year-tiles { gap: 10px; margin-top: 0; }
+    .year-new ul a, .year-new ul span { padding: 8px 14px; }
     .year-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .year-narrow { display: inline; }
     .year-new > li { grid-template-columns: minmax(0, 1fr); gap: 8px; }

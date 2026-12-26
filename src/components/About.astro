@@ -157,4 +157,12 @@ const portrait = Object.values(import.meta.glob<{ default: ImageMetadata }>('../
     .career li { grid-template-columns: 18px 1fr; gap: 4px 12px; }
     .career .when, .career .career-main { grid-column: 2; }
   }
+  @media (max-width: 680px) {
+    .about-head { gap: 20px; }
+    .portrait { width: 104px; height: 104px; }
+    .sec { margin-top: 52px; }
+    .panel { padding: 2px 18px; }
+    .stack-grid { gap: 10px; }
+    .stack-card { padding: 16px 18px; border-radius: 18px; }
+  }
 </style>
