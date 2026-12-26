@@ -29,7 +29,7 @@ type Props =
   | { kind: 'project'; lang: Lang; alt: string; project: Project; entry?: CollectionEntry<'projects'>; relatedPosts: CollectionEntry<'blog'>[] };
 
 export async function getStaticPaths() {
-  const all = (await getCollection('blog', (p) => import.meta.env.DEV || !p.data.draft))
+  const all = (await getCollection('blog', (p) => !p.data.draft || (import.meta.env.DEV && !!p.data.cover)))
     .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
   const texts = await getCollection('projects');
   const has = (lang: Lang, slug: string) => all.some((p) => p.id === `${lang}/${slug}`);
