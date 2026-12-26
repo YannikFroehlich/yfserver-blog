@@ -11,12 +11,13 @@ const s = t[lang];
 const top = projects.filter((p) => p.top);
 const withPage = projects.filter((p) => p.featured).length;
 const readingTime = (body?: string) => Math.max(1, Math.round((body ?? '').split(/\s+/).length / 200));
+const role = s.role.split(' · ');
 let i = 0;  // entrance order
 ---
 <section class="hero">
   <p class="yf-eyebrow hero-pill yf-rise" style={`--i:${++i}`}>
     <span class="hero-dot" aria-hidden="true"></span>
-    <span>{s.role}</span>
+    <span>{role.slice(0, -1).join(' · ')}<span class="yf-hide-sm"> · {role.at(-1)}</span></span>
   </p>
   <h1 class="yf-rise" style={`--i:${++i}`}>{site.name}</h1>
   <p class="intro yf-rise" style={`--i:${++i}`}>{s.intro}</p>
@@ -39,7 +40,7 @@ let i = 0;  // entrance order
     <a class="stat-tile" href={url(lang, 'blog')}>
       <span class="stat-label">{s.stats.blog}</span>
       <b class="stat-val">{posts.length}</b>
-      <small class="stat-sub">{posts[0] ? `${s.stats.blogSub} · ${formatDate(lang, posts[0].data.date, true)}` : s.stats.blogSub}</small>
+      <small class="stat-sub">{s.stats.blogSub}{posts[0] && <span class="yf-hide-sm"> · {formatDate(lang, posts[0].data.date, true)}</span>}</small>
     </a>
     <a class="stat-tile" href={url(lang, 'status')} data-hero-status
       data-ok={s.statusOk}
@@ -62,7 +63,7 @@ let i = 0;  // entrance order
     <div class="post-grid">
       {posts.slice(0, 3).map((p) => (
         <article class="post-card">
-          <Image class="post-card-cover" src={p.data.cover} alt="" widths={[320, 480, 800]} sizes="(max-width: 720px) 112px, 310px" />
+          <Image class="post-card-cover" src={p.data.cover} alt="" widths={[320, 480, 800]} sizes="(max-width: 720px) 200px, 310px" />
           <div class="post-card-body">
             <time datetime={p.data.date.toISOString()}>{formatDate(lang, p.data.date, true)} · {readingTime(p.body)} {s.minutes}</time>
             <h3><a href={url(lang, `blog/${p.id.split('/')[1]}`)}>{p.data.title}</a></h3>
@@ -80,7 +81,7 @@ let i = 0;  // entrance order
     <h2 class="sec-h">{s.featured}</h2>
     <a class="yf-link yf-small" href={url(lang, 'projects')}>{s.allProjects(projects.length)}</a>
   </div>
-  <div class="yf-grid">
+  <div class="yf-grid swipe">
     {top.map((p, idx) => <ProjectCard lang={lang} p={p} wide={idx === 0} />)}
   </div>
 </section>
@@ -224,6 +225,23 @@ let i = 0;  // entrance order
     .post-card p { display: none; }
     .about-card { flex-direction: column; align-items: flex-start; padding: 22px 20px; }
     .contact-card { padding: 38px 20px; }
+  }
+  @media (max-width: 680px) {
+    .hero { padding-top: 24px; }
+    .hero-pill { font-size: 12.5px; }
+    .hero h1 { margin: 18px 0 14px; font-size: clamp(40px, 13.2vw, 68px); }
+    .intro { font-size: 16.5px; line-height: 1.58; }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; margin-top: 24px; }
+    .actions .is-primary { grid-column: 1 / -1; }
+    .stats-grid { gap: 10px; margin-top: 28px; }
+    .stat-tile { padding: 13px 14px; }
+    .stat-val-status { font-size: 13.5px; line-height: 1.35; gap: 7px; }
+    .year-link { margin-top: 8px; padding: 10px 0; }
+    .sec { margin-top: 52px; }
+    .sec-h { font-size: 19px; font-weight: 600; letter-spacing: -.025em; color: var(--yf-text); }
+    .sec-row { margin-bottom: 8px; }
+    .sec-row .yf-link { padding: 10px 0; }
+    .contact-actions { display: grid; justify-content: stretch; }
   }
 </style>
 

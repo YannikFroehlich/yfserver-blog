@@ -6,12 +6,21 @@ import { imprint } from '../imprint';
 interface Props { lang: Lang; title: string; description?: string; alt: string; progress?: boolean; wide?: boolean; active?: 'projects' | 'apps' | 'blog' | 'about'; image?: string; glow?: string; internal?: boolean }
 const { lang, title, description, alt, progress = false, wide = false, active, image = `/og-${lang}.png`, glow, internal = false } = Astro.props;
 const s = t[lang];
+const isHome = Astro.url.pathname === url(lang);
+// Icons of the tab bar on phones (24x24, stroke)
+const icons = {
+  home: 'M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z',
+  projects: 'M4 5h7v6H4zM13 5h7v6h-7zM4 13h7v6H4zM13 13h7v6h-7z',
+  apps: 'M8 3h8a1.5 1.5 0 0 1 1.5 1.5v15A1.5 1.5 0 0 1 16 21H8a1.5 1.5 0 0 1-1.5-1.5v-15A1.5 1.5 0 0 1 8 3zM11 18h2',
+  blog: 'M6 3h8l4 4v14H6zM9.5 11h5M9.5 15h5',
+  about: 'M12 11.5a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5a7.5 7.5 0 0 1 15 0',
+};
 ---
 <!doctype html>
 <html lang={lang}>
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{title}</title>
   {/* internal: not for visitors, so not in search engines and without statistics */}
   {internal && <meta name="robots" content="noindex">}
@@ -59,9 +68,11 @@ const s = t[lang];
     <header class="yf-top yf-rise" style="--i:0">
       <a class="yf-mark" href={url(lang)}>yfserver<span>.</span></a>
       <span class="yf-spacer"></span>
-      <nav class="top-links" aria-label={s.menu}>
+      {/* On phones this is a tab bar at the bottom of the screen (not in the editor, which has its own bar there) */}
+      <nav class:list={['top-links', { 'is-off-sm': internal }]} aria-label={s.menu}>
+        <a class:list={['yf-nav nav-home', { 'is-on': isHome }]} aria-current={isHome ? 'page' : undefined} href={url(lang)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons.home} /></svg>{s.home}</a>
         {(['projects', 'apps', 'blog', 'about'] as const).map((k) => (
-          <a class:list={['yf-nav', { 'is-on': active === k }]} aria-current={active === k ? 'true' : undefined} href={url(lang, k)}>{s.nav[k]}</a>
+          <a class:list={['yf-nav', { 'is-on': active === k }]} aria-current={active === k ? 'true' : undefined} href={url(lang, k)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[k]} /></svg>{s.nav[k]}</a>
         ))}
       </nav>
       <nav class="yf-seg" aria-label={s.language}>
@@ -72,14 +83,17 @@ const s = t[lang];
     </header>
     <div class:list={[{ 'yf-narrow': !wide }]}><slot /></div>
     <footer class="yf-foot">
-      <span style="display: flex; gap: 18px; flex-wrap: wrap; align-items: center"><span>© {new Date().getFullYear()} {site.name}</span><a class="foot-status" href={url(lang, 'status')} hidden data-ok={s.statusOk} data-some={s.statusSome(1, 2).replace('1', '{d}').replace('2', '{t}')} data-unknown={s.statusUnknown}><span class="yf-dot"></span><span></span></a></span>
-      <span style="display: flex; gap: 18px; flex-wrap: wrap"><a href="https://apps.yfserver.de">apps.yfserver.de</a><a href="https://my.yfserver.de">my.yfserver.de</a><a href={`mailto:${site.email}`}>{site.email}</a><a href={site.github}>GitHub</a>{imprint && <><a href={url(lang, 'impressum')}>{s.imprint}</a><a href={url(lang, 'datenschutz')}>{s.privacy}</a><button type="button" data-yf-consent>{s.cookies}</button></>}</span>
+      <span class="foot-me"><span>© {new Date().getFullYear()} {site.name}</span><a class="foot-status" href={url(lang, 'status')} hidden data-ok={s.statusOk} data-some={s.statusSome(1, 2).replace('1', '{d}').replace('2', '{t}')} data-unknown={s.statusUnknown}><span class="yf-dot"></span><span></span></a></span>
+      <span class="foot-links"><a href="https://apps.yfserver.de">apps.yfserver.de</a><a href="https://my.yfserver.de">my.yfserver.de</a><a href={`mailto:${site.email}`}>{site.email}</a><a href={site.github}>GitHub</a>{imprint && <><a href={url(lang, 'impressum')}>{s.imprint}</a><a href={url(lang, 'datenschutz')}>{s.privacy}</a><button type="button" data-yf-consent>{s.cookies}</button></>}</span>
     </footer>
   </div>
   <style is:global>
     .yf-narrow { max-width: 680px; }
     .yf-top { gap: 10px; }
     .top-links { display: flex; gap: 10px; }
+    .top-links svg, .nav-home { display: none; }
+    .foot-me, .foot-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .foot-me { align-items: center; }
     .yf-top .yf-nav { padding: 6px 12px; border-radius: 999px; transition: background .3s var(--yf-ease), color .3s; }
     .yf-top .yf-nav:hover { background: var(--yf-soft); color: var(--yf-text); }
     .yf-top .yf-nav.is-on { background: var(--yf-soft); color: var(--yf-text); box-shadow: inset 0 0 0 1px var(--yf-line); }
@@ -119,13 +133,87 @@ const s = t[lang];
     .code-copy:hover { color: var(--yf-text); border-color: color-mix(in srgb, var(--yf-text) 28%, transparent); }
     .code-copy.is-done { color: var(--yf-ok); border-color: color-mix(in srgb, var(--yf-ok) 40%, var(--yf-line-2)); }
     @media (hover: none) { .code-copy { opacity: 1; } }
+    /* viewport-fit=cover: keep clear of the notch in landscape */
+    body.yf-page { padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+    /* Touch: a tap must not leave a card stuck in its hover state, it gives way under the finger instead */
+    @media (hover: none) {
+      :is(.yf-app, .stat-tile, .post-card, .more-card, .blog-hero, .blog-card, .post-nav-card, .shots a):hover { transform: none !important; box-shadow: none !important; }
+      :is(.yf-app, .stat-tile, .post-card, .more-card, .blog-hero, .blog-card, .post-nav-card, .shots a):active { transform: scale(.98) !important; transition-duration: .15s; }
+    }
+
+    /* Phones. "body.yf-page" outranks the design system and the styles of the components. */
     @media (max-width: 680px) {
-      /* Phones: the links get their own row under logo, language and theme */
-      .yf-top { flex-wrap: wrap; gap: 10px 6px; height: auto; padding: 16px 0 0; }
-      .top-links { order: 1; flex: 1 0 100%; justify-content: space-between; gap: 4px; }
-      .yf-top .yf-nav { padding: 6px 12px; }
+      body.yf-page { --tabs: calc(60px + max(10px, env(safe-area-inset-bottom, 0px))); }
+      .yf-top { gap: 6px; height: 64px; animation: none; } /* an animation here would tie the fixed tab bar to the header */
+      .yf-top .yf-seg > a { padding: 8px 12px; }
+      .yf-top .yf-icon-btn { width: 40px; height: 40px; margin-right: -10px; }
+
+      /* Tab bar: floats at the bottom, slides away while scrolling down */
+      .top-links {
+        position: fixed; z-index: 20; left: 12px; right: 12px; bottom: max(10px, env(safe-area-inset-bottom, 0px));
+        max-width: 440px; margin: 0 auto; padding: 5px; gap: 2px;
+        border-radius: 22px; border: 1px solid var(--yf-line-2);
+        background: color-mix(in srgb, var(--yf-surface) 88%, transparent);
+        -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5);
+        box-shadow: 0 10px 34px -10px rgb(0 0 0 / .35);
+        transition: translate .45s var(--yf-ease);
+        view-transition-name: tabs;
+      }
+      .top-links.is-away:not(:has(:focus-visible)) { translate: 0 calc(100% + 24px + env(safe-area-inset-bottom, 0px)); }
+      .top-links.is-off-sm { display: none; }
+      .yf-top .yf-nav {
+        flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+        height: 48px; padding: 0; border-radius: 17px; font-size: 11px; font-weight: 500; letter-spacing: -.01em; white-space: nowrap;
+      }
+      .yf-top .yf-nav.is-on { box-shadow: none; background: color-mix(in srgb, var(--yf-text) 9%, transparent); }
+      .yf-top .yf-nav:active { background: color-mix(in srgb, var(--yf-text) 13%, transparent); }
+      .top-links svg { display: block; width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+      /* Shorter, lighter entrance: blur is expensive, and long lists should not trickle in */
+      body.yf-page .yf-rise:not(.yf-top) { --rise-filter: none; animation-duration: .55s; animation-delay: calc(min(var(--i, 0), 6) * 40ms); }
+      /* The cards sit on a plain background, so the blur behind them only costs frames while scrolling */
+      body.yf-page :is(.yf-app, .stat-tile, .more-card, .blog-hero, .blog-card, .change, .status-row, .panel, .stack-card, .contact-card) { -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+      body.yf-page .yf-head { padding: 28px 0; }
+      body.yf-page .yf-head h1 { font-size: clamp(34px, 10.5vw, 44px); overflow-wrap: break-word; hyphens: auto; }
+      body.yf-page .yf-head .yf-sub { font-size: 16px; }
+
+      /* Targets for a thumb */
+      body.yf-page .yf-btn.is-inline { height: 44px; }
+      body.yf-page a.yf-chip { padding: 6px 12px; font-size: 12.5px; }
+      body.yf-page .yf-back { padding: 10px 16px 10px 13px; }
+
+      /* No column for the arrow that only shows on hover: the text gets the room */
+      body.yf-page .yf-app { grid-template-columns: 44px minmax(0, 1fr); padding: 18px 18px 16px; }
+      body.yf-page .yf-app-go { display: none; }
+      body.yf-page .yf-app-foot { margin-top: 14px; }
+
+      /* Side-scrolling row, the next card peeks in */
+      body.yf-page .swipe {
+        display: flex; gap: 12px; margin-inline: -16px; padding: 2px 16px;
+        overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; scrollbar-width: none;
+      }
+      body.yf-page .swipe > * { flex: 0 0 86%; scroll-snap-align: start; }
+      body.yf-page .swipe::-webkit-scrollbar { display: none; }
+
+      body.yf-page .yf-post { margin-inline: -12px; padding: 14px 12px; }
+      .yf-prose :is(ul, ol) { padding-left: 22px; }
       .yf-prose table { font-size: 13.5px; }
       .yf-prose :is(th, td) { padding: 8px 6px; }
+
+      body.yf-page .yf-foot { display: block; margin: 56px 0 calc(var(--tabs) + 24px); }
+      .foot-me { justify-content: space-between; gap: 10px; }
+      .foot-links { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; margin-top: 12px; }
+      .foot-links > * { padding: 11px 0 !important; text-align: left; }
+      body.yf-page .yf-consent { bottom: calc(var(--tabs) + 10px); padding: 16px 18px; font-size: 13.5px; }
+    }
+    /* Same as in the design system, only the blur can be switched off. A second name would replay the entrance of the
+       whole page when a phone is turned to landscape. */
+    @keyframes yf-rise { from { opacity: .01; transform: translateY(12px); filter: var(--rise-filter, blur(8px)); } }
+    /* Pages fade into each other like in an app, the tab bar stays where it is */
+    @media (max-width: 680px) and (prefers-reduced-motion: no-preference) {
+      @view-transition { navigation: auto; }
+      ::view-transition-group(root) { animation-duration: .2s; }
     }
   </style>
   <script>
@@ -157,6 +245,26 @@ const s = t[lang];
         }
       }).catch(() => {});
     }
+
+    // Phones: the tab bar makes room while reading down and is back with the first move up (or at the end of the page).
+    const tabs = document.querySelector<HTMLElement>('.top-links');
+    let lastY = scrollY;
+    addEventListener('scroll', () => {
+      const y = scrollY;
+      if (Math.abs(y - lastY) < 8) return;
+      tabs?.classList.toggle('is-away', y > lastY && y > 120 && y + innerHeight < document.documentElement.scrollHeight - 60);
+      lastY = y;
+    }, { passive: true });
+
+    // The browser bar follows the theme button, not only the system setting.
+    const bars = [...document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')];
+    const [light, dark] = bars.map((m) => m.content);
+    const syncBars = () => {
+      const theme = document.documentElement.dataset.theme;
+      bars.forEach((m, i) => { m.content = theme === 'light' ? light : theme === 'dark' ? dark : [light, dark][i]; });
+    };
+    syncBars();
+    new MutationObserver(syncBars).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
     // Progressive scroll reveal for [data-reveal] elements.
     const revealEls = [...document.querySelectorAll<HTMLElement>('[data-reveal]')];
