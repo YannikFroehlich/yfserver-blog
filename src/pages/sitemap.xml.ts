@@ -9,6 +9,8 @@ export const GET: APIRoute = async ({ site }) => {
   const paths = langs.flatMap((lang) => [
     url(lang),
     url(lang, 'blog'),
+    url(lang, 'projects'),
+    url(lang, 'about'),
     url(lang, 'apps'),
     url(lang, 'changelog'),
     url(lang, 'status'),

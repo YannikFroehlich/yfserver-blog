@@ -1,0 +1,127 @@
+---
+// /projects/: every project, featured ones with a screenshot, the rest compact, one filter for both.
+import { t, url, type Lang } from '../i18n';
+import { projects, type Project } from '../data/projects';
+import ProjectCard from './ProjectCard.astro';
+import StoreBadge from './StoreBadge.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t[lang];
+// The filter has one "Web" button for the web apps on the home server and the other web projects.
+const filterGroup = (p: Project) => (p.group === 'server' ? 'web' : p.group);
+const groups = ['web', 'windows', 'android', 'games'] as const;
+const featured = projects.filter((p) => p.featured);
+const moreProjects = projects.filter((p) => !p.featured);
+---
+<header class="yf-head">
+  <h1 class="yf-rise" style="--i:1">{s.nav.projects}</h1>
+  <p class="yf-sub yf-rise" style="--i:2">{s.projectsTagline(projects.length)}</p>
+  <div class="yf-seg filter yf-rise" style="--i:3" role="group" aria-label={s.filterProjects} data-filter-bar>
+    <button type="button" aria-pressed="true" class="is-on" data-filter="all">{s.all}</button>
+    {groups.map((g) => <button type="button" aria-pressed="false" data-filter={g}>{s.groups[g]}</button>)}
+  </div>
+</header>
+
+<section class="yf-rise" style="--i:4" data-filter-sec>
+  <h2 class="sec-h">{s.withPage}</h2>
+  <div class="yf-grid">
+    {featured.map((p, i) => <ProjectCard lang={lang} p={p} wide={i === 0} group={filterGroup(p)} />)}
+  </div>
+</section>
+
+<section class="more" data-filter-sec data-reveal>
+  <h2 class="sec-h">{s.more}</h2>
+  <div class="more-grid">
+    {moreProjects.map((p) => {
+      const primaryHref = p.live ?? p.repo;
+      return (
+      <article class:list={['more-card', { 'is-link': !!primaryHref }]} data-group={filterGroup(p)}>
+        <div class="more-top">
+          {primaryHref ? (
+            <a class="more-name" href={primaryHref}>{p.name} <span class="more-arr" aria-hidden="true">↗</span></a>
+          ) : (
+            <span class="more-name">{p.name}</span>
+          )}
+          <span class="more-group">{s.groups[p.group]}</span>
+        </div>
+        <p class="more-desc">{p.summary[lang]}</p>
+        <div class="more-foot">
+          <span class="more-tech">{p.tech.join(' · ')}</span>
+          <span class="yf-spacer"></span>
+          <span class="more-chips">
+            <StoreBadge lang={lang} store={p.store} win={p.win} />
+            {p.live && p.repo && <a class="yf-chip" href={p.repo}>{s.code}</a>}
+          </span>
+        </div>
+      </article>
+      );
+    })}
+  </div>
+</section>
+
+<style>
+  .filter { margin-top: 28px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .sec-h { margin: 0 0 18px; font-size: 13px; font-weight: 500; letter-spacing: .02em; color: var(--yf-muted); }
+  .more { margin-top: 64px; }
+  [data-filter-sec][hidden] { display: none; }
+  .more-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .more-card {
+    position: relative;
+    display: flex; flex-direction: column; gap: 8px;
+    padding: 18px 20px 16px;
+    border-radius: 16px;
+    border: 1px solid var(--yf-line);
+    background: color-mix(in srgb, var(--yf-surface) 64%, transparent);
+    -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+    transition: transform .45s var(--yf-ease), border-color .35s, box-shadow .45s var(--yf-ease);
+  }
+  .more-card[hidden] { display: none; }
+  .more-card.is-link:hover {
+    transform: translateY(-2px);
+    border-color: var(--yf-line-2);
+    box-shadow: var(--yf-shadow);
+  }
+  .more-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .more-name {
+    font-weight: 600; font-size: 15.5px; letter-spacing: -.02em;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  a.more-name::after { content: ''; position: absolute; inset: 0; z-index: 0; }
+  .more-arr {
+    color: var(--yf-faint); font-size: 13px;
+    transition: transform .4s var(--yf-ease), color .3s;
+  }
+  .more-card:hover .more-arr { transform: translate(2px, -2px); color: var(--yf-text); }
+  .more-group {
+    font-size: 11.5px; color: var(--yf-faint);
+    padding: 2px 8px; border-radius: 999px;
+    background: var(--yf-soft); white-space: nowrap;
+  }
+  .more-desc { margin: 0; color: var(--yf-muted); font-size: 13.5px; line-height: 1.5; }
+  .more-foot {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    margin-top: auto; padding-top: 10px;
+    border-top: 1px solid var(--yf-line);
+  }
+  .more-tech { color: var(--yf-faint); font-size: 12px; }
+  .more-chips { display: inline-flex; flex-wrap: wrap; gap: 6px; position: relative; z-index: 1; }
+  @media (max-width: 720px) { .more-grid { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  const btns = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+  const secs = [...document.querySelectorAll<HTMLElement>('[data-filter-sec]')];
+  btns.forEach((btn) => btn.addEventListener('click', () => {
+    const f = btn.dataset.filter!;
+    btns.forEach((b) => {
+      b.classList.toggle('is-on', b === btn);
+      b.setAttribute('aria-pressed', String(b === btn));
+    });
+    for (const sec of secs) {
+      const cards = [...sec.querySelectorAll<HTMLElement>('[data-group]')];
+      cards.forEach((c) => { c.hidden = f !== 'all' && c.dataset.group !== f; });
+      sec.hidden = cards.every((c) => c.hidden);
+    }
+  }));
+</script>

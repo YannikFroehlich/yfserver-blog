@@ -17,6 +17,8 @@ export const collections = {
       project: z.string().optional(),
     }),
   }),
+  // Text of /about/, one file per language: src/content/about/<de|en>.md
+  about: defineCollection({ loader: glob({ pattern: '*.md', base: './src/content/about' }) }),
   // Detail text of featured projects; name, summary, tech and links live in src/data/projects.ts
   projects: defineCollection({ loader: glob({ pattern: '*/*.md', base: './src/content/projects' }) }),
 };
