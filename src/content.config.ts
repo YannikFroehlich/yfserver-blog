@@ -11,11 +11,11 @@ export const collections = {
       title: z.string(),
       description: z.string(),
       date: z.coerce.date(),
-      cover: image(), // required: python scripts/cover.py
+      cover: image().optional(), // python scripts/cover.py; only a draft may miss it
       draft: z.boolean().default(false),
       tags: z.array(z.string()).default([]),
       project: z.string().optional(),
-    }),
+    }).refine((p) => p.draft || p.cover, { message: 'cover is required unless the post is a draft', path: ['cover'] }),
   }),
   // Text of /about/, one file per language: src/content/about/<de|en>.md
   about: defineCollection({ loader: glob({ pattern: '*.md', base: './src/content/about' }) }),
