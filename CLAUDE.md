@@ -4,14 +4,15 @@ Portfolio and blog at **yfserver.de** (German `/`, English `/en/`). Astro, stati
 
 ## Where things are
 
-- `src/data/projects.ts`: all projects (name, de/en summary, tech, links, group, `featured`), tech stack and career list (empty list hides the section).
+- `src/data/projects.ts`: all projects (name, de/en summary, tech, links, group, `featured`, `top`), tech stack and career list (empty list hides the section). `featured` = has a detail page and a large card on `/projects/`; `top` = also on the home page (five projects, the first one gets the wide card).
   - `name` is always the exact GitHub repo name (exception: the homeserver card, its repo `yfserver-infra` is private).
   - `repo` only for public repos; private ones show "Code privat".
   - Claims in summaries must come from the project's README or code, not guesses.
 - Screenshots: `public/screens/<slug>-<n>.webp` (16:9, 1600x900, dark mode), captions in the project's `screens` list in `projects.ts`. Taken from local demo instances with fictional data or as a guest, never from real accounts (personal data). After adding screenshots run `python scripts/screens.py`: it writes the 800 px copies (`<name>-800.webp`) the gallery's `srcset` serves to phones.
 - `src/content/projects/<de|en>/<slug>.md`: text of the detail page `/projects/<slug>/`, only for `featured` projects. Icons in `public/icons/`.
 - `src/content/blog/<de|en>/<slug>.md`: posts under `/blog/<slug>/`. Same file name in both folders = translations. `draft: true` hides a post in the build. Every post needs a `cover` in the frontmatter (the build fails without one), shown in the post and in the list: `python scripts/cover.py <slug> <#color> <image> [<image>]` builds it from screenshots or app icons as `src/assets/blog/<slug>/cover.webp`, the same file for both languages. Images: put them in `src/assets/blog/<slug>/` and link them in Markdown with a relative path; Astro hashes and compresses them, a click opens the large view with the alt text as caption. Screenshots only with sample data.
-- `src/pages/[...path].astro`: every route in one file; `src/components/Home.astro`: the portfolio home page; `src/layouts/Base.astro`: header, footer, language switch.
+- `src/pages/[...path].astro`: every route in one file; `src/components/Home.astro`: the home page (latest posts, `top` projects, contact; keep `id="projects"`, my.yfserver.de and apps.yfserver.de link to it); `src/components/Projects.astro`: `/projects/`, all projects with the platform filter; `src/layouts/Base.astro`: header, footer, language switch.
+- `/about/` (`src/components/About.astro`): text in `src/content/about/<de|en>.md`, below it career and tech stack from `projects.ts`. The photo goes to `src/assets/about/portrait.webp` (or `.jpg`, `.png`; square, at least 800 px); without it the initials are shown.
 - Large view of images (project screenshots, posts, `/apps/`): `public/yfserver/yf-lightbox.js` from the design system; which links open it is in `[...path].astro`.
 - `src/i18n.ts`: UI strings for both languages, name, contact e-mail, GitHub link.
 - `public/_redirects`: Cloudflare Pages redirects (old URLs).
@@ -29,4 +30,5 @@ Portfolio and blog at **yfserver.de** (German `/`, English `/en/`). Astro, stati
 
 - Every user-facing text exists in German and English.
 - Styling comes from the yfserver design system in `public/yfserver/` (copy of `yfsrv1/design/`, see its README). No new colors outside the `--yf-*` tokens. Files from `public/` are linked through `asset()` (`src/asset.ts`), which appends a content hash (`?v=`), so a changed file gets a new URL by itself; use it for every new link to a file in `public/`.
+- Text about the owner (`/about/`, first-person posts) only states what they said or what README, code and Git show. No invented hobbies, feelings or motives.
 - Personal data on the page is limited to what the user approved: name, contact e-mail `kontakt@yfserver.de`, GitHub, and the career list (secondary schools and the apprenticeship at Solarlux GmbH, Melle, as the user provided them). No phone or birth date. The postal address appears only on `/impressum/` and `/datenschutz/` and is never written into this public repo: it comes from the Cloudflare Pages build variable `IMPRINT_ADDRESS` (`src/imprint.ts`); without it, the two pages and their footer links are not built.

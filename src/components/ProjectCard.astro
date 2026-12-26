@@ -1,0 +1,85 @@
+---
+// Large card with a screenshot for a featured project, used on the home page and on /projects/.
+import { t, url, type Lang } from '../i18n';
+import { asset } from '../asset';
+import type { Project } from '../data/projects';
+import StoreBadge from './StoreBadge.astro';
+
+// wide: spans both columns, picture next to the text. group: value for the filter on /projects/.
+interface Props { lang: Lang; p: Project; wide?: boolean; group?: string }
+const { lang, p, wide = false, group } = Astro.props;
+const s = t[lang];
+---
+<article class:list={['yf-app feat-card', { 'is-wide': wide }]} style={`--app: ${p.color}`} data-group={group}>
+  {p.screens?.length && (
+    <div class="feat-shot">
+      <img
+        src={asset(`/screens/${p.slug}-1-800.webp`)}
+        alt=""
+        width="800"
+        height="450"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+  )}
+  <img src={asset(`/icons/${p.icon}`)} alt="" width="44" height="44">
+  <div class="feat-body">
+    <a class="yf-app-name" href={url(lang, `projects/${p.slug}`)}>{p.name}</a>
+    <span class="yf-app-desc">{p.summary[lang]}</span>
+  </div>
+  <span class="yf-app-go" aria-hidden="true">→</span>
+  <div class="yf-app-foot">
+    <span class="tech">{p.tech.slice(0, 3).join(' · ')}</span>
+    <span class="yf-spacer"></span>
+    <StoreBadge lang={lang} store={p.store} win={p.win} />
+    {p.live && <a class="yf-chip" href={p.live}>Live ↗</a>}
+    {p.repo && <a class="yf-chip" href={p.repo}>{s.code}</a>}
+  </div>
+</article>
+
+<style>
+  .feat-card {
+    grid-template-rows: auto 1fr auto;
+    align-items: start;
+    padding: 16px 20px 18px;
+  }
+  .feat-shot {
+    grid-column: 1 / -1;
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 14px;
+    border-radius: 12px;
+    border: 1px solid var(--yf-line);
+    background: var(--yf-soft);
+  }
+  .feat-shot::after {
+    content: '';
+    position: absolute; inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--yf-text) 8%, transparent);
+    background: linear-gradient(180deg, transparent 62%, color-mix(in srgb, var(--app) 12%, transparent));
+    opacity: .6;
+    transition: opacity .5s var(--yf-ease);
+  }
+  .feat-card:hover .feat-shot::after { opacity: 1; }
+  .feat-shot img {
+    display: block; width: 100%; height: 100%;
+    object-fit: cover; object-position: top center;
+    transition: transform .75s var(--yf-ease);
+  }
+  .feat-card:hover .feat-shot img { transform: scale(1.03); }
+  .feat-body { min-width: 0; }
+  .feat-card .yf-app-foot { margin-top: 14px; flex-wrap: wrap; gap: 8px 10px; }
+  .feat-card[hidden] { display: none; }
+
+  @media (min-width: 721px) {
+    .feat-card.is-wide { grid-column: 1 / -1; grid-template-columns: minmax(0, 1.25fr) 44px minmax(0, 1fr) auto; grid-template-rows: 1fr auto; column-gap: 16px; }
+    .is-wide .feat-shot { grid-column: 1; grid-row: 1 / 3; margin: 0 8px 0 0; }
+    .is-wide > img { margin-top: 6px; }
+    .is-wide .feat-body { padding-top: 6px; }
+    .is-wide .yf-app-foot { grid-column: 2 / -1; }
+  }
+</style>
