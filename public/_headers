@@ -1,3 +1,6 @@
 # Public list for the search on my.yfserver.de (src/pages/search.json.ts)
 /search.json
   Access-Control-Allow-Origin: *
+# The editor must not run inside a frame of another page
+/edit/*
+  X-Frame-Options: DENY

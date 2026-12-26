@@ -19,6 +19,8 @@ draft: true   # optional: only visible with `npm run dev`
 ---
 ```
 
+Or write in the browser at [yfserver.de/edit/](https://yfserver.de/edit/) (owner only): saving creates a commit on `main`.
+
 ## Local
 
 ```sh

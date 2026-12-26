@@ -1,0 +1,164 @@
+---
+// /edit/: write and edit posts in the browser, only for the owner (sign-in and saving: functions/api/editor/[[path]].ts).
+// German only and not linked anywhere, because no visitor uses it.
+import Base from '../layouts/Base.astro';
+---
+<Base lang="de" title="Beiträge bearbeiten · yfserver.de" alt="/en/" internal>
+  <header class="yf-head">
+    <h1 class="yf-rise" style="--i:1">Beiträge</h1>
+    <p class="yf-sub yf-rise" style="--i:2" id="state" role="status">Lädt …</p>
+  </header>
+
+  <a class="yf-btn is-inline is-primary" id="login" href="/api/editor/login" hidden>Mit yfserver-Konto anmelden <span class="yf-arr">→</span></a>
+
+  <section id="list" hidden>
+    <form id="new" class="new">
+      <div class="yf-field"><label for="new-slug">Adresse, zum Beispiel mein-beitrag</label><input id="new-slug" required maxlength="80" pattern="[a-z0-9]+(-[a-z0-9]+)*" title="Nur Kleinbuchstaben, Zahlen und Bindestriche" autocapitalize="off" autocomplete="off" placeholder=" "></div>
+      <div class="yf-field"><label for="new-lang">Sprache</label><select id="new-lang"><option value="de">Deutsch</option><option value="en">Englisch</option></select></div>
+      <button class="yf-btn is-inline">Neuer Entwurf</button>
+    </form>
+    <ul id="posts"></ul>
+    <a class="yf-back" href="/api/editor/logout">Abmelden</a>
+  </section>
+
+  <form id="editor" hidden>
+    <div class="yf-field"><label for="text" id="name"></label><textarea id="text" spellcheck="true" placeholder=" "></textarea></div>
+    <div class="actions">
+      <button class="yf-btn is-inline is-primary" id="save">Speichern</button>
+      <button class="yf-btn is-inline" type="button" id="close">Zur Liste</button>
+    </div>
+  </form>
+</Base>
+
+<script>
+  type Post = { lang: string; slug: string; text: string; sha?: string };
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const state = $('state'), list = $('list'), editor = $<HTMLFormElement>('editor'), text = $<HTMLTextAreaElement>('text');
+  const save = $<HTMLButtonElement>('save');
+  const errors: Record<string, string> = {
+    login: 'Du bist nicht mehr angemeldet. Öffne die Seite in einem neuen Tab, melde dich an und speichere dann hier noch einmal.',
+    setup: 'Der Login ist hier noch nicht eingerichtet.',
+    github: 'GitHub antwortet nicht richtig. Vielleicht ist der Zugangstoken abgelaufen.',
+    conflict: 'Dieser Beitrag wurde inzwischen woanders geändert oder den Namen gibt es schon. Nichts gespeichert.',
+    frontmatter: 'Der Kopf zwischen den beiden Zeilen --- fehlt.',
+    title: 'Im Kopf fehlt title.',
+    description: 'Im Kopf fehlt description.',
+    date: 'date muss so aussehen: 2026-12-31',
+    quotes: 'title oder description enthält einen Doppelpunkt oder #. Setze den Text in Anführungszeichen.',
+    cover: 'Ohne Titelbild (cover) geht nur ein Entwurf: draft: true',
+    og: 'Das Vorschaubild fehlt noch (scripts/og-image.py). Bis dahin geht nur ein Entwurf: draft: true',
+  };
+  const say = (code: string) => { state.textContent = errors[code] ?? 'Das hat nicht geklappt. Versuche es noch einmal.'; };
+  const field = (p: Post, name: string) => p.text.match(new RegExp(`^${name}:[ \\t]*(.*)$`, 'm'))?.[1].replace(/^(["'])(.*)\1$/, '$2') ?? '';
+  const isDraft = (p: Post) => field(p, 'draft').startsWith('true');
+
+  let posts: Post[] = [];
+  let current: Post | null = null;
+  const dirty = () => current !== null && text.value !== current.text;
+
+  function showList() {
+    current = null;
+    editor.hidden = true;
+    list.hidden = false;
+    posts.sort((a, b) => field(b, 'date').localeCompare(field(a, 'date')) || a.slug.localeCompare(b.slug) || a.lang.localeCompare(b.lang));
+    $('posts').replaceChildren(...posts.map((p) => {
+      const li = document.createElement('li');
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.append(field(p, 'title') || p.slug);
+      for (const label of [p.lang.toUpperCase(), ...(isDraft(p) ? ['Entwurf'] : [])]) {
+        const chip = document.createElement('span');
+        chip.className = 'yf-chip';
+        chip.textContent = label;
+        button.append(chip);
+      }
+      button.onclick = () => open(p);
+      li.append(button);
+      return li;
+    }));
+  }
+
+  function open(p: Post) {
+    current = p;
+    text.value = p.text;
+    $('name').textContent = `${p.lang}/${p.slug}.md`;
+    state.textContent = 'Speichern stellt den Beitrag online. Mit draft: true im Kopf bleibt er ein Entwurf.';
+    list.hidden = true;
+    editor.hidden = false;
+    text.focus({ preventScroll: true });
+    text.setSelectionRange(0, 0);
+  }
+
+  $<HTMLFormElement>('new').onsubmit = (e) => {
+    e.preventDefault();
+    const slug = $<HTMLInputElement>('new-slug').value, lang = $<HTMLSelectElement>('new-lang').value;
+    if (posts.some((p) => p.lang === lang && p.slug === slug)) return say('conflict');
+    const now = new Date();
+    const date = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
+    open({ lang, slug, text: `---\ntitle: \ndescription: \ndate: ${date}\ntags: []\ndraft: true\n---\n\n` });
+  };
+
+  editor.onsubmit = async (e) => {
+    e.preventDefault();
+    const post = current;
+    if (!post) return;
+    save.disabled = true;
+    state.textContent = 'Speichert …';
+    const sent = text.value;
+    try {
+      const r = await fetch('/api/editor/posts', {
+        method: 'PUT', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ lang: post.lang, slug: post.slug, sha: post.sha, text: sent }),
+      });
+      const d = await r.json();
+      if (!r.ok) return say(d.error);
+      if (!post.sha) posts.push(post);
+      post.sha = d.sha;
+      post.text = d.text;
+      if (current === post && text.value === sent) text.value = d.text;
+      state.textContent = isDraft(post) ? 'Entwurf gespeichert.' : 'Gespeichert. In etwa einer Minute ist der Beitrag online.';
+    } catch {
+      say('');
+    } finally {
+      save.disabled = false;
+      state.scrollIntoView({ block: 'center' });
+    }
+  };
+
+  $('close').onclick = () => {
+    if (dirty() && !confirm('Änderungen verwerfen?')) return;
+    showList();
+    state.textContent = `${posts.length} Beiträge`;
+  };
+  addEventListener('beforeunload', (e) => { if (dirty()) e.preventDefault(); });
+
+  const failed = new URLSearchParams(location.search).get('error');
+  try {
+    const r = await fetch('/api/editor/posts');
+    const d = await r.json();
+    if (r.ok) {
+      posts = d;
+      showList();
+      state.textContent = `${posts.length} Beiträge`;
+    } else if (d.error === 'login') {
+      $('login').hidden = false;
+      state.textContent = failed === 'role' ? 'Dein Konto darf hier nichts bearbeiten.'
+        : failed ? 'Die Anmeldung hat nicht geklappt. Versuche es noch einmal.' : 'Melde dich an, um Beiträge zu schreiben.';
+    } else say(d.error);
+  } catch {
+    say('');
+  }
+</script>
+
+<style>
+  [hidden] { display: none !important; }
+  .new { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; margin-bottom: 28px; }
+  .new .yf-field:first-child { flex: 1 1 240px; }
+  .new .yf-btn { height: 52px; }
+  #posts { margin: 0; padding: 0; list-style: none; }
+  #posts :global(button) { display: flex; align-items: center; gap: 8px; width: 100%; padding: 14px 4px; border: 0; border-bottom: 1px solid var(--yf-line); background: none; color: var(--yf-text); font: 500 15px var(--yf-font); text-align: left; cursor: pointer; }
+  #posts :global(button:hover) { background: var(--yf-soft); }
+  #posts :global(.yf-chip) { flex: none; }
+  #text { min-height: 65vh; padding-top: 34px; font: 14px/1.6 ui-monospace, monospace; resize: vertical; }
+  .actions { display: flex; gap: 10px; margin-top: 16px; }
+</style>
