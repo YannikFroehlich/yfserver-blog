@@ -3,6 +3,7 @@ import StoreBadge from '../components/StoreBadge.astro';
 // All routes in one file, German without prefix, English under /en/:
 //   /            portfolio home          /blog/        post list
 //   /blog/<slug>/ post                   /projects/<slug>/ featured project
+//   /projects/    all projects            /about/       about me, career, tech stack
 //   /apps/        store apps (live)       /changelog/  app changes (live, RSS: functions/changelog.xml.ts)
 //   /status/      service status (live, functions/api/status.ts)
 //   /2026/        year in review (src/data/year-2026.json, scripts/year.py)
@@ -13,6 +14,8 @@ import Base from '../layouts/Base.astro';
 import Home from '../components/Home.astro';
 import Legal from '../components/Legal.astro';
 import Year from '../components/Year.astro';
+import Projects from '../components/Projects.astro';
+import About from '../components/About.astro';
 import { imprint } from '../imprint';
 import { t, langs, other, url, site, formatDate, type Lang } from '../i18n';
 import { projects, type Project } from '../data/projects';
@@ -21,7 +24,7 @@ import { existsSync } from 'node:fs';
 
 type Props =
   | { kind: 'home' | 'blog' | 'year'; lang: Lang; alt: string; posts: CollectionEntry<'blog'>[] }
-  | { kind: 'apps' | 'changelog' | 'status' | 'impressum' | 'datenschutz'; lang: Lang; alt: string }
+  | { kind: 'projects' | 'about' | 'apps' | 'changelog' | 'status' | 'impressum' | 'datenschutz'; lang: Lang; alt: string }
   | { kind: 'post'; lang: Lang; alt: string; post: CollectionEntry<'blog'>; newer?: CollectionEntry<'blog'>; older?: CollectionEntry<'blog'> }
   | { kind: 'project'; lang: Lang; alt: string; project: Project; entry?: CollectionEntry<'projects'>; relatedPosts: CollectionEntry<'blog'>[] };
 
@@ -39,6 +42,8 @@ export async function getStaticPaths() {
       { params: { path: toPath(url(lang)) }, props: { kind: 'home', lang, posts, alt: url(o) } },
       { params: { path: toPath(url(lang, 'blog')) }, props: { kind: 'blog', lang, posts, alt: url(o, 'blog') } },
       { params: { path: toPath(url(lang, '2026')) }, props: { kind: 'year', lang, posts, alt: url(o, '2026') } },
+      { params: { path: toPath(url(lang, 'projects')) }, props: { kind: 'projects', lang, alt: url(o, 'projects') } },
+      { params: { path: toPath(url(lang, 'about')) }, props: { kind: 'about', lang, alt: url(o, 'about') } },
       { params: { path: toPath(url(lang, 'apps')) }, props: { kind: 'apps', lang, alt: url(o, 'apps') } },
       { params: { path: toPath(url(lang, 'changelog')) }, props: { kind: 'changelog', lang, alt: url(o, 'changelog') } },
       { params: { path: toPath(url(lang, 'status')) }, props: { kind: 'status', lang, alt: url(o, 'status') } },
@@ -97,7 +102,7 @@ const allTags = [...tagCounts.entries()]
   .map(([tag]) => tag);
 ---
 {props.kind === 'home' && (
-  <Base lang={lang} title={`${site.name} · ${s.role.split(' · ')[0]}`} description={s.intro} alt={alt} wide active="projects">
+  <Base lang={lang} title={`${site.name} · ${s.role.split(' · ')[0]}`} description={s.intro} alt={alt} wide>
     <Home lang={lang} posts={posts} />
   </Base>
 )}
@@ -105,7 +110,7 @@ const allTags = [...tagCounts.entries()]
 {props.kind === 'project' && (
   <Base lang={lang} title={`${props.project.name} · ${site.name}`} description={props.project.summary[lang]} alt={alt} active="projects" glow={props.project.color}>
     <header class="yf-head project-head">
-      <a class="yf-back yf-rise" style="--i:1; margin: 0 0 32px" href={`${url(lang)}#projects`}>{s.backHome}</a>
+      <a class="yf-back yf-rise" style="--i:1; margin: 0 0 32px" href={url(lang, 'projects')}>{s.backProjects}</a>
       <img class="yf-rise" style={`--i:2; --app: ${props.project.color}`} src={asset(`/icons/${props.project.icon}`)} alt="" width="56" height="56">
       <h1 class="yf-rise" style="--i:3">{props.project.name}</h1>
       <p class="yf-sub yf-rise" style="--i:4">{props.project.summary[lang]}</p>
@@ -148,7 +153,7 @@ const allTags = [...tagCounts.entries()]
         </ol>
       </section>
     )}
-    <a class="yf-back" href={`${url(lang)}#projects`}>{s.backHome}</a>
+    <a class="yf-back" href={url(lang, 'projects')}>{s.backProjects}</a>
   </Base>
 )}
 
@@ -259,6 +264,18 @@ const allTags = [...tagCounts.entries()]
       </div>
       <p class="store-more yf-rise" style="--i:5"><a class="yf-link" href={url(lang, 'changelog')}>{s.allChanges}</a></p>
     </>}
+  </Base>
+)}
+
+{props.kind === 'projects' && (
+  <Base lang={lang} title={`${s.nav.projects} · ${site.name}`} description={s.projectsTagline(projects.length)} alt={alt} wide active="projects">
+    <Projects lang={lang} />
+  </Base>
+)}
+
+{props.kind === 'about' && (
+  <Base lang={lang} title={`${s.nav.about} · ${site.name}`} description={s.about.tagline} alt={alt} wide active="about">
+    <About lang={lang} />
   </Base>
 )}
 

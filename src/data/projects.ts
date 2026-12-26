@@ -7,7 +7,8 @@ export interface Project {
   name: string;
   year: number;
   group: Group;
-  featured?: boolean;
+  featured?: boolean;     // has a detail page
+  top?: boolean;          // one of the five on the home page, the first of them gets the wide card
   icon?: string;          // file in public/icons/
   color?: string;         // card accent
   tech: string[];
@@ -23,7 +24,7 @@ const gh = (name: string) => `https://github.com/YannikFroehlich/${name}`;
 
 export const projects: Project[] = [
   {
-    slug: 'homeserver', name: 'yfsrv1 Homeserver', year: 2026, group: 'server', featured: true, icon: 'server.svg', color: '#8b8b87',
+    slug: 'homeserver', name: 'yfsrv1 Homeserver', year: 2026, group: 'server', featured: true, top: true, icon: 'server.svg', color: '#8b8b87',
     tech: ['Linux', 'Docker', 'Keycloak', 'PostgreSQL', 'Nginx', 'Cloudflare'],
     summary: {
       de: 'Eigener Linux-Server, auf dem alle meine Web-Apps laufen: ein Login für alles, automatische Deploys, verschlüsselte Backups.',
@@ -34,7 +35,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'roundrush', name: 'RoundRush', year: 2026, group: 'server', featured: true, icon: 'roundrush.svg', color: '#ff916b',
+    slug: 'roundrush', name: 'RoundRush', year: 2026, group: 'server', featured: true, top: true, icon: 'roundrush.svg', color: '#ff916b',
     tech: ['Angular', 'TypeScript', 'Django Channels', 'WebSockets', 'Redis'], live: 'https://roundrush.yfserver.de',
     summary: {
       de: 'Multiplayer-Spielshow im Browser mit über zehn Spielen in Echtzeit. Gäste spielen ohne Konto mit.',
@@ -46,7 +47,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'lunora', name: 'Lunora', year: 2026, group: 'server', featured: true, icon: 'lunora.svg', color: '#c2a276',
+    slug: 'lunora', name: 'Lunora', year: 2026, group: 'server', featured: true, top: true, icon: 'lunora.svg', color: '#c2a276',
     tech: ['Python', 'Django', 'PostgreSQL', 'JavaScript'], live: 'https://lunora.yfserver.de', repo: gh('Lunora'),
     summary: {
       de: 'Workspace-Dashboard mit Kalender, Gewohnheiten, Ticketsystem, Retrospektive, Planning Poker, Whiteboards und MCP-Server.',
@@ -84,7 +85,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'yfremote', name: 'YFRemote.Server', year: 2026, group: 'windows', featured: true, icon: 'yfremote.png', color: '#6366f1',
+    slug: 'yfremote', name: 'YFRemote.Server', year: 2026, group: 'windows', featured: true, top: true, icon: 'yfremote.png', color: '#6366f1',
     tech: ['C#', '.NET', 'Angular', 'Kotlin', 'WebSocket'], repo: gh('YFRemote.Server'), store: 'de.yfserver.yfremote', win: 'YannikFroehlich/YFRemote.Server',
     summary: {
       de: 'Macht Handy oder Tablet zur Fernbedienung für den PC: Touchpad, Tastatur, Bildschirm, zweiter Monitor, Controller, OBS und Android-Homescreen-Widgets.',
@@ -122,7 +123,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'labryothek', name: 'Labryothek', year: 2026, group: 'games', featured: true, icon: 'labryothek.svg', color: '#d9a441',
+    slug: 'labryothek', name: 'Labryothek', year: 2026, group: 'games', featured: true, top: true, icon: 'labryothek.svg', color: '#d9a441',
     tech: ['Godot 4', 'C#', '.NET', 'GLSL', 'Windows'], repo: gh('Labryothek-Godot'), win: 'YannikFroehlich/Labryothek-Godot',
     summary: {
       de: 'Horror-Labyrinth in 3D für Windows: mit der Fackel durch eine verfluchte Bibliothek, das goldene Buch finden und dem Geist entkommen.',
