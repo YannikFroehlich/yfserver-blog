@@ -1,24 +1,24 @@
-YFTownTycoon is a city builder set in the Middle Ages. You start with a town hall in a green meadow and lead the place through nine ranks up to an imperial city. With version 24 the isometric 2D game became a complete 3D world. The game itself is in German.
+YFTownTycoon is a building game set in the Middle Ages. You pick a piece of land, place the village centre with its small store, and five settlers start to work. With version 25 it has become a new game: no grid any more, but a village that grows by itself. The game itself is in German.
 
 ## What you do in the game
 
-- **Build:** 100 different things to build, from a road to the world wonder, the Sky Tower. Houses grow through six levels when their people get what they need.
-- **Economy:** 37 goods in production chains such as wheat, flour, bread. Carts bring them to the nearest storehouse, ships and neighbouring towns buy and sell.
-- **Town quarters:** many buildings of one kind side by side form a quarter with its own name and bonus.
-- **Politics:** people, clergy and crown make requests and grant privileges. Add taxes, laws, council elections and, if things go badly, revolts.
-- **Dangers:** fires, plagues, floods, bandits, sieges, pirates and a dragon.
-- **Minigames:** bell casting, skittles, a shooting contest and a maze.
-- **Legacy:** every rank earns fame, which buys heirlooms that give all later towns a better start.
-- **Photo mode:** choose the hour and the season, or watch the town grow again as a time lapse.
+- **Paint districts:** with your finger you decide where people live, fell trees, plant, hunt or pave. In a residential district they build their houses on their own.
+- **Build freely:** buildings stand wherever you like, turned any way you like. Paths appear where people really walk.
+- **People:** every villager has a name, a job, a home, needs and a mood. Serfs rise to commoners and citizens, and there are monks, nuns and soldiers.
+- **Economy:** 36 goods, all carried by hand: from the wheat field to the windmill, the bakery and the market stall.
+- **Monuments:** church, manor, tavern, castle, town wall, monastery and market square are put together part by part.
+- **Estates:** splendour brings influence with the people, the crown and the clergy, and influence opens new things. There are 47 steps of progress in all.
+- **Beyond the village:** trade with six towns, soldiers on campaigns and new land to buy.
+- **Photo mode:** choose the time of day and look at the village in peace.
 
-There is free play on six landscapes, 14 scenarios, a creative mode and 148 achievements. The game runs offline, without ads and without purchases.
+22 tasks lead through the first weeks, or you build freely at no cost. There are four landscapes, made anew every time, and room for eight villages. The game runs offline, without ads and without purchases.
 
 ## How it is built
 
-- **Everything from code:** no model comes from a 3D program. A small construction kit assembles houses, citizens, animals and ships in GDScript at startup; my own tools paint the textures and icons.
-- **Fast enough for tablets:** custom shaders for light, shadows, water and snow, three graphics levels, and a resolution that drops by itself on slow devices.
-- **Music:** six pieces written as note text. A Python tool with its own instruments and hall turns them into seamless loops.
-- **Simulation apart from display:** the whole economy runs without graphics, so it can be tested automatically.
+- **Everything from code:** no model comes from a 3D program. A small construction kit assembles houses, people, animals and trees in GDScript at startup; my own tools paint the textures and icons.
+- **Fast enough for tablets:** custom shaders for light, shadows, ground and water, three graphics levels, and a resolution that drops by itself on slow devices.
+- **Music:** the pieces are written as note text. A Python tool with its own instruments and hall turns them into seamless loops.
+- **Simulation apart from display:** the whole village also runs without graphics. Automatic tests check the economy that way, and a bot builds entire villages to test the balance.
 
 ## Tech
 
