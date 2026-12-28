@@ -33,7 +33,7 @@ Damit war WPF aber am Ende. Es kann zwar 3D anzeigen, ist aber keine Spiele-Engi
 
 Am 22. Dezember stand der erste Prototyp in **Godot 4**. Godot kann C#, deshalb konnten die Spielregeln aus der alten Version mit umziehen: Labyrinthe erzeugen, Wege suchen, Schlüssel und Türen, Gehör und Blickfeld des Geistes. Neu ist alles, was man sieht.
 
-![Ein Altarraum mit Kerzen, Porträts und Fackel](../../../assets/blog/labryothek/altarraum.webp)
+![Das goldene Buch auf seinem Altar, ringsum Kerzen, Büsten und Gemälde](../../../assets/blog/labryothek/altarraum.webp)
 
 Die Bibliothek besteht jetzt aus echter Geometrie, die der Code selbst aufbaut, bis hin zu einzelnen Büchern im Regal. Dazu kommen Kerzen, Spinnweben, Bodennebel und Fenster, durch die der Mond scheint.
 
@@ -53,13 +53,13 @@ Auf gerader Strecke ist er etwas schneller als man selbst. Abhängen kann man ih
 
 ### Türme und Level Builder
 
-Neben normalen Labyrinthen gibt es Türme mit drei oder vier Etagen, Treppen und Galerien rund um einen offenen Lesesaal.
+Neben normalen Labyrinthen gibt es Türme mit drei oder vier Etagen. Jede hat ihren eigenen Grundriss, breite Treppen verbinden sie, und das goldene Buch liegt ganz oben.
 
-![Blick von der Galerie im dritten Stock hinunter in den Lesesaal](../../../assets/blog/labryothek/turm.webp)
+![Eine breite Treppe führt in einem Turm zur nächsten Etage](../../../assets/blog/labryothek/turm.webp)
 
-Auch der Level Builder ist geblieben, mit dem alles angefangen hat. Er zeigt das Labyrinth jetzt als 3D-Modell, und man kann Möbel, Schränke, Treppen und Etagen selbst setzen.
+Auch der Level Builder ist geblieben, mit dem alles angefangen hat. Man zeichnet darin Räume in sieben Formen und die Gänge dazwischen und setzt Start, goldenes Buch, Schlüssel und Türen selbst.
 
-![Der Level Builder mit einem eigenen Raum, Möbeln und Schlüsseln](../../../assets/blog/labryothek/level-editor.webp)
+![Der Level Builder mit runden und eckigen Räumen, einem Schlüssel und einer Tür](../../../assets/blog/labryothek/level-editor.webp)
 
 ### Einrichtung und Tutorial
 
@@ -106,7 +106,7 @@ Vom ersten Godot-Prototyp bis zur aktuellen Version 1.0.12 hat das zwei Tage ged
 
 ## Update: Version 1.2
 
-*Stand 24. Dezember 2026. Der Text oben beschreibt Version 1.0.12, seitdem hat sich einiges geändert:*
+*Stand 24. Dezember 2026, Bilder vom 28. Dezember (Version 1.10). Der Text oben beschreibt Version 1.0.12, nur der Abschnitt über Türme und Level Builder ist aktuell. Seitdem hat sich einiges geändert:*
 
 - **Neue Labyrinthe.** Die Karten bestehen nicht mehr aus gleich großen Feldern, sondern aus freien Grundrissen mit geschwungenen Gängen und runden oder eckigen Räumen. Auch die Türme sind so gebaut.
 - **Eingerichtete Räume.** Es gibt Kaminzimmer, Archiv, Wintergarten und mehr, mit Möbeln und Pflanzen aus Blender. Figuren und Möbel entstehen weiterhin über Skripte.
@@ -115,11 +115,11 @@ Vom ersten Godot-Prototyp bis zur aktuellen Version 1.0.12 hat das zwei Tage ged
 - **Intro und Musik.** Das Spiel startet mit einem kurzen Intro, und das Hauptmenü hat eigene Musik.
 - **Eine lebendigere Spielfigur.** Im Hauptmenü schaut sie sich um, verlagert ihr Gewicht und zupft am Schal.
 
-![Ein Kaminzimmer mit Ledersessel und verschlossener Tür](../../../assets/blog/labryothek/kaminzimmer.webp)
+![Ein Kaminzimmer mit Ledersesseln und Bücherregalen](../../../assets/blog/labryothek/kaminzimmer.webp)
 
 ![Mondlicht fällt durch ein Fenster in einen langen Büchergang](../../../assets/blog/labryothek/mondlicht.webp)
 
-Der Level Builder ist vorerst ausgeblendet: Er arbeitet noch mit Feldern und passt nicht zu den neuen Karten.
+Der Level Builder war in Version 1.2 ausgeblendet, weil er noch mit Feldern arbeitete. Seit Version 1.3 ist er für die neuen Karten zurück.
 
 ## Herunterladen
 

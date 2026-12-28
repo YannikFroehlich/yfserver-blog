@@ -33,7 +33,7 @@ That was as far as WPF would go. It can display 3D, but it is not a game engine.
 
 The first prototype in **Godot 4** was up on 22 December. Godot supports C#, so the rules of the old version could move along: generating mazes, finding paths, keys and doors, and the ghost's hearing and field of view. Everything you see is new.
 
-![An altar room with candles, portraits and the torch](../../../assets/blog/labryothek/altarraum.webp)
+![The golden book on its altar, with candles, busts and paintings around it](../../../assets/blog/labryothek/altarraum.webp)
 
 The library is now real geometry built by the code itself, down to single books on the shelves. On top of that there are candles, cobwebs, mist on the floor and windows the moon shines through.
 
@@ -53,13 +53,13 @@ On a straight stretch he is slightly faster than you. You can only shake him off
 
 ### Towers and the level builder
 
-Besides normal mazes there are towers with three or four floors, stairs and galleries around an open reading hall.
+Besides normal mazes there are towers with three or four floors. Each has a ground plan of its own, wide stairs join them, and the golden book lies at the very top.
 
-![View from the third-floor gallery down into the reading hall](../../../assets/blog/labryothek/turm.webp)
+![Wide stairs leading up to the next floor of a tower](../../../assets/blog/labryothek/turm.webp)
 
-The level builder that started it all is still there, too. It now shows the maze as a 3D model, and you can place furniture, wardrobes, stairs and floors yourself.
+The level builder that started it all is still there, too. You draw rooms in seven shapes and the corridors between them, and place the start, the golden book, keys and doors yourself.
 
-![The level builder with a custom room, furniture and keys (German interface)](../../../assets/blog/labryothek/level-editor.webp)
+![The level builder with round and square rooms, a key and a door (German interface)](../../../assets/blog/labryothek/level-editor.webp)
 
 ### Setup and tutorial
 
@@ -106,7 +106,7 @@ Getting from the first Godot prototype to the current version 1.0.12 took two da
 
 ## Update: version 1.2
 
-*As of 24 December 2026. The text above describes version 1.0.12; a lot has changed since:*
+*As of 24 December 2026, pictures from 28 December (version 1.10). The text above describes version 1.0.12; only the section on towers and the level builder is up to date. A lot has changed since:*
 
 - **New mazes.** The maps are no longer made of cells of the same size but of free ground plans, with winding corridors and round or square rooms. The towers are built that way, too.
 - **Furnished rooms.** There is a room with a fireplace, an archive, a winter garden and more, with furniture and plants from Blender. Characters and furniture are still made by scripts.
@@ -115,11 +115,11 @@ Getting from the first Godot prototype to the current version 1.0.12 took two da
 - **Intro and music.** The game starts with a short intro, and the main menu has music of its own.
 - **A livelier player.** In the main menu the player looks around, shifts their weight and tugs at the scarf.
 
-![A room with a fireplace, a leather armchair and a locked door](../../../assets/blog/labryothek/kaminzimmer.webp)
+![A room with a fireplace, leather armchairs and bookshelves](../../../assets/blog/labryothek/kaminzimmer.webp)
 
 ![Moonlight falling through a window into a long corridor of books](../../../assets/blog/labryothek/mondlicht.webp)
 
-The level builder is hidden for now: it still works in cells and does not fit the new maps.
+The level builder was hidden in version 1.2 because it still worked in cells. Since version 1.3 it is back for the new maps.
 
 ## Download
 
