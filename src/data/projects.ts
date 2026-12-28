@@ -124,10 +124,10 @@ export const projects: Project[] = [
   },
   {
     slug: 'labryothek', name: 'Labryothek', year: 2026, group: 'games', featured: true, top: true, icon: 'labryothek.svg', color: '#d9a441',
-    tech: ['Godot 4', 'C#', '.NET', 'GLSL', 'Windows'], repo: gh('Labryothek-Godot'), win: 'YannikFroehlich/Labryothek-Godot',
+    tech: ['Godot 4', 'C#', '.NET', 'GLSL', 'Windows', 'Android'], repo: gh('Labryothek-Godot'), store: 'de.yfserver.labryothek', win: 'YannikFroehlich/Labryothek-Godot',
     summary: {
-      de: 'Horror-Labyrinth in 3D für Windows: mit der Fackel durch eine verfluchte Bibliothek, das goldene Buch finden und dem Geist entkommen.',
-      en: 'Horror maze in 3D for Windows: through a haunted library with a torch, find the golden book and escape the ghost.',
+      de: 'Horror-Labyrinth in 3D für Windows und Android: mit der Fackel durch eine verfluchte Bibliothek, das goldene Buch finden und dem Geist entkommen, allein oder zu zweit.',
+      en: 'Horror maze in 3D for Windows and Android: through a haunted library with a torch, find the golden book and escape the ghost, alone or with a friend.',
     },
     screens: [
       { de: 'Kaminzimmer mit Ledersesseln und Bücherregalen', en: 'Room with a fireplace, leather armchairs and bookshelves' },

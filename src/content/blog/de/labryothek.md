@@ -4,7 +4,7 @@ description: Wie aus einem Labyrinthspiel für neue Azubis ein 3D-Spiel in einer
 date: 2026-12-23T02:00:00Z
 cover: ../../../assets/blog/labryothek/cover.webp
 project: labryothek
-tags: [Godot, C#, Windows, KI]
+tags: [Godot, C#, Windows, Android, KI]
 ---
 
 **Labryothek** war ursprünglich ein Projekt für neue Auszubildende in meiner Firma: ein Labyrinth in einer Bibliothek, in dem man das goldene Buch finden muss. Heute ist daraus ein Horrorspiel in der Ich-Perspektive geworden, mit Fackel, Türmen über mehrere Etagen und einem Geist, der einen jagt.
@@ -121,6 +121,20 @@ Vom ersten Godot-Prototyp bis zur aktuellen Version 1.0.12 hat das zwei Tage ged
 
 Der Level Builder war in Version 1.2 ausgeblendet, weil er noch mit Feldern arbeitete. Seit Version 1.3 ist er für die neuen Karten zurück.
 
+## Update: Version 1.10
+
+*Stand 28. Dezember 2026. Seit Version 1.2 ist noch einmal viel dazugekommen:*
+
+- **Android.** Labryothek läuft seit Version 1.8 auch auf Handys und Tablets, mit Joystick und Knöpfen auf dem Bildschirm. PC und Handy bekommen jede neue Version gleichzeitig.
+- **Eine Geschichte.** Sechs Kapitel erzählen von Ansgar und Tilda, den beiden Geistern. Dazu gibt es 18 Erfolge.
+- **Der Albtraum.** Beide Geister sind im selben Labyrinth wach, und Hinweise gibt es keine.
+- **Neue Orte.** Im überfluteten Keller ist jeder Schritt lauter, auf dem Dachboden knarren die Bretter. In manchen Labyrinthen öffnen drei Bücher einen geheimen Weg.
+- **Zu zweit.** Zwei Spieler suchen das Buch gemeinsam, übers Internet mit einem kurzen Raum-Code oder im Heimnetz.
+- **Mods.** Labyrinthe, Klänge und ganze Oberflächen lassen sich direkt im Spiel installieren. Wie man selbst eine Mod baut, steht in der [Anleitung](https://github.com/YannikFroehlich/Labryothek-Godot/blob/main/Mods/LIESMICH.md).
+
 ## Herunterladen
 
-Labryothek gibt es kostenlos für Windows, in sieben Sprachen: im [App Store](https://apps.yfserver.de/#/win/labryothek) oder direkt bei [GitHub](https://github.com/YannikFroehlich/Labryothek-Godot/releases/latest).
+Labryothek gibt es kostenlos in sieben Sprachen:
+
+- **Windows:** im [App Store](https://apps.yfserver.de/#/win/labryothek) oder direkt bei [GitHub](https://github.com/YannikFroehlich/Labryothek-Godot/releases/latest)
+- **Android:** im [YFAppstore](https://apps.yfserver.de/#/de.yfserver.labryothek), ab Android 7 auf 64-Bit-Geräten mit Vulkan
