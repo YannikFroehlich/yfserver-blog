@@ -130,12 +130,14 @@ export const projects: Project[] = [
       en: 'Horror maze in 3D for Windows: through a haunted library with a torch, find the golden book and escape the ghost.',
     },
     screens: [
-      { de: 'Kaminzimmer mit Ledersessel und einer verschlossenen Tür', en: 'Room with a fireplace, a leather armchair and a locked door' },
+      { de: 'Kaminzimmer mit Ledersesseln und Bücherregalen', en: 'Room with a fireplace, leather armchairs and bookshelves' },
       { de: 'Der Geist jagt durch den Gang, am Bildrand läuft Tinte herein', en: 'The ghost hunts through the corridor while ink runs in from the edges' },
       { de: 'Mondlicht fällt durch ein Fenster in einen langen Büchergang', en: 'Moonlight falls through a window into a long corridor of books' },
-      { de: 'Archiv mit Schriftrollen, Karten und Kronleuchter', en: 'Archive with scrolls, maps and a chandelier' },
-      { de: 'Lesezimmer mit Globus, Leiter und Spinnweben', en: 'Reading room with a globe, a ladder and cobwebs' },
+      { de: 'Überflutetes Archiv im Keller mit Karteischränken und Kronleuchter', en: 'Flooded archive in the cellar with card cabinets and a chandelier' },
+      { de: 'Am Ziel: das goldene Buch zwischen Kerzen im Keller', en: 'The goal: the golden book among candles in the cellar' },
       { de: 'Links die Spielfigur mit Fackel, rechts der Geist', en: 'The player with the torch on the left, the ghost on the right' },
+      { de: 'Mods installieren: neue Oberflächen, Klänge und Labyrinthe aus der Liste im Spiel', en: 'Installing mods: new interfaces, sounds and mazes from the list in the game' },
+      { de: 'Das Hauptmenü mit dem Mod „Blueprint“', en: 'The main menu with the mod “Blueprint”' },
     ],
   },
   {
