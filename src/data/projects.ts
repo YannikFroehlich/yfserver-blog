@@ -112,14 +112,14 @@ export const projects: Project[] = [
       en: 'Medieval builder in 3D without a grid: paint districts and the village grows by itself, from five settlers to an imperial city.',
     },
     screens: [
-      { de: 'Ein gewachsenes Dorf: Die Wege treten die Leute selbst', en: 'A grown village: the people tread the paths themselves' },
+      { de: 'Ein gewachsenes Dorf in der Abendsonne', en: 'A grown village in the evening sun' },
       { de: 'Nacht im Fotomodus: In den Häusern brennt Licht', en: 'Night in photo mode: lights burn in the houses' },
       { de: 'Wohnbezirk malen: Hier bauen sich die Leute ihre Häuser', en: 'Painting a residential district: people build their houses here' },
       { de: 'Abholzungsbezirk: Nur hier werden Bäume gefällt', en: 'Woodcutting district: trees are only felled here' },
       { de: 'Bauen mit Karten, die das fertige Gebäude zeigen', en: 'Building with cards that show the finished building' },
       { de: 'Monumente wie die Kirche entstehen Teil für Teil', en: 'Monuments such as the church grow part by part' },
       { de: 'Fortschritt: neue Gebäude mit Gold oder Einfluss freischalten', en: 'Progress: open new buildings with gold or influence' },
-      { de: 'Blick über das Dorf mit Wald, Feldern und Weiden', en: 'View over the village with wood, fields and pastures' },
+      { de: 'Ein junges Dorf: Zu jedem Haus führt ein Weg', en: 'A young village: a path leads to every house' },
     ],
   },
   {
