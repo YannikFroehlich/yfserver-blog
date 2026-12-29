@@ -7,9 +7,16 @@ Labryothek ist ein Horror-Labyrinth aus der Ich-Perspektive. Du suchst in einer 
 - **Licht hüten:** Die Fackel brennt nach zwei Minuten herunter. Dann muss man ein Feuerzeug finden. Im Dunkeln sieht der Geist einen dafür schlechter.
 - **Verstecken:** Auf gerader Strecke ist der Geist schneller. Abhängen lässt er sich nur um Ecken, im Schrank oder unter einem Tisch.
 - **Leise sein:** Tilda, der zweite Geist, ist blind. Sie hört dafür viel weiter und jagt jedes Geräusch.
+- **Den Albtraum überstehen:** Auf Wunsch sind beide Geister im selben Labyrinth wach. Hinweise gibt es dann keine.
 - **Türme erklimmen:** Drei oder vier Etagen mit eigenem Grundriss, verbunden durch breite Treppen. Das goldene Buch liegt ganz oben.
+- **Keller und Dachboden erkunden:** Im Keller steht Wasser, und jeder Schritt ist lauter. Auf dem Dachboden knarren einige Bretter.
+- **Der Geschichte folgen:** Sechs Kapitel erzählen von den beiden Geistern. Dazu kommen 18 Erfolge.
+- **Zu zweit spielen:** Zwei Spieler suchen im selben Labyrinth, übers Internet mit einem Raum-Code oder im Heimnetz.
 - **Vergleichen:** Jeden Tag gibt es drei Labyrinthe, die für alle gleich sind. Mit einem Karten-Code lässt sich jedes Labyrinth noch einmal spielen.
 - **Das Tagebuch finden:** Zwölf Seiten des Archivars liegen in den Regalen verteilt.
+- **Umbauen:** Im Level Builder am PC entstehen eigene Labyrinthe. Mods bringen neue Klänge, Labyrinthe und Oberflächen und lassen sich direkt im Spiel installieren.
+
+Labryothek läuft unter Windows und auf Handys und Tablets ab Android 7 (64 Bit, mit Vulkan). Dort geht man mit dem linken Daumen und schaut sich mit dem rechten um.
 
 Beim ersten Start fragt das Spiel nach Sprache, Helligkeit, Grafik und Lautstärke und bietet ein kurzes Tutorial an. Es gibt sieben Sprachen, und alle Tasten lassen sich ändern, auch für Controller.
 
@@ -22,4 +29,4 @@ Beim ersten Start fragt das Spiel nach Sprache, Helligkeit, Grafik und Lautstär
 
 ## Technik
 
-Godot 4.7 mit C#. Tests, die fertige Windows-Version und das Release entstehen in GitHub Actions. Angefangen hat das Spiel als Azubi-Projekt in WPF, die ganze Geschichte steht im [Blogbeitrag](/blog/labryothek/).
+Godot 4.7 mit C#. Tests, die fertigen Versionen für Windows und Android und das Release entstehen in GitHub Actions. Angefangen hat das Spiel als Azubi-Projekt in WPF, die ganze Geschichte steht im [Blogbeitrag](/blog/labryothek/).

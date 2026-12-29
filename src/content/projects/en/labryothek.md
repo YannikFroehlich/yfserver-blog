@@ -7,9 +7,16 @@ Labryothek is a first-person horror maze. You search a haunted library for the g
 - **Guard your light:** the torch burns down after two minutes, and then you have to find a lighter. In return, the ghost sees you less well in the dark.
 - **Hide:** on a straight way the ghost is faster. You only shake it off round corners, in a wardrobe or under a table.
 - **Be quiet:** Tilda, the second ghost, is blind. She hears much farther instead and hunts every noise.
+- **Survive the nightmare:** if you like, both ghosts are awake in the same maze. There are no hints then.
 - **Climb towers:** three or four floors, each with a ground plan of its own, joined by wide stairs. The golden book lies at the very top.
+- **Explore cellar and attic:** water stands in the cellar, and every step is louder there. In the attic some boards creak.
+- **Follow the story:** six chapters tell of the two ghosts. There are 18 achievements as well.
+- **Play together:** two players search the same maze, over the internet with a room code or in the same network.
 - **Compare:** every day there are three mazes that are the same for everybody. A map code lets you play any maze again.
 - **Find the diary:** twelve pages by the archivist are scattered across the shelves.
+- **Change it:** build your own mazes in the level builder on a PC. Mods bring new sounds, mazes and interfaces and are installed right in the game.
+
+Labryothek runs on Windows and on phones and tablets with Android 7 or later (64 bit, with Vulkan). There you walk with your left thumb and look around with your right.
 
 The first start asks for language, brightness, graphics and volume, and offers a short tutorial. There are seven languages, and every key can be changed, for controllers too.
 
@@ -22,4 +29,4 @@ The first start asks for language, brightness, graphics and volume, and offers a
 
 ## Tech
 
-Godot 4.7 with C#. Tests, the finished Windows version and the release are made in GitHub Actions. The game began as a trainee project in WPF; the whole story is in the [blog post](/en/blog/labryothek/).
+Godot 4.7 with C#. Tests, the finished versions for Windows and Android and the release are made in GitHub Actions. The game began as a trainee project in WPF; the whole story is in the [blog post](/en/blog/labryothek/).
