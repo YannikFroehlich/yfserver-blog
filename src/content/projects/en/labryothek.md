@@ -7,10 +7,12 @@ Labryothek is a first-person horror maze. You search a haunted library for the g
 - **Guard your light:** the torch burns down after two minutes, and then you have to find a lighter. In return, the ghost sees you less well in the dark.
 - **Hide:** on a straight way the ghost is faster. You only shake it off round corners, in a wardrobe or under a table.
 - **Be quiet:** Tilda, the second ghost, is blind. She hears much farther instead and hunts every noise.
-- **Survive the nightmare:** if you like, both ghosts are awake in the same maze. There are no hints then.
+- **Keep an eye on Balthasar:** the star counter of brass only moves while nobody looks at him. Looking at him makes his spring run down. After that he winds himself up again.
+- **Survive the nightmare:** if you like, the archivist and Tilda are both awake in the same maze. There are no hints then.
 - **Climb towers:** three or four floors, each with a ground plan of its own, joined by wide stairs. The golden book lies at the very top.
 - **Explore cellar and attic:** water stands in the cellar, and every step is louder there. In the attic some boards creak.
-- **Follow the story:** six chapters tell of the two ghosts. There are 18 achievements as well.
+- **Look up in the observatory:** there is a starry sky above its glass roof. About once a minute a star falls and lights up the whole maze for a moment.
+- **Follow the story:** eight chapters tell of the two ghosts and the star counter. There are 21 achievements as well.
 - **Play together:** two players search the same maze or go through the whole story together, over the internet with a room code or in the same network. A sign shows the other one a place.
 - **Go on later:** leave a maze in the middle and continue from the same place.
 - **Compare:** every day there are three mazes that are the same for everybody. A map code lets you play any maze again.
