@@ -138,6 +138,8 @@ export const projects: Project[] = [
       { de: 'Links die Spielfigur mit Fackel, rechts der Geist', en: 'The player with the torch on the left, the ghost on the right' },
       { de: 'Mods installieren: neue Oberflächen, Klänge und Labyrinthe aus der Liste im Spiel', en: 'Installing mods: new interfaces, sounds and mazes from the list in the game' },
       { de: 'Das Hauptmenü mit dem Mod „Blueprint“', en: 'The main menu with the mod “Blueprint”' },
+      { de: 'Sternwarte: Mondlicht im Saal, über dem Glasdach die Sterne', en: 'Observatory: moonlight in the hall, the stars above the glass roof' },
+      { de: 'Balthasar aus Messing bewegt sich nur, wenn niemand hinsieht', en: 'Balthasar of brass only moves while nobody looks at him' },
     ],
   },
   {

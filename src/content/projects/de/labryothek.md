@@ -7,10 +7,12 @@ Labryothek ist ein Horror-Labyrinth aus der Ich-Perspektive. Du suchst in einer 
 - **Licht hüten:** Die Fackel brennt nach zwei Minuten herunter. Dann muss man ein Feuerzeug finden. Im Dunkeln sieht der Geist einen dafür schlechter.
 - **Verstecken:** Auf gerader Strecke ist der Geist schneller. Abhängen lässt er sich nur um Ecken, im Schrank oder unter einem Tisch.
 - **Leise sein:** Tilda, der zweite Geist, ist blind. Sie hört dafür viel weiter und jagt jedes Geräusch.
-- **Den Albtraum überstehen:** Auf Wunsch sind beide Geister im selben Labyrinth wach. Hinweise gibt es dann keine.
+- **Balthasar im Auge behalten:** Der Sternenzähler aus Messing bewegt sich nur, wenn niemand hinsieht. Solange man ihn ansieht, läuft seine Feder ab. Danach zieht er sich wieder auf.
+- **Den Albtraum überstehen:** Auf Wunsch sind Archivar und Tilda im selben Labyrinth wach. Hinweise gibt es dann keine.
 - **Türme erklimmen:** Drei oder vier Etagen mit eigenem Grundriss, verbunden durch breite Treppen. Das goldene Buch liegt ganz oben.
 - **Keller und Dachboden erkunden:** Im Keller steht Wasser, und jeder Schritt ist lauter. Auf dem Dachboden knarren einige Bretter.
-- **Der Geschichte folgen:** Sechs Kapitel erzählen von den beiden Geistern. Dazu kommen 18 Erfolge.
+- **In der Sternwarte nach oben schauen:** Über dem Glasdach steht der Sternenhimmel. Etwa jede Minute fällt ein Stern und erhellt für einen Moment das ganze Labyrinth.
+- **Der Geschichte folgen:** Acht Kapitel erzählen von den beiden Geistern und vom Sternenzähler. Dazu kommen 21 Erfolge.
 - **Zu zweit spielen:** Zwei Spieler suchen im selben Labyrinth oder erleben die ganze Geschichte gemeinsam, übers Internet mit einem Raum-Code oder im Heimnetz. Mit einem Zeichen zeigt man dem anderen eine Stelle.
 - **Später weiterspielen:** Ein Labyrinth lässt sich mittendrin verlassen und an derselben Stelle fortsetzen.
 - **Vergleichen:** Jeden Tag gibt es drei Labyrinthe, die für alle gleich sind. Mit einem Karten-Code lässt sich jedes Labyrinth noch einmal spielen.
