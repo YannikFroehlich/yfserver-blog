@@ -3,7 +3,7 @@ YFTownTycoon is a building game set in the Middle Ages. You pick a piece of land
 ## What you do in the game
 
 - **Paint districts:** with your finger you decide where people live, fell trees, plant, hunt or pave. In a residential district they build their houses on their own.
-- **Build freely:** buildings stand wherever you like, turned any way you like. Paths appear where people really walk.
+- **Build freely:** buildings stand wherever you like, turned any way you like. A path leads to every house, and more appear where people really walk.
 - **People:** every villager has a name, a job, a home, needs and a mood. Serfs rise to commoners and citizens, and there are monks, nuns and soldiers.
 - **Economy:** 36 goods, all carried by hand: from the wheat field to the windmill, the bakery and the market stall.
 - **Monuments:** church, manor, tavern, castle, town wall, monastery and market square are put together part by part.

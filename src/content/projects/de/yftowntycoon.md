@@ -3,7 +3,7 @@ YFTownTycoon ist ein Aufbauspiel im Mittelalter. Du suchst dir ein Stück Land a
 ## Was man im Spiel macht
 
 - **Bezirke malen:** Mit dem Finger legst du fest, wo gewohnt, gefällt, aufgeforstet, gejagt oder gepflastert wird. Im Wohnbezirk bauen sich die Leute ihre Häuser selbst.
-- **Frei bauen:** Gebäude stehen, wo und wie gedreht du willst. Wege entstehen dort, wo die Leute wirklich gehen.
+- **Frei bauen:** Gebäude stehen, wo und wie gedreht du willst. Zu jedem Haus führt ein Weg, weitere entstehen dort, wo die Leute wirklich gehen.
 - **Leute:** Jeder Bewohner hat Namen, Arbeit, Zuhause, Bedürfnisse und Laune. Leibeigene steigen zu Bürgern und Stadtbürgern auf, dazu kommen Ordensleute und Soldaten.
 - **Wirtschaft:** 36 Waren, die alle getragen werden: vom Weizenfeld zur Windmühle, zur Bäckerei und auf den Marktstand.
 - **Monumente:** Kirche, Herrenhaus, Taverne, Burg, Stadtmauer, Kloster und Marktplatz setzt du Teil für Teil zusammen.
