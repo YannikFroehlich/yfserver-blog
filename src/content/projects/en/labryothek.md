@@ -11,14 +11,15 @@ Labryothek is a first-person horror maze. You search a haunted library for the g
 - **Climb towers:** three or four floors, each with a ground plan of its own, joined by wide stairs. The golden book lies at the very top.
 - **Explore cellar and attic:** water stands in the cellar, and every step is louder there. In the attic some boards creak.
 - **Follow the story:** six chapters tell of the two ghosts. There are 18 achievements as well.
-- **Play together:** two players search the same maze, over the internet with a room code or in the same network.
+- **Play together:** two players search the same maze or go through the whole story together, over the internet with a room code or in the same network. A sign shows the other one a place.
+- **Go on later:** leave a maze in the middle and continue from the same place.
 - **Compare:** every day there are three mazes that are the same for everybody. A map code lets you play any maze again.
 - **Find the diary:** twelve pages by the archivist are scattered across the shelves.
 - **Change it:** build your own mazes in the level builder on a PC. Mods bring new sounds, mazes and interfaces and are installed right in the game.
 
 Labryothek runs on Windows and on phones and tablets with Android 7 or later (64 bit, with Vulkan). There you walk with your left thumb and look around with your right.
 
-The first start asks for language, brightness, graphics and volume, and offers a short tutorial. There are seven languages, and every key can be changed, for controllers too.
+The first start asks for language, brightness, graphics and volume, and offers a short tutorial. There are seven languages, and every key can be changed, for controllers too. If you like, subtitles show what can be heard and where it comes from, and the texts come in three sizes.
 
 ## How it is built
 

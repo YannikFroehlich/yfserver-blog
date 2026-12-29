@@ -121,15 +121,17 @@ Vom ersten Godot-Prototyp bis zur aktuellen Version 1.0.12 hat das zwei Tage ged
 
 Der Level Builder war in Version 1.2 ausgeblendet, weil er noch mit Feldern arbeitete. Seit Version 1.3 ist er für die neuen Karten zurück.
 
-## Update: Version 1.10
+## Update: Version 1.11
 
-*Stand 28. Dezember 2026. Seit Version 1.2 ist noch einmal viel dazugekommen:*
+*Stand 29. Dezember 2026. Seit Version 1.2 ist noch einmal viel dazugekommen:*
 
 - **Android.** Labryothek läuft seit Version 1.8 auch auf Handys und Tablets, mit Joystick und Knöpfen auf dem Bildschirm. PC und Handy bekommen jede neue Version gleichzeitig.
 - **Eine Geschichte.** Sechs Kapitel erzählen von Ansgar und Tilda, den beiden Geistern. Dazu gibt es 18 Erfolge.
 - **Der Albtraum.** Beide Geister sind im selben Labyrinth wach, und Hinweise gibt es keine.
 - **Neue Orte.** Im überfluteten Keller ist jeder Schritt lauter, auf dem Dachboden knarren die Bretter. In manchen Labyrinthen öffnen drei Bücher einen geheimen Weg.
-- **Zu zweit.** Zwei Spieler suchen das Buch gemeinsam, übers Internet mit einem kurzen Raum-Code oder im Heimnetz.
+- **Zu zweit.** Zwei Spieler suchen das Buch gemeinsam, übers Internet mit einem kurzen Raum-Code oder im Heimnetz. Seit Version 1.11 geht das auch mit der ganzen Geschichte, und mit einem Zeichen zeigt man dem anderen eine Stelle.
+- **Weiterspielen.** Seit Version 1.11 lässt sich ein Labyrinth mittendrin verlassen und später an derselben Stelle fortsetzen.
+- **Untertitel für Geräusche.** Ein Pfeil zeigt, woher etwas kommt. Dazu gibt es größere Texte.
 - **Mods.** Labyrinthe, Klänge und ganze Oberflächen lassen sich direkt im Spiel installieren. Wie man selbst eine Mod baut, steht in der [Anleitung](https://github.com/YannikFroehlich/Labryothek-Godot/blob/main/Mods/LIESMICH.md).
 
 ## Herunterladen
