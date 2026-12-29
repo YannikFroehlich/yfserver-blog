@@ -4,7 +4,7 @@ description: How a maze game for new trainees turned into a 3D game set in a hau
 date: 2026-12-23T02:00:00Z
 cover: ../../../assets/blog/labryothek/cover.webp
 project: labryothek
-tags: [Godot, C#, Windows, AI]
+tags: [Godot, C#, Windows, Android, AI]
 ---
 
 **Labryothek** started out as a project for new trainees at my company: a maze inside a library where you have to find the golden book. The name mixes the German words for labyrinth and library. Today it is a first-person horror game with a torch, towers several floors high and a ghost that hunts you.
@@ -121,6 +121,20 @@ Getting from the first Godot prototype to the current version 1.0.12 took two da
 
 The level builder was hidden in version 1.2 because it still worked in cells. Since version 1.3 it is back for the new maps.
 
+## Update: version 1.10
+
+*As of 28 December 2026. A lot more has been added since version 1.2:*
+
+- **Android.** Since version 1.8 Labryothek also runs on phones and tablets, with a joystick and buttons on the screen. PC and phone get every new version at the same time.
+- **A story.** Six chapters tell of Ansgar and Tilda, the two ghosts. There are 18 achievements as well.
+- **The nightmare.** Both ghosts are awake in the same maze, and there are no hints.
+- **New places.** In the flooded cellar every step is louder, in the attic the boards creak. In some mazes three books open a secret way.
+- **Together.** Two players look for the book together, over the internet with a short room code or in the same network.
+- **Mods.** Mazes, sounds and whole interfaces can be installed right in the game. The [guide](https://github.com/YannikFroehlich/Labryothek-Godot/blob/main/Mods/README.md) explains how to make a mod yourself.
+
 ## Download
 
-Labryothek is free for Windows, in seven languages: in the [app store](https://apps.yfserver.de/#/win/labryothek) (in German) or directly from [GitHub](https://github.com/YannikFroehlich/Labryothek-Godot/releases/latest).
+Labryothek is free, in seven languages:
+
+- **Windows:** in the [app store](https://apps.yfserver.de/#/win/labryothek) or directly from [GitHub](https://github.com/YannikFroehlich/Labryothek-Godot/releases/latest)
+- **Android:** in [YFAppstore](https://apps.yfserver.de/#/de.yfserver.labryothek), for Android 7 or later on 64-bit devices with Vulkan
