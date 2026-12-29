@@ -121,15 +121,17 @@ Getting from the first Godot prototype to the current version 1.0.12 took two da
 
 The level builder was hidden in version 1.2 because it still worked in cells. Since version 1.3 it is back for the new maps.
 
-## Update: version 1.10
+## Update: version 1.11
 
-*As of 28 December 2026. A lot more has been added since version 1.2:*
+*As of 29 December 2026. A lot more has been added since version 1.2:*
 
 - **Android.** Since version 1.8 Labryothek also runs on phones and tablets, with a joystick and buttons on the screen. PC and phone get every new version at the same time.
 - **A story.** Six chapters tell of Ansgar and Tilda, the two ghosts. There are 18 achievements as well.
 - **The nightmare.** Both ghosts are awake in the same maze, and there are no hints.
 - **New places.** In the flooded cellar every step is louder, in the attic the boards creak. In some mazes three books open a secret way.
-- **Together.** Two players look for the book together, over the internet with a short room code or in the same network.
+- **Together.** Two players look for the book together, over the internet with a short room code or in the same network. Since version 1.11 this works for the whole story, too, and a sign shows the other one a place.
+- **Going on later.** Since version 1.11 you can leave a maze in the middle and continue from the same place.
+- **Subtitles for sounds.** An arrow shows where something comes from. There are larger texts as well.
 - **Mods.** Mazes, sounds and whole interfaces can be installed right in the game. The [guide](https://github.com/YannikFroehlich/Labryothek-Godot/blob/main/Mods/README.md) explains how to make a mod yourself.
 
 ## Download

@@ -11,14 +11,15 @@ Labryothek ist ein Horror-Labyrinth aus der Ich-Perspektive. Du suchst in einer 
 - **Türme erklimmen:** Drei oder vier Etagen mit eigenem Grundriss, verbunden durch breite Treppen. Das goldene Buch liegt ganz oben.
 - **Keller und Dachboden erkunden:** Im Keller steht Wasser, und jeder Schritt ist lauter. Auf dem Dachboden knarren einige Bretter.
 - **Der Geschichte folgen:** Sechs Kapitel erzählen von den beiden Geistern. Dazu kommen 18 Erfolge.
-- **Zu zweit spielen:** Zwei Spieler suchen im selben Labyrinth, übers Internet mit einem Raum-Code oder im Heimnetz.
+- **Zu zweit spielen:** Zwei Spieler suchen im selben Labyrinth oder erleben die ganze Geschichte gemeinsam, übers Internet mit einem Raum-Code oder im Heimnetz. Mit einem Zeichen zeigt man dem anderen eine Stelle.
+- **Später weiterspielen:** Ein Labyrinth lässt sich mittendrin verlassen und an derselben Stelle fortsetzen.
 - **Vergleichen:** Jeden Tag gibt es drei Labyrinthe, die für alle gleich sind. Mit einem Karten-Code lässt sich jedes Labyrinth noch einmal spielen.
 - **Das Tagebuch finden:** Zwölf Seiten des Archivars liegen in den Regalen verteilt.
 - **Umbauen:** Im Level Builder am PC entstehen eigene Labyrinthe. Mods bringen neue Klänge, Labyrinthe und Oberflächen und lassen sich direkt im Spiel installieren.
 
 Labryothek läuft unter Windows und auf Handys und Tablets ab Android 7 (64 Bit, mit Vulkan). Dort geht man mit dem linken Daumen und schaut sich mit dem rechten um.
 
-Beim ersten Start fragt das Spiel nach Sprache, Helligkeit, Grafik und Lautstärke und bietet ein kurzes Tutorial an. Es gibt sieben Sprachen, und alle Tasten lassen sich ändern, auch für Controller.
+Beim ersten Start fragt das Spiel nach Sprache, Helligkeit, Grafik und Lautstärke und bietet ein kurzes Tutorial an. Es gibt sieben Sprachen, und alle Tasten lassen sich ändern, auch für Controller. Untertitel zeigen auf Wunsch, was zu hören ist und woher es kommt, und die Texte gibt es in drei Größen.
 
 ## Wie es gebaut ist
 
